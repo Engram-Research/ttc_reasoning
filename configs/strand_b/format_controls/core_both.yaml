@@ -1,0 +1,22 @@
+# A5, d128, fp32, cap 128: the b1_main protocol. Baselines are retrained so that every comparison is on one machine.
+# One model, two modes (train/both.py), 8192 direct + 8192 trace tokens per step: the effect of the trace at inference,
+# weights fixed. L8, 3 cells.
+experiment: b3_both
+trainer: both
+base:
+  group: A5
+  d_model: 128
+  n_heads: 2
+  pos: rope
+  k_train_max: 128
+  steps: 80000
+  stage_patience: 6000
+  lr_drop_patience: 3000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  monitor: false  # curves are scored locally from model.pt: eval/format_infer.py
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+grid:
+  seed: [0, 1, 2]
+  n_layers: [8]

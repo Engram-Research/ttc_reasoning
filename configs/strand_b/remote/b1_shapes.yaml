@@ -1,0 +1,29 @@
+# Small pod, Tier X, fp32 (plan 28 Nov, experiments_plan.md E1). Separates attention heads from attention
+# width. In b1_heads (local) every gain came with wider attention (h4x64, h8x64) or more heads (h8x16)
+# against a local baseline, so heads and width are collinear in F2 and the 24 -> 32 gain is inside the
+# T2 noise floor. Here, on one platform, d_model 128 and MLP 512 fixed:
+#   attention width 128, heads 1 / 2 / 4 / 8  (h1x128, h2x64, h4x32, h8x16): heads at fixed width
+#   2 heads, attention width 64 / 256        (h2x32, h2x128):               width at fixed heads
+#   4 heads x 64 = 256                        (h4x64):                       pairs with h2x128
+# L8 RoPE and NoPE (the width effect is RoPE-only), plus L4 RoPE (a second depth for the interaction).
+experiment: b1_shapes
+base:
+  group: A5
+  fmt: direct
+  d_model: 128
+  k_train_max: 128
+  steps: 80000
+  stage_patience: 6000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+grids:
+  - {seed: [0, 1, 2], n_layers: [8], pos: [rope, nope], n_heads: [1], head_dim: [128]}
+  - {seed: [0, 1, 2], n_layers: [8], pos: [rope, nope], n_heads: [2], head_dim: [32, 64, 128]}
+  - {seed: [0, 1, 2], n_layers: [8], pos: [rope, nope], n_heads: [4], head_dim: [32, 64]}
+  - {seed: [0, 1, 2], n_layers: [8], pos: [rope, nope], n_heads: [8], head_dim: [16]}
+  - {seed: [0, 1, 2], n_layers: [4], pos: [rope], n_heads: [1], head_dim: [128]}
+  - {seed: [0, 1, 2], n_layers: [4], pos: [rope], n_heads: [2], head_dim: [32, 64, 128]}
+  - {seed: [0, 1, 2], n_layers: [4], pos: [rope], n_heads: [4], head_dim: [32, 64]}
+  - {seed: [0, 1, 2], n_layers: [4], pos: [rope], n_heads: [8], head_dim: [16]}

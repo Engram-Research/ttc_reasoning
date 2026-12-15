@@ -1,0 +1,22 @@
+# E3 seed 1 L32, moved from pod a to pod b (30 Nov ~16:20) to run on one pod: resumes from the pod-a checkpoint
+# (weights, optimiser, RNG, curriculum). Same recipe as b1_depth_form_s1_a.yaml. Started with grid directly, not
+# run_queue, so lock cleaning cannot touch the running L24 s1 cell.
+experiment: b1_depth_form
+base:
+  group: A5
+  fmt: direct
+  d_model: 128
+  n_heads: 2
+  pos: rope
+  k_train_max: 512
+  steps: 800000
+  stage_patience: 24000
+  lr_drop_patience: 12000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256, 384, 512]
+  ckpt_every_s: 1800
+grid:
+  seed: [1]
+  n_layers: [32]

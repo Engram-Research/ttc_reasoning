@@ -1,0 +1,22 @@
+# A5, d128, fp32, cap 128: the b1_main protocol. Baselines are retrained so that every comparison is on one machine.
+# Control for the direct mode of core_both: direct only, the same 8192 direct tokens per step, 4x patience (b1_patience4:
+# 24000 / 12000) so that it trains at least as long. Separate family: the cell names do not carry the batch size. L8, 3 cells.
+experiment: b3_direct8k
+base:
+  group: A5
+  d_model: 128
+  n_heads: 2
+  pos: rope
+  k_train_max: 128
+  steps: 400000
+  stage_patience: 24000
+  lr_drop_patience: 12000
+  tokens_per_batch: 8192
+  eval_every: 1000
+  eval_n: 512
+  monitor: false  # curves are scored locally from model.pt: eval/format_infer.py
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+grid:
+  seed: [0, 1, 2]
+  n_layers: [8]
+  fmt: [direct]

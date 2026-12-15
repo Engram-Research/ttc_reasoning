@@ -1,0 +1,4 @@
+# 21 cells, L8; the longest cells first, so that they do not run alone at the end
+configs/strand_b/format_controls/core_both.yaml
+configs/strand_b/format_controls/core_direct8k.yaml
+configs/strand_b/format_controls/core_formats.yaml

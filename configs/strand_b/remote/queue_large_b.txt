@@ -1,0 +1,6 @@
+# Large pod B (RTX PRO 6000 96 GB), ~14 h: Llama-3.2-1B and Qwen3-1.7B pilots and main cells, then Tier M.
+configs/strand_b/remote/p_lr_pilot_b.yaml
+# configs/strand_b/remote/p_main_b.yaml  (Qwen1.7B lr 3e-5 run crashed on a full volume; rerun in p_main_b2)
+configs/strand_b/remote/m_shapes.yaml
+configs/strand_b/remote/m_dint.yaml
+configs/strand_b/remote/p_main_b2.yaml

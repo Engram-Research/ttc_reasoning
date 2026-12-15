@@ -1,0 +1,28 @@
+# E4, pod b (30 Nov): the never-run seed-0 cell step36000 lr 3e-5 (its directory was empty after the pods
+# ended), so step36000 has all three lrs before its seed-1 lr is chosen (p_pythia_s1_b, written by pick_lr).
+experiment: p_pythia
+base:
+  group: A5
+  fmt: direct
+  k_train_max: 128
+  steps: 200000
+  stage_patience: 3000
+  lr_drop_patience: 1500
+  tokens_per_batch: 16384
+  micro_batch_tokens: 8192
+  warmup: 500
+  weight_decay: 0.0
+  eval_every: 500
+  eval_n: 256
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+  amp: bf16
+  max_tokens: 3.0e+8
+  max_time_s: 21600
+  ckpt_every_s: 1800
+  save_dtype: bf16
+  lr_tag: true
+grid:
+  seed: [0]
+  pretrained: [EleutherAI/pythia-410m]
+  revision: [step36000]
+  lr: [3.0e-5]

@@ -1,0 +1,7 @@
+# Large pod A (RTX PRO 6000 96 GB), ~12 h: SmolLM2-360M and Qwen3-0.6B pilots and main cells, the Qwen CoT
+# parent, Z60, D-int and P-rand. Runs in parallel with queue_large_b.txt; stitching runs after both are
+# pulled and merged (it needs all four panel models).
+configs/strand_b/remote/p_lr_pilot_a.yaml
+configs/strand_b/remote/p_main_a.yaml
+configs/strand_b/remote/p_dint.yaml
+configs/strand_b/remote/p_rand.yaml

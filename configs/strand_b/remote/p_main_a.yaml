@@ -1,0 +1,36 @@
+# Split of p_main.yaml for large pod a (same experiment name, so results merge on pull).
+# Large pod. Tier P main arm: direct on A5 for the four-model panel, capped at 0.3B training tokens per
+# cell (hardware-independent; k* is a lower bound when the stop reason is "tokens"; most cells should
+# plateau earlier). max_time_s is only a cost guard. Weights saved in bf16 (evaluation and stitching only).
+# Then the Qwen3-0.6B CoT parent (fp32 save, D-int needs it) and the Z60 direct control.
+experiment: p_main
+base:
+  group: A5
+  fmt: direct
+  k_train_max: 128
+  steps: 200000
+  stage_patience: 3000
+  lr_drop_patience: 1500
+  tokens_per_batch: 16384
+  micro_batch_tokens: 8192
+  warmup: 100
+  weight_decay: 0.0
+  eval_every: 500
+  eval_n: 256
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+  amp: bf16
+  lr_from: p_lr_pilot
+  max_tokens: 3.0e+8
+  max_time_s: 21600
+  ckpt_every_s: 1800
+  save_dtype: bf16
+grids:
+  - seed: [0]
+    pretrained: [HuggingFaceTB/SmolLM2-360M, Qwen/Qwen3-0.6B-Base]
+  - seed: [0]
+    pretrained: [Qwen/Qwen3-0.6B-Base]
+    fmt: [cot]
+    save_dtype: [fp32]
+  - seed: [0]
+    pretrained: [Qwen/Qwen3-0.6B-Base]
+    group: [Z60]

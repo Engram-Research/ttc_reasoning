@@ -1,0 +1,19 @@
+# Second Mac (M1 Pro 32 GB, MPS). NoPE arm of bc6a_t4_patience4_rope.yaml (same experiment and recipe; see there).
+experiment: bc6a_t4_patience4
+trainer: extrap
+base:
+  task: T4
+  n_layers: 8
+  d_model: 128
+  n_heads: 2
+  pos: nope
+  k_train_max: 32
+  steps: 200000
+  stage_patience: 24000
+  lr_drop_patience: 12000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+grid:
+  seed: [0, 1, 2]
+  fmt: [direct, cot, cot_echo]

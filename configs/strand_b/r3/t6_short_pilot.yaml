@@ -1,0 +1,29 @@
+# PILOT (one cell: cot / rope / s0) of the grid below. Round 3 (6 Dec, M4): T6 complexity transfer, re-run with step-rule teaching. bc6c_t6 failed its own parsing check
+# (k = 1 accuracy on A5 / PSL27 was ~0.22 / ~0.14, the share of test elements that also lie in a training subgroup:
+# 12/60 and 21/168), so its 0/18 measures unseen-element handling, not complexity class. Here 25% of every training
+# batch is words of length 1-2 drawn uniformly from all of S7 (task short_frac / short_k); long words (curriculum
+# to k = 32) still come only from Z12, S4 and AGL(1,7). Same recipe as configs/strand_b/remote/bc6c_t6.yaml
+# otherwise, plus min_steps 20000 (no 'complete' stop before 20k steps), minus the 4 h time guard (MPS is slower than the pod). Extra eval split "S7": long words over all of S7.
+# Pilot 1 (10% short words, no min_steps; T6_cot_..._sh0.1k2_s0, kept and reported) failed the check: PSL27
+# k = 1 / 2 accuracy 0.98 / 0.955, stopped at 9k steps with an in-distribution hole (k = 6: 0.875). Pilot 2
+# (t6_short_pilot.yaml) is the cot/rope/s0 cell of this grid; scripts/local/r3_t6.sh starts this grid only if
+# the pilot reaches k = 1 and k = 2 accuracy >= 0.99 on both A5 and PSL27. All cells reported.
+experiment: b3_t6_short
+trainer: extrap
+base:
+  task: T6
+  n_layers: 8
+  d_model: 128
+  n_heads: 2
+  k_train_max: 32
+  short_frac: 0.25
+  short_k: 2
+  min_steps: 20000
+  steps: 80000
+  stage_patience: 6000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  ckpt_every_s: 1800
+grids:
+  - {seed: [0], fmt: [cot], pos: [rope]}

@@ -1,0 +1,19 @@
+# CoT-echo nuisance check. Primary CoT stalled at k~12 with 2 layers (v2) because emitting s_i
+# needs a k-dependent retrieval of x_i. If cot_echo completes k=64 at 2 layers, the stall was the
+# format, and the CoT-vs-direct gap at low depth can be read from cot_echo.
+experiment: b1_pilot_echo
+base:
+  d_model: 128
+  n_heads: 2
+  pos: rope
+  fmt: cot_echo
+  k_train_max: 64
+  steps: 40000
+  stage_patience: 6000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  seed: 0
+grid:
+  group: [A5, Z60]
+  n_layers: [2, 4]

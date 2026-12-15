@@ -1,0 +1,2 @@
+# Large pod (RTX PRO 6000), Tier X fp32 (27 Nov): plain CoT NoPE control, cap 2048 (6 cells).
+configs/strand_b/remote/b1_cot_scaling_nope.yaml

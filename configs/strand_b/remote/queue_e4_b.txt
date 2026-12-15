@@ -1,0 +1,2 @@
+# E4 pod b (RTX PRO 6000), Tier P, 1 worker (27 Nov): Pythia-410M lr 3e-4 x 5 revisions + 3e-5 middle revisions.
+configs/strand_b/remote/p_pythia_b.yaml

@@ -1,0 +1,20 @@
+# Local (MPS), Tier X, fp32 (27 Nov): E1 trimmed to L8 (RoPE and NoPE), from remote/b1_shapes.yaml, whose L4 rows
+# experiments_plan.md marks as the first cut. Same experiment name and cells. Seeds 0 and 1 moved to p-cont-s1 (28 Nov,
+# remote/b1_shapes_l8_s01.yaml); seed 2 runs here after the B-C5/B-C6b evals (scripts/local/chain_e1.sh).
+experiment: b1_shapes
+base:
+  group: A5
+  fmt: direct
+  d_model: 128
+  k_train_max: 128
+  steps: 80000
+  stage_patience: 6000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+grids:
+  - {seed: [2], n_layers: [8], pos: [rope, nope], n_heads: [1], head_dim: [128]}
+  - {seed: [2], n_layers: [8], pos: [rope, nope], n_heads: [2], head_dim: [32, 64, 128]}
+  - {seed: [2], n_layers: [8], pos: [rope, nope], n_heads: [4], head_dim: [32, 64]}
+  - {seed: [2], n_layers: [8], pos: [rope, nope], n_heads: [8], head_dim: [16]}

@@ -1,0 +1,23 @@
+# Round 3 (5 Dec), M4 Pro (MPS, fp32). Width sweep at L8 for the critical width d_crit(G): A5 and PSL(2,7) here,
+# S5 on the M1 (configs/strand_b/m1/b3_dsweep_s5.yaml), so each group's sweep is on one machine. 2 heads
+# (head width d/2), MLP 4d, RoPE, 1x patience (the b1_opsize / b1_groups protocol), lr 1e-3 at every width
+# (not tuned per width). d64 and d128 are re-run here as same-machine anchors. 42 cells.
+experiment: b3_dsweep
+base:
+  fmt: direct
+  n_layers: 8
+  n_heads: 2
+  pos: rope
+  k_train_max: 128
+  steps: 80000
+  stage_patience: 6000
+  lr_drop_patience: 3000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+  ckpt_every_s: 1800
+grid:
+  seed: [0, 1, 2]
+  group: [A5, PSL27]
+  d_model: [32, 48, 64, 80, 96, 112, 128]

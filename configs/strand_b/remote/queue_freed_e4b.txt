@@ -1,0 +1,5 @@
+# Freed E4 pod b (p-cont2-s0), 27 Nov evening, 4 workers (+2 on bc6c): deferred E5 S4/PSL(2,7) rows, then B-C6 c (a postponed to a later date)
+# (moved from the local Mac plan), then dense d512 filler.
+configs/strand_b/remote/b1_patience4_rest.yaml
+configs/strand_b/remote/bc6c_t6.yaml
+# 28 Nov 00:10: cot continuations and dense d512 filler moved to p-cont-s1 (queue_pcont1_tail.txt); none had started here.

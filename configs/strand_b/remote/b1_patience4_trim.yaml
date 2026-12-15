@@ -1,0 +1,21 @@
+# Large pod, Tier X, fp32 (plan 28 Nov, experiments_plan.md E5). Alternative to b1_patience4 (75 cells): only
+# the cells that decide claims. L8 / L16 d128 for all three groups (the slope and intercept comparison),
+# A5 L24 (the depth-law break) and PSL(2,7) d64 L8 (the stuck cells; their 1-head and 16x-MLP variants are
+# in b1_opsize). The full d64 sweep is dropped: it is uniformly k* <= 2 on PSL(2,7) and run once at 1x.
+# Run this OR b1_patience4, not both (same experiment name, so cells merge).
+experiment: b1_patience4
+base:
+  pos: rope
+  fmt: direct
+  k_train_max: 128
+  steps: 400000
+  stage_patience: 24000
+  lr_drop_patience: 12000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+grids:
+  - {seed: [0, 1, 2], group: [PSL27, A5, S4], n_layers: [8, 16], d_model: [128], n_heads: [2]}
+  - {seed: [0, 1, 2], group: [A5], n_layers: [24], d_model: [128], n_heads: [2]}
+  - {seed: [0, 1, 2], group: [PSL27], n_layers: [8], d_model: [64], n_heads: [2]}

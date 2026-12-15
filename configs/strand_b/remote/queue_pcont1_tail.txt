@@ -1,0 +1,7 @@
+# p-cont-s1 after its E4 queue finished (28 Nov 00:10), 4 workers: continuations of the two time-capped cot_echo L8
+# cells (s0, s2), then the dense d512 filler (both moved off p-cont2-s0, where none had started).
+configs/strand_b/remote/b1_cot_scaling_cont.yaml
+configs/strand_b/remote/b1_cot_scaling_cont_s2.yaml
+configs/strand_b/remote/b1_dense_d512.yaml
+configs/strand_b/remote/b1_shapes_l8_s01.yaml
+configs/strand_b/remote/b1_shapes_l8_s2.yaml

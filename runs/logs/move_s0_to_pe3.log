@@ -1,0 +1,8 @@
+18:54:20 L32: waiting for a checkpoint newer than 18:14:12 (pid 55594)
+18:54:20 L24: waiting for a checkpoint newer than 18:47:57 (pid 55600)
+18:54:39 L32: stopped locally at {"step": 181000, "loss": 1.1335595846176
+18:54:39 L24: stopped locally at {"step": 90000, "loss": 0.02349507994949
+{"resumed": "/workspace/ttc_reasoning/runs/strand_b/b1_depth_form/A5_direct_L24_d128_rope_k512_s0", "step": 90000, "k_cur": 315}
+18:55:55 L24 resumed on pod b
+{"resumed": "/workspace/ttc_reasoning/runs/strand_b/b1_depth_form/A5_direct_L32_d128_rope_k512_s0", "step": 179000, "k_cur": 315}
+18:56:41 L32 resumed on pod b

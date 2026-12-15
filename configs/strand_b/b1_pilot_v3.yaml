@@ -1,0 +1,20 @@
+# Pilot v3. v2 (constant LR) and v1 (cosine) disagreed on Z60-direct L2 (k* 16 vs 32), and v2's
+# Z60-direct plateau showed low but noisy loss: the lr was too high to settle, not capacity.
+# v3 adds reduce-on-plateau (2 drops x0.2, 3k steps each) before declaring a plateau.
+# Same grid as v2; A5-CoT L4 completed to k=64 in v2 and is rerun only as a regression check.
+experiment: b1_pilot_v3
+base:
+  d_model: 128
+  n_heads: 2
+  pos: rope
+  k_train_max: 64
+  steps: 40000
+  stage_patience: 6000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  seed: 0
+grid:
+  group: [A5, Z60]
+  fmt: [direct, cot]
+  n_layers: [2, 4]

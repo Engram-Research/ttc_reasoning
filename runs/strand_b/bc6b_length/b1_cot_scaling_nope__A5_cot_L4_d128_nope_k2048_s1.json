@@ -1,0 +1,22 @@
+{
+ "run": "runs/strand_b/b1_cot_scaling_nope/A5_cot_L4_d128_nope_k2048_s1",
+ "group": "A5",
+ "fmt": "cot",
+ "pos": "nope",
+ "n_layers": 4,
+ "k_star": 192,
+ "K_train": 210,
+ "acc": {
+  "210": 0.7891,
+  "262": 0.0156,
+  "315": 0.0117,
+  "420": 0.0117
+ },
+ "retention": {
+  "210": 1.0,
+  "262": 0.0198,
+  "315": 0.0148,
+  "420": 0.0148
+ },
+ "skipped_ks": []
+}

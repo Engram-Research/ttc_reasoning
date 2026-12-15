@@ -1,0 +1,22 @@
+{
+ "run": "runs/strand_b/b1_cot_uncensored/A5_cot_L4_d128_rope_k512_s0",
+ "group": "A5",
+ "fmt": "cot",
+ "pos": "rope",
+ "n_layers": 4,
+ "k_star": 32,
+ "K_train": 62,
+ "acc": {
+  "62": 0.0215,
+  "78": 0.0117,
+  "93": 0.0195,
+  "124": 0.0176
+ },
+ "retention": {
+  "62": 1.0,
+  "78": 0.5442,
+  "93": 0.907,
+  "124": 0.8186
+ },
+ "skipped_ks": []
+}

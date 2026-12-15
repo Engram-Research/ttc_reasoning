@@ -1,0 +1,13 @@
+# B1 D-int arm on T1 (A5): stepwise CoT internalisation from each Stage-1 CoT checkpoint, scored as
+# direct. Same grid as the A5 CoT arm (L4-8 x RoPE/NoPE x 3 seeds), same curriculum and stopping rule.
+# Z60 is omitted: the B-C1 decision rule is evaluated on T1, and Z60 direct already reaches 64-128.
+experiment: b1_dint
+trainer: dint
+base:
+  k_train_max: 128
+  steps: 80000
+grid:
+  seed: [0, 1, 2]
+  group: [A5]
+  n_layers: [4, 6, 8]
+  pos: [rope, nope]

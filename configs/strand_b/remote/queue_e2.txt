@@ -1,0 +1,2 @@
+# E2 (27 Nov) on cot-c, Tier X fp32, 2 workers alongside cot_scaling_c / nope: operator size and S5.
+configs/strand_b/remote/b1_opsize.yaml

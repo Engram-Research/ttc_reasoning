@@ -1,0 +1,2 @@
+# E5 (27 Nov) on cot-c, Tier X fp32, 2 workers: trimmed 4x-patience check (experiment b1_patience4; run instead of b1_patience4.yaml).
+configs/strand_b/remote/b1_patience4_trim.yaml

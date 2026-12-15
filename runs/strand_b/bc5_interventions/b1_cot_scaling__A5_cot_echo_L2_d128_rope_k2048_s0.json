@@ -1,0 +1,252 @@
+{
+ "run": "runs/strand_b/b1_cot_scaling/A5_cot_echo_L2_d128_rope_k2048_s0",
+ "group": "A5",
+ "fmt": "cot_echo",
+ "pos": "rope",
+ "n_layers": 2,
+ "k_star": 32,
+ "k_star_direct": null,
+ "chance": 0.0167,
+ "rows": [
+  {
+   "k": 4,
+   "k_le_kstar_direct": null,
+   "acc": 1.0,
+   "p": 1.0,
+   "p_pow_k": 1.0,
+   "clean_j1": {
+    "acc": 1.0,
+    "follow": 1.0
+   },
+   "corrupt_j1": {
+    "acc": 0.0,
+    "follow": 1.0
+   },
+   "foreign_j1": {
+    "acc": 0.0137,
+    "follow": 1.0
+   },
+   "foreign_retention_j1": -0.003,
+   "clean_j2": {
+    "acc": 1.0,
+    "follow": 1.0
+   },
+   "corrupt_j2": {
+    "acc": 0.0,
+    "follow": 1.0
+   },
+   "foreign_j2": {
+    "acc": 0.0254,
+    "follow": 0.9023
+   },
+   "shuffle_j2": {
+    "acc": 0.5293,
+    "follow": 0.9043
+   },
+   "foreign_retention_j2": 0.0089,
+   "clean_j3": {
+    "acc": 1.0,
+    "follow": 1.0
+   },
+   "corrupt_j3": {
+    "acc": 0.0,
+    "follow": 1.0
+   },
+   "foreign_j3": {
+    "acc": 0.0137,
+    "follow": 0.1387
+   },
+   "shuffle_j3": {
+    "acc": 0.3574,
+    "follow": 0.4609
+   },
+   "foreign_retention_j3": -0.003
+  },
+  {
+   "k": 8,
+   "k_le_kstar_direct": null,
+   "acc": 1.0,
+   "p": 1.0,
+   "p_pow_k": 1.0,
+   "clean_j2": {
+    "acc": 1.0,
+    "follow": 1.0
+   },
+   "corrupt_j2": {
+    "acc": 0.0,
+    "follow": 1.0
+   },
+   "foreign_j2": {
+    "acc": 0.0234,
+    "follow": 0.9902
+   },
+   "shuffle_j2": {
+    "acc": 0.502,
+    "follow": 0.9941
+   },
+   "foreign_retention_j2": 0.0068,
+   "clean_j4": {
+    "acc": 1.0,
+    "follow": 1.0
+   },
+   "corrupt_j4": {
+    "acc": 0.0,
+    "follow": 1.0
+   },
+   "foreign_j4": {
+    "acc": 0.0176,
+    "follow": 0.0801
+   },
+   "shuffle_j4": {
+    "acc": 0.2656,
+    "follow": 0.3086
+   },
+   "foreign_retention_j4": 0.0009,
+   "clean_j6": {
+    "acc": 1.0,
+    "follow": 1.0
+   },
+   "corrupt_j6": {
+    "acc": 0.0,
+    "follow": 1.0
+   },
+   "foreign_j6": {
+    "acc": 0.0117,
+    "follow": 0.5742
+   },
+   "shuffle_j6": {
+    "acc": 0.1641,
+    "follow": 0.4941
+   },
+   "foreign_retention_j6": -0.0051
+  },
+  {
+   "k": 16,
+   "k_le_kstar_direct": null,
+   "acc": 0.9902,
+   "p": 1.0,
+   "p_pow_k": 1.0,
+   "clean_j4": {
+    "acc": 0.9961,
+    "follow": 0.9961
+   },
+   "corrupt_j4": {
+    "acc": 0.0,
+    "follow": 0.9941
+   },
+   "foreign_j4": {
+    "acc": 0.0195,
+    "follow": 0.2129
+   },
+   "shuffle_j4": {
+    "acc": 0.2676,
+    "follow": 0.3359
+   },
+   "foreign_retention_j4": 0.0029,
+   "clean_j8": {
+    "acc": 1.0,
+    "follow": 1.0
+   },
+   "corrupt_j8": {
+    "acc": 0.0,
+    "follow": 0.998
+   },
+   "foreign_j8": {
+    "acc": 0.0195,
+    "follow": 0.4258
+   },
+   "shuffle_j8": {
+    "acc": 0.1406,
+    "follow": 0.3145
+   },
+   "foreign_retention_j8": 0.0029,
+   "clean_j12": {
+    "acc": 1.0,
+    "follow": 1.0
+   },
+   "corrupt_j12": {
+    "acc": 0.0,
+    "follow": 1.0
+   },
+   "foreign_j12": {
+    "acc": 0.0117,
+    "follow": 0.4844
+   },
+   "shuffle_j12": {
+    "acc": 0.0918,
+    "follow": 0.4082
+   },
+   "foreign_retention_j12": -0.0051
+  },
+  {
+   "k": 32,
+   "k_le_kstar_direct": null,
+   "acc": 0.9844,
+   "p": 1.0,
+   "p_pow_k": 1.0,
+   "clean_j8": {
+    "acc": 0.9629,
+    "follow": 0.9629
+   },
+   "corrupt_j8": {
+    "acc": 0.002,
+    "follow": 0.9629
+   },
+   "foreign_j8": {
+    "acc": 0.0117,
+    "follow": 0.4141
+   },
+   "shuffle_j8": {
+    "acc": 0.1582,
+    "follow": 0.3086
+   },
+   "foreign_retention_j8": -0.0052,
+   "clean_j16": {
+    "acc": 0.9629,
+    "follow": 0.9629
+   },
+   "corrupt_j16": {
+    "acc": 0.0,
+    "follow": 0.9727
+   },
+   "foreign_j16": {
+    "acc": 0.0137,
+    "follow": 0.4277
+   },
+   "shuffle_j16": {
+    "acc": 0.0723,
+    "follow": 0.4492
+   },
+   "foreign_retention_j16": -0.0031,
+   "clean_j24": {
+    "acc": 0.9883,
+    "follow": 0.9883
+   },
+   "corrupt_j24": {
+    "acc": 0.002,
+    "follow": 0.9902
+   },
+   "foreign_j24": {
+    "acc": 0.0176,
+    "follow": 0.2715
+   },
+   "shuffle_j24": {
+    "acc": 0.0527,
+    "follow": 0.291
+   },
+   "foreign_retention_j24": 0.001
+  }
+ ],
+ "probe": {
+  "k": 16,
+  "chance": 0.0167,
+  "answer": [
+   0.0132,
+   0.0127
+  ],
+  "s1": [
+   0.0532,
+   1.0
+  ]
+ }
+}

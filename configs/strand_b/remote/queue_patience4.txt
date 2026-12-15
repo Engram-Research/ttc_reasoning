@@ -1,0 +1,3 @@
+# Large pod (RTX PRO 6000), Tier X fp32, 2 workers (28 Nov): direct ladder at 4x plateau patience (+ A5 L24), then the A5 cloud ladder at 1x.
+configs/strand_b/remote/b1_patience4.yaml
+configs/strand_b/remote/b1_groups_a5.yaml

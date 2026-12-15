@@ -1,0 +1,2 @@
+# p-cont2-s0 pod (RTX PRO 6000), Tier P, 1 worker (27 Nov): third continuation leg, seed 0.
+configs/strand_b/remote/p_cont3_s0.yaml

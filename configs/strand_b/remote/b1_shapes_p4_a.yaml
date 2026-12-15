@@ -1,0 +1,22 @@
+# E1 at 4x patience (30 Nov), pod a: RoPE L8, attention width 128 fixed, 1 / 2 / 4 / 8 heads. At 1x the heads
+# effect has CI [0.05, 0.73] and L8 is budget-limited (E5), so this decides whether "heads matter" can be a headline.
+experiment: b1_shapes_p4
+base:
+  group: A5
+  fmt: direct
+  d_model: 128
+  n_layers: 8
+  pos: rope
+  k_train_max: 128
+  steps: 400000
+  stage_patience: 24000
+  lr_drop_patience: 12000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+grids:
+  - {seed: [0, 1], n_heads: [1], head_dim: [128]}
+  - {seed: [0, 1], n_heads: [2], head_dim: [64]}
+  - {seed: [0, 1], n_heads: [4], head_dim: [32]}
+  - {seed: [0, 1], n_heads: [8], head_dim: [16]}

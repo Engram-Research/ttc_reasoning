@@ -1,0 +1,22 @@
+{
+ "run": "runs/strand_b/b1_main/Z60_filler_L2_d128_rope_k128_s0",
+ "group": "Z60",
+ "fmt": "filler",
+ "pos": "rope",
+ "n_layers": 2,
+ "k_star": 32,
+ "K_train": 41,
+ "acc": {
+  "41": 0.0098,
+  "51": 0.0254,
+  "62": 0.0195,
+  "82": 0.0176
+ },
+ "retention": {
+  "41": 1.0,
+  "51": 2.5918,
+  "62": 1.9898,
+  "82": 1.7959
+ },
+ "skipped_ks": []
+}

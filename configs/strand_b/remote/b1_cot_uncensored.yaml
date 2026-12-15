@@ -1,0 +1,21 @@
+# Small pod, Tier X, fp32. CoT k* is censored at 128 in b1_main; raise the cap to 512 to measure it.
+experiment: b1_cot_uncensored
+base:
+  group: A5
+  d_model: 128
+  n_heads: 2
+  pos: rope
+  k_train_max: 128
+  steps: 80000
+  stage_patience: 6000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+  k_train_max: 512
+  steps: 120000
+  eval_ks: [1, 2, 4, 8, 16, 32, 64, 96, 128, 192, 256, 384, 512]
+grid:
+  seed: [0, 1, 2]
+  fmt: [cot]
+  n_layers: [4, 8]

@@ -1,0 +1,2 @@
+# Large pod c (RTX PRO 6000), Tier X fp32, 3 workers (27 Nov): CoT scaling to cap 2048, fmt cot_echo seed 2 (3 cells).
+configs/strand_b/remote/b1_cot_scaling_c.yaml

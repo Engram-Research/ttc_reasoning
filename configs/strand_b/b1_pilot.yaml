@@ -1,0 +1,21 @@
+# Phase 0 pilot for B1. Gate (proposal §5.6 / §8):
+#   - single-step accuracy >= 99% (acc at k=1; CoT step_p)
+#   - Z60 learnable by the direct arm at small depth, else switch the control to Z63
+# Also gives a first look at direct-vs-CoT on A5 vs Z60 and the per-run cost.
+experiment: b1_pilot
+base:
+  d_model: 128
+  n_heads: 2
+  pos: rope
+  k_train_max: 32
+  curriculum: true
+  steps: 8000
+  tokens_per_batch: 16384
+  eval_every: 500
+  eval_n: 512
+  eval_ks: [1, 2, 4, 8, 16, 32]
+  seed: 0
+grid:
+  group: [A5, Z60]
+  fmt: [direct, cot, filler]
+  n_layers: [2, 4]

@@ -1,0 +1,26 @@
+# E4 second seed, pod b of 2 (30 Nov): step143000 at 3e-5 (seed-0 best, k* 16) and step36000 at the best of its
+# three seed-0 lrs (ties -> 1e-4), filled in as 1.0e-4 by the queue once p_pythia_end2 has finished.
+experiment: p_pythia
+base:
+  group: A5
+  fmt: direct
+  k_train_max: 128
+  steps: 200000
+  stage_patience: 3000
+  lr_drop_patience: 1500
+  tokens_per_batch: 16384
+  micro_batch_tokens: 8192
+  warmup: 500
+  weight_decay: 0.0
+  eval_every: 500
+  eval_n: 256
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+  amp: bf16
+  max_tokens: 3.0e+8
+  max_time_s: 21600
+  ckpt_every_s: 1800
+  save_dtype: bf16
+  lr_tag: true
+grids:
+  - {seed: [1], pretrained: [EleutherAI/pythia-410m], revision: [step143000], lr: [3.0e-5]}
+  - {seed: [1], pretrained: [EleutherAI/pythia-410m], revision: [step36000], lr: [1.0e-4]}

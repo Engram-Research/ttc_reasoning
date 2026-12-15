@@ -1,0 +1,3 @@
+# Moved from the Mac (27 Nov): the rest of the local b1_loop and b1_size grids. Finished cells were copied in, so only the missing ones run.
+configs/strand_b/b1_loop.yaml
+configs/strand_b/b1_size.yaml

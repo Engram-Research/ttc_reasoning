@@ -1,0 +1,4 @@
+# Large pod b (RTX PRO 6000), Tier X fp32, 4 workers (28 Nov): CoT scaling to cap 2048, fmt cot_echo (9 cells).
+configs/strand_b/remote/b1_cot_scaling_b.yaml
+# Section 5, appended 27 Nov: same-platform A5 group ladder (fills worker slots as the cot cells finish)
+configs/strand_b/remote/b1_groups_a5.yaml

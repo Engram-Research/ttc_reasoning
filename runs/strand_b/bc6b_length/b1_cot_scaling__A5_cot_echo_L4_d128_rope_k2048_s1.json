@@ -1,0 +1,22 @@
+{
+ "run": "runs/strand_b/b1_cot_scaling/A5_cot_echo_L4_d128_rope_k2048_s1",
+ "group": "A5",
+ "fmt": "cot_echo",
+ "pos": "rope",
+ "n_layers": 4,
+ "k_star": 512,
+ "K_train": 710,
+ "acc": {
+  "710": 0.8594,
+  "888": 0.0391,
+  "1065": 0.0312,
+  "1420": 0.0
+ },
+ "retention": {
+  "710": 1.0,
+  "888": 0.0455,
+  "1065": 0.0363,
+  "1420": 0.0
+ },
+ "skipped_ks": []
+}

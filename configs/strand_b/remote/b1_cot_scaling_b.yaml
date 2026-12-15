@@ -1,0 +1,22 @@
+# Large pod, Tier X, fp32 (28 Nov). Where does CoT break? b1_main censored every CoT-echo cell at 128 and
+# b1_cot_uncensored (plain CoT only, cap 512) censored L8 at 512. Cap 2048, both formats, L2/4/8, 3 seeds,
+# same protocol as b1_main otherwise. Evaluation uses the KV-cached greedy_extend (identical outputs, tested).
+# max_time_s is a cost guard only: a cell stopped by it is a lower bound (stop reason "time").
+experiment: b1_cot_scaling
+base:
+  group: A5
+  d_model: 128
+  n_heads: 2
+  pos: rope
+  k_train_max: 2048
+  steps: 400000
+  stage_patience: 6000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 4, 8, 16, 32, 64, 96, 128, 192, 256, 384, 512, 768, 1024, 1536, 2048]
+  max_time_s: 28800  # 8 h guard (27 Nov: keeps the worst case within the remaining credit)
+grid:
+  seed: [0, 1, 2]
+  fmt: [cot_echo]  # split across two pods (cot_scaling_a: cot, _b: cot_echo)
+  n_layers: [2, 4, 8]

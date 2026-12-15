@@ -1,0 +1,27 @@
+# Stage 0: tiny end-to-end cells for every format and arm (CPU-testable, ~5 min total).
+experiment: blend
+trainer: blend
+base:
+  stage: 0
+  n_layers: 2
+  d_model: 64
+  n_heads: 2
+  head_dim: 32
+  k_cap: 8
+  token_budget: 2000000
+  batch_tokens: 2048
+  check_every_tokens: 250000
+  log_every_tokens: 250000
+  ckpt_every_s: 60
+  eval_n: 32
+  eval_ks: [1, 2, 4, 8]
+  amp: none
+grids:
+  - {seed: [0], groups: [["Z60", "A5"]], fmt: [direct], tagged: [true], demos: [0]}
+  - {seed: [0], groups: [["Z60", "A5"]], fmt: [direct], tagged: [false], demos: [0]}
+  - {seed: [0], groups: [["Z60", "A5"]], fmt: [direct], tagged: [false], demos: [2]}
+  - {seed: [0], groups: [["Z60", "A5"]], fmt: [cot], tagged: [true], demos: [0]}
+  - {seed: [0], groups: [["Z60", "A5"]], fmt: [cot_echo], tagged: [true], demos: [0]}
+  - {seed: [0], groups: [["Z60", "A5"]], fmt: [routed], tagged: [true], demos: [0], route: [{Z60: no_think, default: think}]}
+  - {seed: [0], groups: [["Z60", "A5"]], fmt: [routed], tagged: [false], demos: [2], route: [{Z60: no_think, default: think}]}
+  - {seed: [0], groups: [["Z60", "S4", "A5", "PSL27"]], fmt: [routed], tagged: [false], demos: [2], route: [{Z60: no_think, default: think}], group_weights: [{Z60: 0.25, S4: 0.25, A5: 0.25, PSL27: 0.25}]}

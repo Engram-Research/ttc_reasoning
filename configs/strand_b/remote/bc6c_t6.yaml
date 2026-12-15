@@ -1,0 +1,24 @@
+# Small pod, Tier X, fp32. B5 (c), complexity transfer (T6, N4c; B-C6c, open in both our data and the
+# literature). Elements of S7 written as 7 point tokens; trained on solvable subgroups (Z12, S4, AGL(1,7)),
+# tested on A5 and PSL(2,7). k <= 32 (7 tokens per element; CoT-echo at k = 64 for N2 is ~1350 tokens).
+# Arms D, CoT, CoT-echo; L8 d128; RoPE and NoPE; 3 seeds. Positive control: 1% A5 words in training (seed 0).
+# Parsing check before scoring transfer: k = 1 accuracy >= 0.99 on every test group.
+# Rule (c): "the step transfers" if CoT retention on A5/PSL27 >= 0.8 x in-distribution accuracy at k <= 16 and
+# D retention <= 0.5. If both arms are at chance, re-run the split at Tier M before the verdict.
+experiment: bc6c_t6
+trainer: extrap
+base:
+  task: T6
+  n_layers: 8
+  d_model: 128
+  n_heads: 2
+  k_train_max: 32
+  steps: 80000
+  stage_patience: 6000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  max_time_s: 14400  # 4 h guard per cell
+grids:
+  - {seed: [0, 1, 2], fmt: [direct, cot, cot_echo], pos: [rope, nope]}
+  - {seed: [0], fmt: [direct, cot, cot_echo], pos: [rope], control_frac: [0.01]}

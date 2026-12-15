@@ -1,0 +1,21 @@
+# Round 3 (5 Dec), M1 Pro (MPS, fp32). Width sweep at L8 for S5; A5 and PSL(2,7) run on the M4 Pro
+# (configs/strand_b/r3/dsweep_m4.yaml) with the same recipe: 2 heads, MLP 4d, RoPE, 1x patience, lr 1e-3. 21 cells.
+experiment: b3_dsweep
+base:
+  fmt: direct
+  n_layers: 8
+  n_heads: 2
+  pos: rope
+  k_train_max: 128
+  steps: 80000
+  stage_patience: 6000
+  lr_drop_patience: 3000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+  ckpt_every_s: 1800
+grid:
+  seed: [0, 1, 2]
+  group: [S5]
+  d_model: [32, 48, 64, 80, 96, 112, 128]

@@ -1,0 +1,19 @@
+# Dense re-plan (27 Nov evening): the d512 cells for seeds 1-2 deferred on cot-a (placeholder locks there),
+# run as filler on the freed E4 pod. Same experiment name. d128 seeds 1-2 run on cot-a.
+experiment: b1_dense
+base:
+  group: A5
+  pos: rope
+  k_train_max: 256
+  steps: 200000
+  stage_patience: 6000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256]
+  # max_time_s is a cost guard only: a cell stopped by it is a lower bound (stop reason "time").
+  max_time_s: 43200
+grids:
+  - {seed: [1, 2], fmt: [dense], n_layers: [2, 4, 8, 16], d_model: [512], n_heads: [8]}
+  - {seed: [1, 2], fmt: [direct], n_layers: [2, 4, 8], d_model: [512], n_heads: [8]}
+  - {seed: [1, 2], fmt: [dense, direct], n_layers: [4, 8], d_model: [512], n_heads: [8], pos: [nope]}

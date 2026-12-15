@@ -1,0 +1,188 @@
+=== worker 3 pass 1 2026-11-29 21:54:19
+--- grid: configs/strand_b/remote/b1_depth_form_s1_a.yaml
+2 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_depth_form
+--- grid: configs/strand_b/remote/bc6a_t4_patience4_a.yaml
+5 cells to run under /workspace/ttc_reasoning/runs/strand_b/bc6a_t4_patience4
+[2/5] T4_cot_L8_d128_nope_k32_s0
+/workspace/venv/lib/python3.14/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+{"step": 1000, "loss": 1.123502492904663, "k_cur": 2, "lr": 0.001, "elapsed_s": 47.6, "acc": {"1": 0.17578125, "2": 0.150390625, "3": 0.14453125, "4": 0.146484375}, "k_star": 0}
+{"step": 2000, "loss": 1.070123314857483, "k_cur": 2, "lr": 0.001, "elapsed_s": 95.2, "acc": {"1": 0.162109375, "2": 0.171875, "3": 0.15625, "4": 0.177734375}, "k_star": 0}
+{"step": 3000, "loss": 1.0976077318191528, "k_cur": 2, "lr": 0.001, "elapsed_s": 142.7, "acc": {"1": 0.1953125, "2": 0.171875, "3": 0.177734375, "4": 0.16796875}, "k_star": 0}
+{"step": 4000, "loss": 1.060388207435608, "k_cur": 2, "lr": 0.001, "elapsed_s": 190.3, "acc": {"1": 0.162109375, "2": 0.18359375, "3": 0.14453125, "4": 0.154296875}, "k_star": 0}
+{"step": 5000, "loss": 1.07078218460083, "k_cur": 2, "lr": 0.001, "elapsed_s": 237.6, "acc": {"1": 0.14453125, "2": 0.138671875, "3": 0.166015625, "4": 0.1328125}, "k_star": 0}
+{"step": 6000, "loss": 1.082137942314148, "k_cur": 2, "lr": 0.001, "elapsed_s": 284.3, "acc": {"1": 0.146484375, "2": 0.173828125, "3": 0.177734375, "4": 0.162109375}, "k_star": 0}
+{"step": 7000, "loss": 3.7259323596954346, "k_cur": 2, "lr": 0.001, "elapsed_s": 331.3, "acc": {"1": 0.146484375, "2": 0.171875, "3": 0.15234375, "4": 0.169921875}, "k_star": 0}
+{"step": 8000, "loss": 1.233727216720581, "k_cur": 2, "lr": 0.001, "elapsed_s": 378.4, "acc": {"1": 0.19921875, "2": 0.158203125, "3": 0.158203125, "4": 0.171875}, "k_star": 0}
+{"step": 9000, "loss": 1.0731549263000488, "k_cur": 2, "lr": 0.001, "elapsed_s": 425.3, "acc": {"1": 0.14453125, "2": 0.173828125, "3": 0.16015625, "4": 0.14453125}, "k_star": 0}
+{"step": 10000, "loss": 1.0772148370742798, "k_cur": 2, "lr": 0.001, "elapsed_s": 472.3, "acc": {"1": 0.19921875, "2": 0.1484375, "3": 0.177734375, "4": 0.16015625}, "k_star": 0}
+{"step": 11000, "loss": 1.0790786743164062, "k_cur": 2, "lr": 0.001, "elapsed_s": 518.9, "acc": {"1": 0.1484375, "2": 0.166015625, "3": 0.09375, "4": 0.18359375}, "k_star": 0}
+{"step": 12000, "loss": 1.0925300121307373, "k_cur": 2, "lr": 0.001, "elapsed_s": 561.5, "acc": {"1": 0.169921875, "2": 0.1484375, "3": 0.1875, "4": 0.185546875}, "k_star": 0}
+{"step": 13000, "loss": 1.076565146446228, "k_cur": 2, "lr": 0.001, "elapsed_s": 601.4, "acc": {"1": 0.189453125, "2": 0.162109375, "3": 0.150390625, "4": 0.203125}, "k_star": 0}
+{"step": 14000, "loss": 1.0716406106948853, "k_cur": 2, "lr": 0.001, "elapsed_s": 648.2, "acc": {"1": 0.158203125, "2": 0.125, "3": 0.171875, "4": 0.15625}, "k_star": 0}
+{"step": 15000, "loss": 1.9381694793701172, "k_cur": 2, "lr": 0.001, "elapsed_s": 695.0, "acc": {"1": 0.169921875, "2": 0.1640625, "3": 0.1796875, "4": 0.12890625}, "k_star": 0}
+{"step": 16000, "loss": 1.0710369348526, "k_cur": 2, "lr": 0.001, "elapsed_s": 742.0, "acc": {"1": 0.193359375, "2": 0.177734375, "3": 0.142578125, "4": 0.134765625}, "k_star": 0}
+{"step": 17000, "loss": 1.079272747039795, "k_cur": 2, "lr": 0.001, "elapsed_s": 789.0, "acc": {"1": 0.140625, "2": 0.166015625, "3": 0.162109375, "4": 0.12109375}, "k_star": 0}
+{"step": 18000, "loss": 1.0702382326126099, "k_cur": 2, "lr": 0.001, "elapsed_s": 836.0, "acc": {"1": 0.181640625, "2": 0.189453125, "3": 0.189453125, "4": 0.150390625}, "k_star": 0}
+{"step": 19000, "loss": 1.0653200149536133, "k_cur": 2, "lr": 0.001, "elapsed_s": 882.8, "acc": {"1": 0.177734375, "2": 0.169921875, "3": 0.00390625, "4": 0.009765625}, "k_star": 0}
+{"step": 20000, "loss": 1.0765154361724854, "k_cur": 2, "lr": 0.001, "elapsed_s": 929.7, "acc": {"1": 0.162109375, "2": 0.15625, "3": 0.181640625, "4": 0.177734375}, "k_star": 0}
+{"step": 21000, "loss": 1.0659838914871216, "k_cur": 2, "lr": 0.001, "elapsed_s": 976.8, "acc": {"1": 0.173828125, "2": 0.154296875, "3": 0.140625, "4": 0.162109375}, "k_star": 0}
+{"step": 22000, "loss": 1.072245717048645, "k_cur": 2, "lr": 0.001, "elapsed_s": 1023.7, "acc": {"1": 0.1953125, "2": 0.126953125, "3": 0.185546875, "4": 0.173828125}, "k_star": 0}
+{"step": 23000, "loss": 1.0860750675201416, "k_cur": 2, "lr": 0.001, "elapsed_s": 1070.6, "acc": {"1": 0.181640625, "2": 0.193359375, "3": 0.017578125, "4": 0.03515625}, "k_star": 0}
+{"step": 24000, "loss": 1.079331398010254, "k_cur": 2, "lr": 0.001, "elapsed_s": 1117.4, "acc": {"1": 0.14453125, "2": 0.201171875, "3": 0.16015625, "4": 0.0390625}, "k_star": 0}
+{"step": 25000, "loss": 1.0596164464950562, "k_cur": 2, "lr": 0.001, "elapsed_s": 1164.3, "acc": {"1": 0.1796875, "2": 0.16015625, "3": 0.154296875, "4": 0.150390625}, "k_star": 0}
+{"step": 26000, "loss": 1.083276629447937, "k_cur": 2, "lr": 0.0002, "elapsed_s": 1211.1, "acc": {"1": 0.158203125, "2": 0.173828125, "3": 0.1015625, "4": 0.033203125}, "k_star": 0}
+{"step": 27000, "loss": 1.0636608600616455, "k_cur": 2, "lr": 0.0002, "elapsed_s": 1258.0, "acc": {"1": 0.177734375, "2": 0.19140625, "3": 0.166015625, "4": 0.048828125}, "k_star": 0}
+{"step": 28000, "loss": 1.072433352470398, "k_cur": 2, "lr": 0.0002, "elapsed_s": 1304.9, "acc": {"1": 0.189453125, "2": 0.169921875, "3": 0.166015625, "4": 0.033203125}, "k_star": 0}
+{"step": 29000, "loss": 1.062432050704956, "k_cur": 2, "lr": 0.0002, "elapsed_s": 1351.7, "acc": {"1": 0.16015625, "2": 0.166015625, "3": 0.017578125, "4": 0.021484375}, "k_star": 0}
+{"step": 30000, "loss": 1.0577152967453003, "k_cur": 2, "lr": 0.0002, "elapsed_s": 1398.5, "acc": {"1": 0.16015625, "2": 0.146484375, "3": 0.107421875, "4": 0.06640625}, "k_star": 0}
+{"step": 31000, "loss": 1.0708415508270264, "k_cur": 2, "lr": 0.0002, "elapsed_s": 1445.4, "acc": {"1": 0.15234375, "2": 0.1875, "3": 0.0546875, "4": 0.0234375}, "k_star": 0}
+{"step": 32000, "loss": 1.0722050666809082, "k_cur": 2, "lr": 0.0002, "elapsed_s": 1492.3, "acc": {"1": 0.19140625, "2": 0.171875, "3": 0.177734375, "4": 0.06640625}, "k_star": 0}
+{"step": 33000, "loss": 1.0762395858764648, "k_cur": 2, "lr": 0.0002, "elapsed_s": 1539.2, "acc": {"1": 0.154296875, "2": 0.15234375, "3": 0.126953125, "4": 0.017578125}, "k_star": 0}
+{"step": 34000, "loss": 1.0563817024230957, "k_cur": 2, "lr": 0.0002, "elapsed_s": 1586.0, "acc": {"1": 0.16796875, "2": 0.173828125, "3": 0.01171875, "4": 0.041015625}, "k_star": 0}
+{"step": 35000, "loss": 1.0898466110229492, "k_cur": 2, "lr": 0.0002, "elapsed_s": 1632.9, "acc": {"1": 0.17578125, "2": 0.177734375, "3": 0.029296875, "4": 0.037109375}, "k_star": 0}
+{"step": 36000, "loss": 1.0860941410064697, "k_cur": 2, "lr": 0.0002, "elapsed_s": 1679.7, "acc": {"1": 0.16015625, "2": 0.17578125, "3": 0.1328125, "4": 0.048828125}, "k_star": 0}
+{"step": 37000, "loss": 1.0806293487548828, "k_cur": 2, "lr": 0.0002, "elapsed_s": 1726.6, "acc": {"1": 0.171875, "2": 0.16796875, "3": 0.14453125, "4": 0.0234375}, "k_star": 0}
+{"step": 38000, "loss": 1.072092890739441, "k_cur": 2, "lr": 4e-05, "elapsed_s": 1773.4, "acc": {"1": 0.181640625, "2": 0.146484375, "3": 0.103515625, "4": 0.095703125}, "k_star": 0}
+{"step": 39000, "loss": 1.0796314477920532, "k_cur": 2, "lr": 4e-05, "elapsed_s": 1820.3, "acc": {"1": 0.162109375, "2": 0.181640625, "3": 0.1796875, "4": 0.091796875}, "k_star": 0}
+{"step": 40000, "loss": 1.0766401290893555, "k_cur": 2, "lr": 4e-05, "elapsed_s": 1867.2, "acc": {"1": 0.142578125, "2": 0.189453125, "3": 0.138671875, "4": 0.1171875}, "k_star": 0}
+{"step": 41000, "loss": 1.0746824741363525, "k_cur": 2, "lr": 4e-05, "elapsed_s": 1914.1, "acc": {"1": 0.166015625, "2": 0.166015625, "3": 0.14453125, "4": 0.16796875}, "k_star": 0}
+{"step": 42000, "loss": 1.069648027420044, "k_cur": 2, "lr": 4e-05, "elapsed_s": 1961.0, "acc": {"1": 0.13671875, "2": 0.1640625, "3": 0.16796875, "4": 0.140625}, "k_star": 0}
+{"step": 43000, "loss": 1.0510112047195435, "k_cur": 2, "lr": 4e-05, "elapsed_s": 2007.9, "acc": {"1": 0.185546875, "2": 0.201171875, "3": 0.19921875, "4": 0.142578125}, "k_star": 0}
+{"step": 44000, "loss": 1.0806721448898315, "k_cur": 2, "lr": 4e-05, "elapsed_s": 2053.7, "acc": {"1": 0.16015625, "2": 0.181640625, "3": 0.146484375, "4": 0.146484375}, "k_star": 0}
+{"step": 45000, "loss": 1.066243052482605, "k_cur": 2, "lr": 4e-05, "elapsed_s": 2100.5, "acc": {"1": 0.154296875, "2": 0.162109375, "3": 0.171875, "4": 0.15625}, "k_star": 0}
+{"step": 46000, "loss": 1.0802868604660034, "k_cur": 2, "lr": 4e-05, "elapsed_s": 2147.4, "acc": {"1": 0.140625, "2": 0.1328125, "3": 0.16015625, "4": 0.1484375}, "k_star": 0}
+{"step": 47000, "loss": 1.055168867111206, "k_cur": 2, "lr": 4e-05, "elapsed_s": 2194.3, "acc": {"1": 0.16796875, "2": 0.150390625, "3": 0.177734375, "4": 0.126953125}, "k_star": 0}
+{"step": 48000, "loss": 1.0671055316925049, "k_cur": 2, "lr": 4e-05, "elapsed_s": 2241.2, "acc": {"1": 0.162109375, "2": 0.181640625, "3": 0.15234375, "4": 0.12890625}, "k_star": 0}
+{"step": 49000, "loss": 1.0738574266433716, "k_cur": 2, "lr": 4e-05, "elapsed_s": 2287.9, "acc": {"1": 0.134765625, "2": 0.150390625, "3": 0.162109375, "4": 0.11328125}, "k_star": 0}
+{"name": "T4_cot_L8_d128_nope_k32_s0", "k_star": {"train": 0, "n1": 0, "n3": 0, "n4": 0}, "acc": {"train": {"1": 0.181640625, "2": 0.1796875, "3": 0.146484375, "4": 0.15625, "6": 0.158203125, "8": 0.154296875, "12": 0.17578125, "16": 0.158203125, "24": 0.15625, "32": 0.16796875}, "n1": {"1": 0.181640625, "2": 0.1796875, "3": 0.146484375, "4": 0.15625, "6": 0.158203125, "8": 0.154296875, "12": 0.17578125, "16": 0.158203125, "24": 0.15625, "32": 0.16796875}, "n3": {"1": 0.181640625, "2": 0.16015625, "3": 0.138671875, "4": 0.15234375, "6": 0.17578125, "8": 0.15625, "12": 0.150390625, "16": 0.19921875, "24": 0.1640625, "32": 0.146484375}, "n4": {"1": 0.18359375, "2": 0.15234375, "3": 0.150390625, "4": 0.16796875, "6": 0.146484375, "8": 0.15625, "12": 0.166015625, "16": 0.16796875, "24": 0.1484375, "32": 0.138671875}}}
+[5/5] T4_cot_echo_L8_d128_rope_k32_s2
+{"step": 1000, "loss": 0.6706925630569458, "k_cur": 2, "lr": 0.001, "elapsed_s": 64.0, "acc": {"1": 0.181640625, "2": 0.1796875, "3": 0.15625, "4": 0.1875}, "k_star": 0}
+{"step": 2000, "loss": 0.6750907301902771, "k_cur": 2, "lr": 0.001, "elapsed_s": 109.4, "acc": {"1": 0.125, "2": 0.158203125, "3": 0.162109375, "4": 0.146484375}, "k_star": 0}
+{"step": 3000, "loss": 0.6588539481163025, "k_cur": 2, "lr": 0.001, "elapsed_s": 156.8, "acc": {"1": 0.1875, "2": 0.134765625, "3": 0.166015625, "4": 0.166015625}, "k_star": 0}
+{"step": 4000, "loss": 0.5260618925094604, "k_cur": 2, "lr": 0.001, "elapsed_s": 204.2, "acc": {"1": 0.419921875, "2": 0.19921875, "3": 0.14453125, "4": 0.103515625}, "k_star": 0}
+{"step": 5000, "loss": 0.16839618980884552, "k_cur": 2, "lr": 0.001, "elapsed_s": 247.8, "acc": {"1": 0.85546875, "2": 0.609375, "3": 0.1796875, "4": 0.14453125}, "k_star": 0}
+{"step": 6000, "loss": 3.479018414509483e-05, "k_cur": 2, "lr": 0.001, "elapsed_s": 287.3, "acc": {"1": 1.0, "2": 1.0, "3": 0.125, "4": 0.150390625}, "k_star": 2}
+{"step": 7000, "loss": 4.2097715777345e-05, "k_cur": 3, "lr": 0.001, "elapsed_s": 327.1, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 0.171875, "6": 0.18359375}, "k_star": 3}
+{"step": 8000, "loss": 0.006167825777083635, "k_cur": 5, "lr": 0.001, "elapsed_s": 366.7, "acc": {"1": 1.0, "2": 1.0, "3": 0.998046875, "4": 0.998046875, "6": 0.1953125, "8": 0.146484375}, "k_star": 4}
+{"step": 9000, "loss": 0.002905248198658228, "k_cur": 8, "lr": 0.001, "elapsed_s": 406.9, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 1.0, "8": 0.978515625, "12": 0.162109375, "16": 0.119140625}, "k_star": 8}
+{"step": 10000, "loss": 0.004079888574779034, "k_cur": 12, "lr": 0.001, "elapsed_s": 447.6, "acc": {"1": 1.0, "2": 0.998046875, "3": 0.994140625, "4": 1.0, "6": 1.0, "8": 0.94140625, "12": 0.994140625, "16": 0.087890625, "24": 0.150390625}, "k_star": 12}
+{"step": 11000, "loss": 8.36649746815965e-07, "k_cur": 18, "lr": 0.001, "elapsed_s": 489.8, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 1.0, "16": 1.0, "24": 0.12109375, "32": 0.09375}, "k_star": 16}
+{"step": 12000, "loss": 7.655683293705806e-05, "k_cur": 27, "lr": 0.001, "elapsed_s": 531.8, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 1.0, "16": 1.0, "24": 0.9921875, "32": 0.169921875}, "k_star": 24}
+{"step": 13000, "loss": 0.0005398651701398194, "k_cur": 32, "lr": 0.001, "elapsed_s": 573.9, "acc": {"1": 1.0, "2": 0.998046875, "3": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 1.0, "16": 0.998046875, "24": 0.998046875, "32": 1.0}, "k_star": 32}
+{"name": "T4_cot_echo_L8_d128_rope_k32_s2", "k_star": {"train": 32, "n1": 32, "n3": 8, "n4": 0}, "acc": {"train": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 1.0, "8": 0.998046875, "12": 1.0, "16": 0.998046875, "24": 1.0, "32": 0.994140625, "48": 0.177734375, "64": 0.158203125}, "n1": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 1.0, "8": 0.998046875, "12": 1.0, "16": 0.998046875, "24": 1.0, "32": 0.994140625, "48": 0.177734375, "64": 0.158203125}, "n3": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 0.900390625, "6": 0.912109375, "8": 0.9921875, "12": 0.888671875, "16": 0.919921875, "24": 0.96875, "32": 0.49609375, "48": 0.169921875, "64": 0.158203125}, "n4": {"1": 0.287109375, "2": 0.123046875, "3": 0.0703125, "4": 0.01953125, "6": 0.009765625, "8": 0.005859375, "12": 0.005859375, "16": 0.01171875, "24": 0.0, "32": 0.0, "48": 0.001953125, "64": 0.0}}}
+=== worker 3: 3 cells left, 3 running
+=== worker 3 pass 2 2026-11-29 22:42:43
+--- grid: configs/strand_b/remote/b1_depth_form_s1_a.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_depth_form
+--- grid: configs/strand_b/remote/bc6a_t4_patience4_a.yaml
+2 cells to run under /workspace/ttc_reasoning/runs/strand_b/bc6a_t4_patience4
+=== worker 3: 3 cells left, 3 running
+=== worker 3 pass 3 2026-11-29 22:43:55
+--- grid: configs/strand_b/remote/b1_depth_form_s1_a.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_depth_form
+--- grid: configs/strand_b/remote/bc6a_t4_patience4_a.yaml
+2 cells to run under /workspace/ttc_reasoning/runs/strand_b/bc6a_t4_patience4
+=== worker 3: 3 cells left, 3 running
+=== worker 3 pass 4 2026-11-29 22:45:08
+--- grid: configs/strand_b/remote/b1_depth_form_s1_a.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_depth_form
+--- grid: configs/strand_b/remote/bc6a_t4_patience4_a.yaml
+2 cells to run under /workspace/ttc_reasoning/runs/strand_b/bc6a_t4_patience4
+=== worker 3: 3 cells left, 3 running
+=== worker 3 pass 5 2026-11-29 22:46:20
+--- grid: configs/strand_b/remote/b1_depth_form_s1_a.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_depth_form
+--- grid: configs/strand_b/remote/bc6a_t4_patience4_a.yaml
+2 cells to run under /workspace/ttc_reasoning/runs/strand_b/bc6a_t4_patience4
+=== worker 3: 3 cells left, 3 running
+=== worker 3 pass 6 2026-11-29 22:47:32
+--- grid: configs/strand_b/remote/b1_depth_form_s1_a.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_depth_form
+--- grid: configs/strand_b/remote/bc6a_t4_patience4_a.yaml
+2 cells to run under /workspace/ttc_reasoning/runs/strand_b/bc6a_t4_patience4
+=== worker 3: 3 cells left, 3 running
+=== worker 3 pass 7 2026-11-29 22:48:45
+--- grid: configs/strand_b/remote/b1_depth_form_s1_a.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_depth_form
+--- grid: configs/strand_b/remote/bc6a_t4_patience4_a.yaml
+2 cells to run under /workspace/ttc_reasoning/runs/strand_b/bc6a_t4_patience4
+=== worker 3: 3 cells left, 3 running
+=== worker 3 pass 8 2026-11-29 22:49:58
+--- grid: configs/strand_b/remote/b1_depth_form_s1_a.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_depth_form
+--- grid: configs/strand_b/remote/bc6a_t4_patience4_a.yaml
+2 cells to run under /workspace/ttc_reasoning/runs/strand_b/bc6a_t4_patience4
+=== worker 3: 3 cells left, 3 running
+=== worker 3 pass 9 2026-11-29 22:51:10
+--- grid: configs/strand_b/remote/b1_depth_form_s1_a.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_depth_form
+--- grid: configs/strand_b/remote/bc6a_t4_patience4_a.yaml
+2 cells to run under /workspace/ttc_reasoning/runs/strand_b/bc6a_t4_patience4
+=== worker 3: 3 cells left, 3 running
+=== worker 3 pass 10 2026-11-29 22:52:22
+--- grid: configs/strand_b/remote/b1_depth_form_s1_a.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_depth_form
+--- grid: configs/strand_b/remote/bc6a_t4_patience4_a.yaml
+2 cells to run under /workspace/ttc_reasoning/runs/strand_b/bc6a_t4_patience4
+=== worker 3: 3 cells left, 3 running
+=== worker 3 pass 11 2026-11-29 22:53:38
+--- grid: configs/strand_b/remote/b1_depth_form_s1_a.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_depth_form
+--- grid: configs/strand_b/remote/bc6a_t4_patience4_a.yaml
+2 cells to run under /workspace/ttc_reasoning/runs/strand_b/bc6a_t4_patience4
+=== worker 3: 3 cells left, 3 running
+=== worker 3 pass 12 2026-11-29 22:54:49
+--- grid: configs/strand_b/remote/b1_depth_form_s1_a.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_depth_form
+--- grid: configs/strand_b/remote/bc6a_t4_patience4_a.yaml
+2 cells to run under /workspace/ttc_reasoning/runs/strand_b/bc6a_t4_patience4
+=== worker 3: 3 cells left, 3 running
+=== worker 3 pass 13 2026-11-29 22:55:59
+--- grid: configs/strand_b/remote/b1_depth_form_s1_a.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_depth_form
+--- grid: configs/strand_b/remote/bc6a_t4_patience4_a.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/bc6a_t4_patience4
+=== worker 3: 2 cells left, 2 running
+=== worker 3 pass 14 2026-11-29 22:56:09
+--- grid: configs/strand_b/remote/b1_depth_form_s1_a.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_depth_form
+--- grid: configs/strand_b/remote/bc6a_t4_patience4_a.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/bc6a_t4_patience4
+=== worker 3: 2 cells left, 2 running
+=== worker 3 pass 15 2026-11-29 22:57:20
+--- grid: configs/strand_b/remote/b1_depth_form_s1_a.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_depth_form
+--- grid: configs/strand_b/remote/bc6a_t4_patience4_a.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/bc6a_t4_patience4
+=== worker 3: 2 cells left, 2 running
+=== worker 3 pass 16 2026-11-29 22:58:30
+--- grid: configs/strand_b/remote/b1_depth_form_s1_a.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_depth_form
+--- grid: configs/strand_b/remote/bc6a_t4_patience4_a.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/bc6a_t4_patience4
+=== worker 3: 2 cells left, 2 running
+=== worker 3 pass 17 2026-11-29 22:59:41
+--- grid: configs/strand_b/remote/b1_depth_form_s1_a.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_depth_form
+--- grid: configs/strand_b/remote/bc6a_t4_patience4_a.yaml
+0 cells to run under /workspace/ttc_reasoning/runs/strand_b/bc6a_t4_patience4
+=== worker 3: 1 cells left, 1 running
+=== worker 3 pass 18 2026-11-29 22:59:50
+--- grid: configs/strand_b/remote/b1_depth_form_s1_a.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_depth_form
+--- grid: configs/strand_b/remote/bc6a_t4_patience4_a.yaml
+0 cells to run under /workspace/ttc_reasoning/runs/strand_b/bc6a_t4_patience4
+=== worker 3: 1 cells left, 1 running
+=== worker 3 pass 19 2026-11-29 23:00:59
+--- grid: configs/strand_b/remote/b1_depth_form_s1_a.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_depth_form
+--- grid: configs/strand_b/remote/bc6a_t4_patience4_a.yaml
+0 cells to run under /workspace/ttc_reasoning/runs/strand_b/bc6a_t4_patience4
+=== worker 3: 1 cells left, 1 running
+=== worker 3 pass 20 2026-11-29 23:02:08
+--- grid: configs/strand_b/remote/b1_depth_form_s1_a.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_depth_form
+--- grid: configs/strand_b/remote/bc6a_t4_patience4_a.yaml
+0 cells to run under /workspace/ttc_reasoning/runs/strand_b/bc6a_t4_patience4
+=== worker 3: 1 cells left, 1 running

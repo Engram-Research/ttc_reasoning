@@ -1,0 +1,16 @@
+# E5 re-plan (27 Nov evening): the A5 L24 4x-patience cells for seeds 1 and 2, moved from cot-c to cot-a so the
+# A5 rows (the minimum E5 needs) finish sooner. Same experiment name; cot-c holds placeholder locks for them.
+experiment: b1_patience4
+base:
+  pos: rope
+  fmt: direct
+  k_train_max: 128
+  steps: 400000
+  stage_patience: 24000
+  lr_drop_patience: 12000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+grids:
+  - {seed: [1, 2], group: [A5], n_layers: [24], d_model: [128], n_heads: [2]}

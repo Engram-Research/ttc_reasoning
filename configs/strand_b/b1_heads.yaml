@@ -1,0 +1,21 @@
+# Attention-head ablation for direct answering on T1 (A5) at L8, d_model = 128 fixed (MLP width 512 fixed).
+# Baseline is Stage 1 (b1_main): 2 heads x 64 = 128, A5 direct k* 24/8/24 (RoPE) and 24/8/24 (NoPE).
+#   h4x64, h8x64: more heads at fixed head width -> attention width 256, 512 (wider attention)
+#   h8x16:        more heads at fixed attention width 128 (same params as baseline, finer split)
+# Training recipe identical to b1_main.
+experiment: b1_heads
+base:
+  group: A5
+  fmt: direct
+  n_layers: 8
+  d_model: 128
+  k_train_max: 128
+  steps: 80000
+  stage_patience: 6000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+grids:
+  - {seed: [0, 1, 2], n_heads: [4, 8], head_dim: [64], pos: [rope, nope]}  # wider attention: 12
+  - {seed: [0, 1, 2], n_heads: [8], head_dim: [16], pos: [rope, nope]}     # more heads, same width: 6

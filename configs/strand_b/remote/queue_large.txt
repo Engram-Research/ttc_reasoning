@@ -1,0 +1,8 @@
+# Large pod (RTX PRO 6000 96 GB; Tiers P and M, bf16). One worker, strictly in order. "!" lines are shell commands.
+configs/strand_b/remote/p_lr_pilot.yaml
+configs/strand_b/remote/p_main.yaml
+configs/strand_b/remote/p_dint.yaml
+! python -m ttc_reasoning.strand_b.eval.stitch runs/strand_b/p_main/A5_direct_* --out runs/strand_b/p_stitch --n 256 --widths 2 4 --repeats 2
+configs/strand_b/remote/p_rand.yaml
+configs/strand_b/remote/m_shapes.yaml
+configs/strand_b/remote/m_dint.yaml

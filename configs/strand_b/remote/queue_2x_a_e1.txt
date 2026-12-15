@@ -1,0 +1,2 @@
+# 2x pod a, added 30 Nov 11:00: E1 at 4x patience, seeds 0-1 (Tier X).
+configs/strand_b/remote/b1_shapes_p4_a.yaml

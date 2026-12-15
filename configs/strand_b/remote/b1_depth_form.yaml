@@ -1,0 +1,27 @@
+# Large pod, Tier X, fp32 (plan 28 Nov, experiments_plan.md E3). Where does the depth law end, and is it
+# an optimisation failure? A5 direct beyond L16 is flat or collapsing at the default recipe (L20 96,
+# L24 >= 128 / 24 / 24), and log-linear vs. power-law depth forms are not separable at L <= 16. Deep cells
+# at a lower lr with longer warmup, 4x patience (as b1_patience4) and a cap of 512 so a continuing law is
+# not censored at 128. L24 overlaps b1_patience4's L24 cell (lr 1e-3) on purpose: lr is the contrast.
+experiment: b1_depth_form
+base:
+  group: A5
+  fmt: direct
+  d_model: 128
+  n_heads: 2
+  pos: rope
+  k_train_max: 512
+  steps: 400000
+  stage_patience: 24000
+  lr_drop_patience: 12000
+  lr: 3.0e-4
+  warmup: 2000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256, 384, 512]
+  max_time_s: 43200
+  ckpt_every_s: 1800
+grid:
+  seed: [0, 1, 2]
+  n_layers: [24, 32, 48]

@@ -1,0 +1,2 @@
+# p-cont-s1 pod (RTX PRO 6000), Tier P, 1 worker (27 Nov): fifth continuation leg, seed 1, alongside E4 pod a.
+configs/strand_b/remote/p_cont5_s1.yaml

@@ -1,0 +1,3 @@
+# B5 (B-C6 a, c), Tier X fp32: run after bc6_pilot shows the tasks train (4-8 workers on one PRO 6000).
+configs/strand_b/remote/bc6c_t6.yaml
+configs/strand_b/remote/bc6a_strategy.yaml

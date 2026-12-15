@@ -1,0 +1,13 @@
+# Small pod, Tier X, fp32. D-int on the ladder groups from the b1_groups CoT parents (L8 only).
+# Cells whose parent is not finished yet are deferred by the grid runner.
+experiment: b1_groups_dint
+trainer: dint
+base:
+  k_train_max: 128
+  steps: 80000
+  parent_experiment: b1_groups
+grid:
+  seed: [0, 1, 2]
+  group: [S4, PSL27]
+  n_layers: [8]
+  pos: [rope]

@@ -1,0 +1,23 @@
+# Second Mac, M1 Pro 32 GB (MPS), Tier X, fp32 (30 Nov, review round). More seeds for the patience comparison: A5 direct L8 d128
+# RoPE, seeds 3-6, at 4x patience. 1x and 4x of each seed run on the same machine (paired, within platform). The
+# existing seeds 0-2 mixed M4 1x with RTX PRO 6000 4x. S4 L8 seeds 3-6 run on the M4 Pro
+# (configs/strand_b/b2_seeds_p4.yaml), same experiment name.
+experiment: b2_seeds_p4
+base:
+  group: A5
+  fmt: direct
+  n_layers: 8
+  d_model: 128
+  n_heads: 2
+  pos: rope
+  k_train_max: 128
+  steps: 400000
+  stage_patience: 24000
+  lr_drop_patience: 12000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+  ckpt_every_s: 1800
+grid:
+  seed: [3, 4, 5, 6]

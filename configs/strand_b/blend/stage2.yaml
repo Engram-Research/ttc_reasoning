@@ -1,0 +1,17 @@
+# Stage 2: autonomous routing at L4 and L8, where Z60 direct vs CoT actually differs.
+# 14 cells = (2 archs x 2 arms x 3 seeds) + tagged_routed/ambig_direct at L8 seed 0.
+# icl_routed: no tag, 2 demos, learn whether to emit NO_THINK (Z60) or THINK (S4/A5/PSL27).
+# cot_all:    always THINK echo, including Z60, with the same prompt as icl_routed (no tag, 2 demos).
+# Greedy end-to-end is the primary horizon; step_p is only a diagnostic.
+experiment: blend
+trainer: blend
+base:
+  stage: 2
+  amp: none
+  batch_tokens: 16384
+  eval_n: 512
+  ckpt_every_s: 900
+grids:
+  - {seed: [0, 1, 2], n_layers: [4], d_model: [128], n_heads: [2], head_dim: [64], arm: [icl_routed, cot_all]}
+  - {seed: [0, 1, 2], n_layers: [8], d_model: [128], n_heads: [2], head_dim: [64], arm: [icl_routed, cot_all]}
+  - {seed: [0], n_layers: [8], d_model: [128], n_heads: [2], head_dim: [64], arm: [tagged_routed, ambig_direct]}

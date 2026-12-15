@@ -1,0 +1,21 @@
+# E5 at cap 512 for S4 (30 Nov, pod b; plan §5): at 4x patience S4 L16 is censored at 128 in 3 of 3 seeds. Same recipe as
+# E3 (b1_depth_form), so A5 L8/L16 there are the comparison. Own experiment name so queue lock cleaning cannot touch E3.
+experiment: b1_cap512_s4
+base:
+  group: S4
+  fmt: direct
+  d_model: 128
+  n_heads: 2
+  pos: rope
+  k_train_max: 512
+  steps: 800000
+  stage_patience: 24000
+  lr_drop_patience: 12000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256, 384, 512]
+  ckpt_every_s: 1800
+grid:
+  seed: [0, 1, 2]
+  n_layers: [16, 8]

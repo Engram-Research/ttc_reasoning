@@ -1,0 +1,21 @@
+# Small pod. Precision check (strand_b_proposal.md 11.3): the same A5 L8 d128 direct cell in fp32 and
+# under bf16 autocast, 3 seeds. Tier X stays fp32 regardless; this bounds how much bf16 could move the
+# Tier M/P numbers. Cells differ only in the _bf16 name suffix. Run first on the small pod.
+experiment: b1_precision
+base:
+  group: A5
+  fmt: direct
+  n_layers: 8
+  d_model: 128
+  n_heads: 2
+  pos: rope
+  k_train_max: 128
+  steps: 80000
+  stage_patience: 6000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+grid:
+  seed: [0, 1, 2]
+  amp: [none, bf16]

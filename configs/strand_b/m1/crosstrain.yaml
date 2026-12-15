@@ -1,0 +1,22 @@
+# Does 50:50 training on two tasks teach more A5 than A5 alone? L8 d128 2x64 RoPE, direct, group tag on, constant lr 1e-3.
+# Phase 1 (20k steps): Z60+A5, S4+A5 (half the tokens each), or A5 alone. Phase 2 (20k steps): A5 only, from the phase-1
+# weights, fresh AdamW + warmup, curriculum starting at the A5 k_cur the parent reached.
+# A5_after_A5 is the control: same total tokens and same restart, no second task. It is the baseline to compare with;
+# s1_single_A5 (blend_parity) has no restart.
+# Read groups.A5.k_star in final.json: the top-level k_star is the minimum over A5 and the parent's other task.
+# Run after blend_parity has finished; run.sh starts 2 workers that share the GPU.
+#   bash scripts/m1/run.sh configs/strand_b/m1/crosstrain.yaml
+experiment: blend
+trainer: blend
+base:
+  n_layers: 8
+  d_model: 128
+  n_heads: 2
+  head_dim: 64
+  batch_tokens: 16384
+  eval_n: 512
+  ckpt_every_s: 900
+  probe: {group: A5, ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128], n: 512, every_tokens: 16384000}
+grids:
+  - {seed: [0], stage: [1], arm: [half_A5, mix_Z60_A5, mix_S4_A5]}
+  - {seed: [0], stage: [2], arm: [A5_after_A5, A5_after_Z60_A5, A5_after_S4_A5]}

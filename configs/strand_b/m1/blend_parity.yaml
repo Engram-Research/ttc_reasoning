@@ -1,0 +1,20 @@
+# Second Mac, M1 Pro (MPS), fp32. Parity gate for the blend trainer: A5 alone in the 192-token vocabulary, L8 d128 2x64
+# RoPE, seed 0, 800M tokens (~48.8k steps). The probe reads accuracy every 1000 steps on the Strand B grid, to compare
+# with the periodic k* of the vocab-65 A5 L8 runs on the same machine (b2_seeds_p4 s3-6, constant lr up to 24k stalled
+# steps). model.pt is also the parent of the Stage-3 a5_init arm at seed 0.
+#   bash scripts/m1/run.sh configs/strand_b/m1/blend_parity.yaml
+experiment: blend
+trainer: blend
+base:
+  stage: 1
+  arm: single_A5
+  n_layers: 8
+  d_model: 128
+  n_heads: 2
+  head_dim: 64
+  batch_tokens: 16384
+  eval_n: 512
+  ckpt_every_s: 900
+  probe: {group: A5, ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128], n: 512, every_tokens: 16384000}
+grid:
+  seed: [0]

@@ -1,0 +1,22 @@
+{
+ "run": "runs/strand_b/b1_groups/S4_direct_L16_d128_rope_k128_s0",
+ "group": "S4",
+ "fmt": "direct",
+ "pos": "rope",
+ "n_layers": 16,
+ "k_star": 32,
+ "K_train": 41,
+ "acc": {
+  "41": 0.8145,
+  "51": 0.2383,
+  "62": 0.0312,
+  "82": 0.0391
+ },
+ "retention": {
+  "41": 1.0,
+  "51": 0.2926,
+  "62": 0.0383,
+  "82": 0.048
+ },
+ "skipped_ks": []
+}

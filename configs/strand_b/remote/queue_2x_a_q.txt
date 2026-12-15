@@ -1,0 +1,2 @@
+# 2x pod a, added 30 Nov 11:00: Qwen3 s0 continuation (Tier P, 1 worker).
+configs/strand_b/remote/p_cont5_s0.yaml

@@ -1,0 +1,25 @@
+# Large pod. D-int on Qwen3-0.6B from the p_main CoT parent (B-C1 at Tier P).
+experiment: p_dint
+trainer: dint
+base:
+  group: A5
+  pretrained: Qwen/Qwen3-0.6B-Base
+  parent_experiment: p_main
+  parent_fmt: cot
+  amp: bf16
+  lr: 1.0e-4
+  k_train_max: 128
+  steps: 200000
+  stage_patience: 3000
+  lr_drop_patience: 1500
+  tokens_per_batch: 16384
+  micro_batch_tokens: 8192
+  warmup: 100
+  weight_decay: 0.0
+  eval_every: 500
+  eval_n: 256
+  max_tokens: 3.0e+8
+  max_time_s: 21600
+  ckpt_every_s: 1800
+grid:
+  seed: [0]

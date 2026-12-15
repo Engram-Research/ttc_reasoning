@@ -1,0 +1,22 @@
+{
+ "run": "runs/strand_b/b1_main/Z60_filler_L2_d128_nope_k128_s1",
+ "group": "Z60",
+ "fmt": "filler",
+ "pos": "nope",
+ "n_layers": 2,
+ "k_star": 24,
+ "K_train": 62,
+ "acc": {
+  "62": 0.3262,
+  "78": 0.1875,
+  "93": 0.0293,
+  "124": 0.0059
+ },
+ "retention": {
+  "62": 1.0,
+  "78": 0.5748,
+  "93": 0.0898,
+  "124": 0.0181
+ },
+ "skipped_ks": []
+}

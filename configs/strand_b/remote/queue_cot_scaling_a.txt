@@ -1,0 +1,4 @@
+# Large pod a (RTX PRO 6000), Tier X fp32, 4 workers (28 Nov): CoT scaling to cap 2048, fmt cot (9 cells).
+configs/strand_b/remote/b1_cot_scaling_a.yaml
+# Section 5, appended 27 Nov: dense-supervision decomposition (fills worker slots as the cot cells finish)
+configs/strand_b/remote/b1_dense.yaml

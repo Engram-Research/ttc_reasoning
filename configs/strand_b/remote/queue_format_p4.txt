@@ -1,0 +1,3 @@
+# 12 cells, L8, 4x patience
+configs/strand_b/format_controls/p4_both.yaml
+configs/strand_b/format_controls/p4_formats.yaml

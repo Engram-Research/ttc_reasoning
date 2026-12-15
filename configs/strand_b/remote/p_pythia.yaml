@@ -1,0 +1,32 @@
+# Large pod, Tier P, bf16 (plan 28 Nov, experiments_plan.md E4). Does the amount of pretraining set the
+# single-pass limit (B-C4: pretrained Qwen3-0.6B 16-48 vs. its random init 64 - >= 128)? Pythia-410M has
+# public checkpoints on one data order, so pretraining tokens vary with architecture, tokenizer and RoPE
+# fixed: step0 (the init itself, = P-rand), step1000 (~2B tokens), step8000 (~17B), step36000 (~75B),
+# step143000 (~300B, final). Every lr is a full cell (no 15-min pilot, which favours fast early movers),
+# with longer warmup; a second seed at the best lr per checkpoint follows (p_pythia_s1, written after).
+experiment: p_pythia
+base:
+  group: A5
+  fmt: direct
+  k_train_max: 128
+  steps: 200000
+  stage_patience: 3000
+  lr_drop_patience: 1500
+  tokens_per_batch: 16384
+  micro_batch_tokens: 8192
+  warmup: 500
+  weight_decay: 0.0
+  eval_every: 500
+  eval_n: 256
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+  amp: bf16
+  max_tokens: 3.0e+8
+  max_time_s: 21600
+  ckpt_every_s: 1800
+  save_dtype: bf16
+  lr_tag: true
+grid:
+  seed: [0]
+  pretrained: [EleutherAI/pythia-410m]
+  revision: [step0, step1000, step8000, step36000, step143000]
+  lr: [3.0e-4, 1.0e-4, 3.0e-5]

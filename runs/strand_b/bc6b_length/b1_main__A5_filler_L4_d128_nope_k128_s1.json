@@ -1,0 +1,22 @@
+{
+ "run": "runs/strand_b/b1_main/A5_filler_L4_d128_nope_k128_s1",
+ "group": "A5",
+ "fmt": "filler",
+ "pos": "nope",
+ "n_layers": 4,
+ "k_star": 8,
+ "K_train": 12,
+ "acc": {
+  "12": 0.875,
+  "15": 0.2676,
+  "18": 0.0371,
+  "24": 0.0293
+ },
+ "retention": {
+  "12": 1.0,
+  "15": 0.3058,
+  "18": 0.0424,
+  "24": 0.0335
+ },
+ "skipped_ks": []
+}

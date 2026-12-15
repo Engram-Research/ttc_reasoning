@@ -1,0 +1,22 @@
+{
+ "run": "runs/strand_b/b1_groups/PSL27_direct_L16_d128_rope_k128_s0",
+ "group": "PSL27",
+ "fmt": "direct",
+ "pos": "rope",
+ "n_layers": 16,
+ "k_star": 32,
+ "K_train": 41,
+ "acc": {
+  "41": 0.0996,
+  "51": 0.002,
+  "62": 0.002,
+  "82": 0.0039
+ },
+ "retention": {
+  "41": 1.0,
+  "51": 0.0201,
+  "62": 0.0201,
+  "82": 0.0392
+ },
+ "skipped_ks": []
+}

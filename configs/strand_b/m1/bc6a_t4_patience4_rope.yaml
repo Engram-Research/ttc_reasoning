@@ -1,0 +1,24 @@
+# Second Mac (M1 Pro 32 GB, MPS), Tier X, fp32. B-C6a T4 at 4x patience. In bc6a_strategy all 21 T4 cells but 2
+# stopped by plateau at exactly 13k steps (the minimum the rule allows: 6k + 2 x 3k + the first eval window) with
+# k_cur 2, while the bc6_pilot cell with the same config (T4 cot_echo RoPE s0) needed ~8k steps to leave k 2 and
+# then reached 32. So the T4 floor may be the patience window, not the task (as for PSL(2,7) / A5 in E5). Same
+# cells as bc6a_strategy T4 at stage / lr-drop patience 24k / 12k (the E5 recipe). RoPE and the 5% control first;
+# NoPE in bc6a_t4_patience4_nope.yaml. No wall-clock guard (local), step budget 200k.
+experiment: bc6a_t4_patience4
+trainer: extrap
+base:
+  task: T4
+  n_layers: 8
+  d_model: 128
+  n_heads: 2
+  pos: rope
+  k_train_max: 32
+  steps: 200000
+  stage_patience: 24000
+  lr_drop_patience: 12000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+grids:
+  - {seed: [0, 1, 2], fmt: [direct, cot, cot_echo]}
+  - {seed: [0], fmt: [direct, cot, cot_echo], control_frac: [0.05]}

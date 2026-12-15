@@ -1,0 +1,22 @@
+# 4x patience (b1_patience4: 24000 / 12000) rerun of core_formats.yaml, planned after the 1x runs stopped early. Separate family.
+# A5, d128, fp32, cap 128: the b1_main protocol. Baselines are retrained so that every comparison is on one machine.
+# fill_states = cot length + cot labels, no state fed back; copy = long output without states; with the direct baseline. L8, 9 cells.
+experiment: b3_formats_p4
+base:
+  group: A5
+  d_model: 128
+  n_heads: 2
+  pos: rope
+  k_train_max: 128
+  steps: 400000
+  stage_patience: 24000
+  lr_drop_patience: 12000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  monitor: false  # curves are scored locally from model.pt: eval/format_infer.py
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+grid:
+  seed: [0, 1, 2]
+  n_layers: [8]
+  fmt: [fill_states, copy, direct]

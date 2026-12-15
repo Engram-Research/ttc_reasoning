@@ -1,0 +1,4 @@
+# Round 3 pod (5 Dec, RTX 4090): the 18 A5/S5 head-split cells at L8 d64 4x (moved from the M1 queue; the 2x32 baseline is
+# in the same config, so the comparison stays on one machine). Pythia seed 1 runs separately, one cell at a time
+# (two 410M models plus the small workers do not fit in 24 GB).
+configs/strand_b/m1/b3_d64_heads.yaml

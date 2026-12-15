@@ -1,0 +1,20 @@
+# Pilot v2. v1 showed every k* equal to the last curriculum stage reached before the step budget ran
+# out, with cosine LR near zero in late stages, so v1 k* measured budget, not capacity.
+# v2: constant LR, 1.5x curriculum growth, finer eval grid, stop on plateau (6k steps without advance).
+# Question: is A5-direct k* bounded by depth while A5-CoT and Z60-direct keep advancing?
+experiment: b1_pilot_v2
+base:
+  d_model: 128
+  n_heads: 2
+  pos: rope
+  k_train_max: 64
+  steps: 30000
+  stage_patience: 6000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  seed: 0
+grid:
+  group: [A5, Z60]
+  fmt: [direct, cot]
+  n_layers: [2, 4]

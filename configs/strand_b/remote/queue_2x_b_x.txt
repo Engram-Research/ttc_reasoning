@@ -1,0 +1,3 @@
+# 2x RTX PRO 6000, pod b (30 Nov): Tier X, 5 workers next to the Tier P worker. E3 seed 1 first (longest), then B-C6a T4 4x patience.
+configs/strand_b/remote/b1_depth_form_s1_b.yaml
+configs/strand_b/remote/bc6a_t4_patience4_b.yaml

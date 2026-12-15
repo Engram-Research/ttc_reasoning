@@ -1,0 +1,2 @@
+# Large pod (RTX PRO 6000), Tier X fp32, 2 workers (28 Nov): dense-supervision direct arm and d512 direct.
+configs/strand_b/remote/b1_dense.yaml

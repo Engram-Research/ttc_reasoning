@@ -1,0 +1,22 @@
+{
+ "run": "runs/strand_b/b1_groups/S4_cot_L4_d128_rope_k128_s1",
+ "group": "S4",
+ "fmt": "cot",
+ "pos": "rope",
+ "n_layers": 4,
+ "k_star": 32,
+ "K_train": 41,
+ "acc": {
+  "41": 0.0312,
+  "51": 0.041,
+  "62": 0.0332,
+  "82": 0.0566
+ },
+ "retention": {
+  "41": 1.0,
+  "51": 1.3141,
+  "62": 1.0641,
+  "82": 1.8141
+ },
+ "skipped_ks": []
+}

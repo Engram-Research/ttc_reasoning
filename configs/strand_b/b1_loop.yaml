@@ -1,0 +1,24 @@
+# B-loop: depth without parameters on T1 (A5), direct answer. n_layers = effective depth (block
+# applications); n_unique distinct blocks are looped n_layers / n_unique times, with the input embedding
+# re-added each loop. Untied baselines at matched effective depth: b1_main L8 (A5 direct RoPE k* 24/8/24)
+# and b1_size L16. Prediction if depth, not parameters, bounds direct k*: k*(looped, L) ~ k*(untied, L)
+# at 1/8 - 1/16 of the block parameters. The final eval repeats at 0.5x, 1x, 2x, 4x loops (test-time
+# loop scaling); u1rr is trained with loops ~ U{8, ..., 32} so that extra loops have a chance to help.
+experiment: b1_loop
+base:
+  group: A5
+  fmt: direct
+  d_model: 128
+  n_heads: 2
+  pos: rope
+  k_train_max: 128
+  steps: 80000
+  stage_patience: 6000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+grids:
+  - {seed: [0, 1, 2], n_unique: [1], n_layers: [8, 16, 32]}           # one shared layer: 9
+  - {seed: [0, 1, 2], n_unique: [2], n_layers: [8]}                   # two shared layers: 3
+  - {seed: [0, 1, 2], n_unique: [1], n_layers: [16], loop_sample: [true]}  # random loop count: 3

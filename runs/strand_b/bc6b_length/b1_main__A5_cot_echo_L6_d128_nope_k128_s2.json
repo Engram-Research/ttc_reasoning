@@ -1,0 +1,22 @@
+{
+ "run": "runs/strand_b/b1_main/A5_cot_echo_L6_d128_nope_k128_s2",
+ "group": "A5",
+ "fmt": "cot_echo",
+ "pos": "nope",
+ "n_layers": 6,
+ "k_star": 128,
+ "K_train": 128,
+ "acc": {
+  "128": 0.9902,
+  "160": 0.0195,
+  "192": 0.0195,
+  "256": 0.0156
+ },
+ "retention": {
+  "128": 1.0,
+  "160": 0.0197,
+  "192": 0.0197,
+  "256": 0.0158
+ },
+ "skipped_ks": []
+}

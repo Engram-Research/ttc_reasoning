@@ -1,0 +1,23 @@
+# Round 3 (5 Dec), M4 Pro (MPS, fp32). The missing format-control cell: copy at L4 RoPE, with a same-machine direct
+# baseline. Same recipe as configs/strand_b/format_controls/l4_rope_formats.yaml (b3_formats ran on an RTX 5090;
+# these are a separate family because the machine differs). 6 cells.
+experiment: b3_formats_m4
+base:
+  group: A5
+  d_model: 128
+  n_heads: 2
+  pos: rope
+  k_train_max: 128
+  steps: 80000
+  stage_patience: 6000
+  lr_drop_patience: 3000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  monitor: false
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+  ckpt_every_s: 1800
+grid:
+  seed: [0, 1, 2]
+  n_layers: [4]
+  fmt: [copy, direct]

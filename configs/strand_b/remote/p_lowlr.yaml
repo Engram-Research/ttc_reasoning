@@ -1,0 +1,29 @@
+# Large pod, Tier P, bf16 (plan 28 Nov, experiments_plan.md E4). Low-lr controls for pretrained
+# Qwen3-0.6B direct. Its lr (3e-4) came from a 15-min pilot, which favours lrs that move fast early and
+# may overwrite pretrained features; random init used the same lr. At 3e-5 and 1e-5 with longer warmup,
+# full 0.3B-token cells. If either beats 3e-4 at matched tokens, the B-C4 gap is partly an lr artefact.
+experiment: p_lowlr
+base:
+  group: A5
+  fmt: direct
+  k_train_max: 128
+  steps: 200000
+  stage_patience: 3000
+  lr_drop_patience: 1500
+  tokens_per_batch: 16384
+  micro_batch_tokens: 8192
+  warmup: 500
+  weight_decay: 0.0
+  eval_every: 500
+  eval_n: 256
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+  amp: bf16
+  max_tokens: 3.0e+8
+  max_time_s: 21600
+  ckpt_every_s: 1800
+  save_dtype: bf16
+  lr_tag: true
+grid:
+  seed: [0]
+  pretrained: [Qwen/Qwen3-0.6B-Base]
+  lr: [3.0e-5, 1.0e-5]

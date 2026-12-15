@@ -1,0 +1,4 @@
+# 2x RTX PRO 6000, pod b (30 Nov): Tier P, 1 worker. E4 missing cell, then seed 1 for step36000 / step143000.
+configs/strand_b/remote/p_pythia_end2.yaml
+!bash scripts/remote/pick_pythia_lr36.sh
+configs/strand_b/remote/p_pythia_s1_b.yaml

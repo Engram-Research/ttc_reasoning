@@ -1,0 +1,21 @@
+# Large pod. D-int on the Tier M deep shape from the m_shapes CoT parents.
+experiment: m_dint
+trainer: dint
+base:
+  group: A5
+  n_layers: 32
+  d_model: 384
+  n_heads: 6
+  pos: rope
+  parent_experiment: m_shapes
+  parent_fmt: cot
+  amp: bf16
+  lr: 3.0e-4
+  k_train_max: 128
+  steps: 120000
+  tokens_per_batch: 32768
+  max_tokens: 1.0e+9
+  max_time_s: 10800
+  ckpt_every_s: 1800
+grid:
+  seed: [0, 1]

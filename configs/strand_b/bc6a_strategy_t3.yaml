@@ -1,0 +1,18 @@
+# Local fallback for bc6a_strategy (same experiment name, same cells) with T4 removed: used by
+# scripts/local/chain_30h.sh only if the bc6_pilot T4 cells stay at the floor (T4 was at chance in the 300-step check).
+experiment: bc6a_strategy
+trainer: extrap
+base:
+  n_layers: 8
+  d_model: 128
+  n_heads: 2
+  k_train_max: 32
+  steps: 80000
+  stage_patience: 6000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  max_time_s: 14400  # 4 h guard per cell
+grids:
+  - {seed: [0, 1, 2], task: [T3], fmt: [direct, cot, cot_echo], pos: [rope, nope]}
+  - {seed: [0], task: [T3], fmt: [direct, cot, cot_echo], pos: [rope], control_frac: [0.05]}

@@ -1,0 +1,22 @@
+{
+ "run": "runs/strand_b/b1_dense/A5_dense_L4_d512_nope_k256_s1",
+ "group": "A5",
+ "fmt": "direct",
+ "pos": "nope",
+ "n_layers": 4,
+ "k_star": 6,
+ "K_train": 8,
+ "acc": {
+  "8": 0.252,
+  "10": 0.0254,
+  "12": 0.0137,
+  "16": 0.0156
+ },
+ "retention": {
+  "8": 1.0,
+  "10": 0.1008,
+  "12": 0.0544,
+  "16": 0.0619
+ },
+ "skipped_ks": []
+}

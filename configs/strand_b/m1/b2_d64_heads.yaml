@@ -1,0 +1,21 @@
+# Second Mac, M1 Pro 32 GB (MPS), Tier X, fp32 (30 Nov, review round). The d = 64 head split that was never tried:
+# PSL(2,7) at L8 d64 stayed at k* = 2 with 2x32 and 1x64 heads, a 16x MLP and 4x patience; S4 d64 was rescued by a
+# 16x MLP (12 -> 32). F5 found more heads helped at d128 under RoPE. Here d64 with 4x16 and 8x8 heads at 4x patience.
+experiment: b2_d64_heads
+base:
+  fmt: direct
+  n_layers: 8
+  d_model: 64
+  pos: rope
+  k_train_max: 128
+  steps: 400000
+  stage_patience: 24000
+  lr_drop_patience: 12000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+  ckpt_every_s: 1800
+grids:
+  - {seed: [0, 1, 2], group: [PSL27], n_heads: [4, 8]}
+  - {seed: [0, 1, 2], group: [S4], n_heads: [4]}

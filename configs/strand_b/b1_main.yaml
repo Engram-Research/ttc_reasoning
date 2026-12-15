@@ -1,0 +1,27 @@
+# B1 main sweep, T1 (A5) vs T2 (Z60), single box. 168 cells, ordered by seed.
+# Pilot findings baked in:
+#   - Z60 direct reached k*=64 at L2 and L4 on budget (v3), so k cap 128 and 80k steps.
+#   - Both CoT formats are bottlenecked by k-dependent retrieval at L2 (v3, echo pilot), so CoT arms
+#     start at L4. Plain CoT under-reads Z60 at L4 (24 vs 64 with echo), so both formats are run.
+experiment: b1_main
+base:
+  d_model: 128
+  n_heads: 2
+  k_train_max: 128
+  steps: 80000
+  stage_patience: 6000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+grids:
+  - seed: [0, 1, 2]
+    group: [A5, Z60]
+    fmt: [direct, filler]
+    n_layers: [2, 4, 6, 8]
+    pos: [rope, nope]
+  - seed: [0, 1, 2]
+    group: [A5, Z60]
+    fmt: [cot, cot_echo]
+    n_layers: [4, 6, 8]
+    pos: [rope, nope]

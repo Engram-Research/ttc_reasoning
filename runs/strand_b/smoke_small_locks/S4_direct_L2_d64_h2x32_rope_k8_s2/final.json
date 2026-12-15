@@ -1,0 +1,16 @@
+{
+  "acc": {
+    "1": 0.03125,
+    "2": 0.03125,
+    "4": 0.0,
+    "8": 0.046875
+  },
+  "k_star": 0,
+  "name": "S4_direct_L2_d64_h2x32_rope_k8_s2",
+  "params": 102656,
+  "train_s": 1.1,
+  "steps_run": 60,
+  "stop_reason": "budget",
+  "k_cur_final": 2,
+  "lr": 0.001
+}

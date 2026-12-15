@@ -1,0 +1,22 @@
+# Large pod, Tier X, fp32 (28 Nov). A5 direct ladder on the cloud at standard patience, b1_groups' exact base.
+# The S4 / PSL(2,7) ladder cells ran on the cloud (b1_groups, CUDA), the A5 ones locally (b1_main, MPS), and
+# same-config replicates differ by platform (b1_main L8 24/8/24 vs b1_precision 64/12/32). With these cells
+# every group has a cloud ladder at 1x patience, and b1_patience4 adds 4x for all three, so patience and
+# platform separate. L8 d128 is b1_precision (same config, cloud) and is not repeated.
+experiment: b1_groups_a5
+base:
+  group: A5
+  fmt: direct
+  d_model: 128
+  n_heads: 2
+  pos: rope
+  k_train_max: 128
+  steps: 80000
+  stage_patience: 6000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+grids:
+  - {seed: [0, 1, 2], n_layers: [2, 4, 8, 16], d_model: [64]}
+  - {seed: [0, 1, 2], n_layers: [2, 4, 16], d_model: [128]}

@@ -1,0 +1,22 @@
+{
+ "run": "runs/strand_b/b1_depth/A5_direct_L24_d128_rope_k128_s1",
+ "group": "A5",
+ "fmt": "direct",
+ "pos": "rope",
+ "n_layers": 24,
+ "k_star": 24,
+ "K_train": 27,
+ "acc": {
+  "27": 0.4824,
+  "34": 0.0195,
+  "40": 0.0176,
+  "54": 0.0156
+ },
+ "retention": {
+  "27": 1.0,
+  "34": 0.0404,
+  "40": 0.0365,
+  "54": 0.0323
+ },
+ "skipped_ks": []
+}

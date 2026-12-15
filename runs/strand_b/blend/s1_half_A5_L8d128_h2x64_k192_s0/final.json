@@ -1,0 +1,251 @@
+{
+  "name": "s1_half_A5_L8d128_h2x64_k192_s0",
+  "params": 1626368,
+  "tokens": 327685754,
+  "tokens_real": 231616951,
+  "group_tokens": {
+    "A5": 327685754
+  },
+  "steps_run": 20010,
+  "train_s": 6111.0,
+  "stop_reason": "tokens",
+  "k_cur_final": {
+    "A5": 18
+  },
+  "group_status": {
+    "A5": "advancing"
+  },
+  "k_star": 16,
+  "k_star_tf": 16,
+  "acc": [
+    {
+      "k": 1,
+      "acc": 1.0,
+      "acc_tf": 1.0,
+      "step_p": null,
+      "seq_tokens": null
+    },
+    {
+      "k": 2,
+      "acc": 1.0,
+      "acc_tf": 1.0,
+      "step_p": null,
+      "seq_tokens": null
+    },
+    {
+      "k": 3,
+      "acc": 1.0,
+      "acc_tf": 1.0,
+      "step_p": null,
+      "seq_tokens": null
+    },
+    {
+      "k": 4,
+      "acc": 0.999218761920929,
+      "acc_tf": 0.999218761920929,
+      "step_p": null,
+      "seq_tokens": null
+    },
+    {
+      "k": 6,
+      "acc": 1.0,
+      "acc_tf": 1.0,
+      "step_p": null,
+      "seq_tokens": null
+    },
+    {
+      "k": 8,
+      "acc": 0.9945312738418579,
+      "acc_tf": 0.9945312738418579,
+      "step_p": null,
+      "seq_tokens": null
+    },
+    {
+      "k": 12,
+      "acc": 0.98828125,
+      "acc_tf": 0.98828125,
+      "step_p": null,
+      "seq_tokens": null
+    },
+    {
+      "k": 16,
+      "acc": 0.953125,
+      "acc_tf": 0.953125,
+      "step_p": null,
+      "seq_tokens": null
+    },
+    {
+      "k": 24,
+      "acc": 0.01328125037252903,
+      "acc_tf": 0.01328125037252903,
+      "step_p": null,
+      "seq_tokens": null
+    },
+    {
+      "k": 32,
+      "acc": 0.01328125037252903,
+      "acc_tf": 0.01328125037252903,
+      "step_p": null,
+      "seq_tokens": null
+    },
+    {
+      "k": 48,
+      "acc": 0.015625,
+      "acc_tf": 0.015625,
+      "step_p": null,
+      "seq_tokens": null
+    },
+    {
+      "k": 64,
+      "acc": 0.01015624962747097,
+      "acc_tf": 0.01015624962747097,
+      "step_p": null,
+      "seq_tokens": null
+    },
+    {
+      "k": 96,
+      "acc": 0.01328125037252903,
+      "acc_tf": 0.01328125037252903,
+      "step_p": null,
+      "seq_tokens": null
+    },
+    {
+      "k": 128,
+      "acc": 0.01796874962747097,
+      "acc_tf": 0.01796874962747097,
+      "step_p": null,
+      "seq_tokens": null
+    },
+    {
+      "k": 192,
+      "acc": 0.01796874962747097,
+      "acc_tf": 0.01796874962747097,
+      "step_p": null,
+      "seq_tokens": null
+    }
+  ],
+  "groups": {
+    "A5": {
+      "group": "A5",
+      "curve": [
+        {
+          "k": 1,
+          "acc": 1.0,
+          "acc_tf": 1.0,
+          "step_p": null,
+          "seq_tokens": null
+        },
+        {
+          "k": 2,
+          "acc": 1.0,
+          "acc_tf": 1.0,
+          "step_p": null,
+          "seq_tokens": null
+        },
+        {
+          "k": 3,
+          "acc": 1.0,
+          "acc_tf": 1.0,
+          "step_p": null,
+          "seq_tokens": null
+        },
+        {
+          "k": 4,
+          "acc": 0.999218761920929,
+          "acc_tf": 0.999218761920929,
+          "step_p": null,
+          "seq_tokens": null
+        },
+        {
+          "k": 6,
+          "acc": 1.0,
+          "acc_tf": 1.0,
+          "step_p": null,
+          "seq_tokens": null
+        },
+        {
+          "k": 8,
+          "acc": 0.9945312738418579,
+          "acc_tf": 0.9945312738418579,
+          "step_p": null,
+          "seq_tokens": null
+        },
+        {
+          "k": 12,
+          "acc": 0.98828125,
+          "acc_tf": 0.98828125,
+          "step_p": null,
+          "seq_tokens": null
+        },
+        {
+          "k": 16,
+          "acc": 0.953125,
+          "acc_tf": 0.953125,
+          "step_p": null,
+          "seq_tokens": null
+        },
+        {
+          "k": 24,
+          "acc": 0.01328125037252903,
+          "acc_tf": 0.01328125037252903,
+          "step_p": null,
+          "seq_tokens": null
+        },
+        {
+          "k": 32,
+          "acc": 0.01328125037252903,
+          "acc_tf": 0.01328125037252903,
+          "step_p": null,
+          "seq_tokens": null
+        },
+        {
+          "k": 48,
+          "acc": 0.015625,
+          "acc_tf": 0.015625,
+          "step_p": null,
+          "seq_tokens": null
+        },
+        {
+          "k": 64,
+          "acc": 0.01015624962747097,
+          "acc_tf": 0.01015624962747097,
+          "step_p": null,
+          "seq_tokens": null
+        },
+        {
+          "k": 96,
+          "acc": 0.01328125037252903,
+          "acc_tf": 0.01328125037252903,
+          "step_p": null,
+          "seq_tokens": null
+        },
+        {
+          "k": 128,
+          "acc": 0.01796874962747097,
+          "acc_tf": 0.01796874962747097,
+          "step_p": null,
+          "seq_tokens": null
+        },
+        {
+          "k": 192,
+          "acc": 0.01796874962747097,
+          "acc_tf": 0.01796874962747097,
+          "step_p": null,
+          "seq_tokens": null
+        }
+      ],
+      "k_star": 16,
+      "k_star_tf": 16,
+      "k90": 16.37093949054807,
+      "k_first_fail": 24,
+      "censored": false,
+      "threshold": 0.9
+    }
+  },
+  "eval_groups": [
+    "A5"
+  ],
+  "threshold": 0.9,
+  "seed": 0,
+  "lr": 0.001
+}

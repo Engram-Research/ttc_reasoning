@@ -1,0 +1,22 @@
+{
+ "run": "runs/strand_b/b1_dint/A5_dint_L6_d128_nope_k128_s2",
+ "group": "A5",
+ "fmt": "direct",
+ "pos": "nope",
+ "n_layers": 6,
+ "k_star": 4,
+ "K_train": 5,
+ "acc": {
+  "5": 0.6855,
+  "6": 0.5117,
+  "8": 0.0117,
+  "10": 0.0078
+ },
+ "retention": {
+  "5": 1.0,
+  "6": 0.7465,
+  "8": 0.0171,
+  "10": 0.0114
+ },
+ "skipped_ks": []
+}

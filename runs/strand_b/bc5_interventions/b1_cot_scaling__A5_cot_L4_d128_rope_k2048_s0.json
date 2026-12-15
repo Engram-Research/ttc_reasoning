@@ -1,0 +1,195 @@
+{
+ "run": "runs/strand_b/b1_cot_scaling/A5_cot_L4_d128_rope_k2048_s0",
+ "group": "A5",
+ "fmt": "cot",
+ "pos": "rope",
+ "n_layers": 4,
+ "k_star": 8,
+ "k_star_direct": null,
+ "chance": 0.0167,
+ "rows": [
+  {
+   "k": 4,
+   "k_le_kstar_direct": null,
+   "acc": 1.0,
+   "p": 1.0,
+   "p_pow_k": 1.0,
+   "clean_j1": {
+    "acc": 1.0,
+    "follow": 1.0
+   },
+   "corrupt_j1": {
+    "acc": 0.0,
+    "follow": 1.0
+   },
+   "foreign_j1": {
+    "acc": 0.0137,
+    "follow": 1.0
+   },
+   "foreign_retention_j1": -0.003,
+   "clean_j2": {
+    "acc": 1.0,
+    "follow": 1.0
+   },
+   "corrupt_j2": {
+    "acc": 0.0,
+    "follow": 1.0
+   },
+   "foreign_j2": {
+    "acc": 0.0254,
+    "follow": 1.0
+   },
+   "shuffle_j2": {
+    "acc": 0.5293,
+    "follow": 1.0
+   },
+   "foreign_retention_j2": 0.0089,
+   "clean_j3": {
+    "acc": 1.0,
+    "follow": 1.0
+   },
+   "corrupt_j3": {
+    "acc": 0.0,
+    "follow": 1.0
+   },
+   "foreign_j3": {
+    "acc": 0.0176,
+    "follow": 1.0
+   },
+   "shuffle_j3": {
+    "acc": 0.3594,
+    "follow": 1.0
+   },
+   "foreign_retention_j3": 0.0009
+  },
+  {
+   "k": 8,
+   "k_le_kstar_direct": null,
+   "acc": 1.0,
+   "p": 1.0,
+   "p_pow_k": 1.0,
+   "clean_j2": {
+    "acc": 1.0,
+    "follow": 1.0
+   },
+   "corrupt_j2": {
+    "acc": 0.0,
+    "follow": 1.0
+   },
+   "foreign_j2": {
+    "acc": 0.0234,
+    "follow": 1.0
+   },
+   "shuffle_j2": {
+    "acc": 0.5039,
+    "follow": 1.0
+   },
+   "foreign_retention_j2": 0.0068,
+   "clean_j4": {
+    "acc": 1.0,
+    "follow": 1.0
+   },
+   "corrupt_j4": {
+    "acc": 0.0,
+    "follow": 1.0
+   },
+   "foreign_j4": {
+    "acc": 0.0273,
+    "follow": 1.0
+   },
+   "shuffle_j4": {
+    "acc": 0.2676,
+    "follow": 1.0
+   },
+   "foreign_retention_j4": 0.0108,
+   "clean_j6": {
+    "acc": 1.0,
+    "follow": 1.0
+   },
+   "corrupt_j6": {
+    "acc": 0.0,
+    "follow": 1.0
+   },
+   "foreign_j6": {
+    "acc": 0.0137,
+    "follow": 1.0
+   },
+   "shuffle_j6": {
+    "acc": 0.1719,
+    "follow": 1.0
+   },
+   "foreign_retention_j6": -0.003
+  },
+  {
+   "k": 16,
+   "k_le_kstar_direct": null,
+   "acc": 0.0117,
+   "p": 0.8164,
+   "p_pow_k": 0.0389,
+   "clean_j4": {
+    "acc": 0.0137,
+    "follow": 0.0137
+   },
+   "corrupt_j4": {
+    "acc": 0.0156,
+    "follow": 0.0215
+   },
+   "foreign_j4": {
+    "acc": 0.0098,
+    "follow": 0.0195
+   },
+   "shuffle_j4": {
+    "acc": 0.0039,
+    "follow": 0.0078
+   },
+   "clean_j8": {
+    "acc": 0.0137,
+    "follow": 0.0137
+   },
+   "corrupt_j8": {
+    "acc": 0.0234,
+    "follow": 0.0195
+   },
+   "foreign_j8": {
+    "acc": 0.0156,
+    "follow": 0.0215
+   },
+   "shuffle_j8": {
+    "acc": 0.0156,
+    "follow": 0.0195
+   },
+   "clean_j12": {
+    "acc": 0.0137,
+    "follow": 0.0137
+   },
+   "corrupt_j12": {
+    "acc": 0.0137,
+    "follow": 0.0117
+   },
+   "foreign_j12": {
+    "acc": 0.0137,
+    "follow": 0.0137
+   },
+   "shuffle_j12": {
+    "acc": 0.0273,
+    "follow": 0.0176
+   }
+  }
+ ],
+ "probe": {
+  "k": 8,
+  "chance": 0.0167,
+  "answer": [
+   0.0156,
+   0.0151,
+   0.0161,
+   0.0161
+  ],
+  "s1": [
+   0.5913,
+   1.0,
+   1.0,
+   1.0
+  ]
+ }
+}

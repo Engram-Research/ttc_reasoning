@@ -1,0 +1,22 @@
+# B-C6a T4 at 4x patience, pod a of 2 (30 Nov): the cells of configs/strand_b/m1/bc6a_t4_patience4_{rope,nope}.yaml
+# not started on the M1 (which keeps its running cells); same recipe and experiment, so results merge.
+experiment: bc6a_t4_patience4
+trainer: extrap
+base:
+  task: T4
+  n_layers: 8
+  d_model: 128
+  n_heads: 2
+  pos: nope
+  k_train_max: 32
+  steps: 200000
+  stage_patience: 24000
+  lr_drop_patience: 12000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+grids:
+  - {seed: [2], fmt: [cot_echo], pos: [rope]}
+  - {seed: [0], fmt: [direct, cot, cot_echo]}
+  - {seed: [1], fmt: [direct]}
+  - {seed: [2], fmt: [cot], pos: [rope]}  # left unfinished on the M1 (stopped 30 Nov), restarted here

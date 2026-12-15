@@ -1,0 +1,21 @@
+# Local filler for E3 (29 Nov): runs on a worker freed while b1_depth_form_local (L16, L32) is still going. Same recipe
+# and experiment; L8 gives the doubling series L8 / L16 / L32 at cap 512, L24 the midpoint of the L16 -> L32 step.
+experiment: b1_depth_form
+base:
+  group: A5
+  fmt: direct
+  d_model: 128
+  n_heads: 2
+  pos: rope
+  k_train_max: 512
+  steps: 800000
+  stage_patience: 24000
+  lr_drop_patience: 12000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256, 384, 512]
+  ckpt_every_s: 1800
+grid:
+  seed: [0]
+  n_layers: [8, 24]

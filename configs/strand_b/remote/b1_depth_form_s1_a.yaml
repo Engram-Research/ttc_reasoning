@@ -1,0 +1,21 @@
+# E3 seed 1 (30 Nov), pod a of 2: same recipe as ../b1_depth_form_local.yaml (seed 0 ran locally), so the depth
+# result does not rest on one seed. Split L8 + L32 / L16 + L24 so each pod has one long cell.
+experiment: b1_depth_form
+base:
+  group: A5
+  fmt: direct
+  d_model: 128
+  n_heads: 2
+  pos: rope
+  k_train_max: 512
+  steps: 800000
+  stage_patience: 24000
+  lr_drop_patience: 12000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256, 384, 512]
+  ckpt_every_s: 1800
+grid:
+  seed: [1]
+  n_layers: [8, 32]

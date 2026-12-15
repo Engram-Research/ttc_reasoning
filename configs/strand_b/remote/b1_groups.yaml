@@ -1,0 +1,25 @@
+# Small pod (4090), Tier X, fp32. Group ladder (strand_b_proposal.md 4.1): S4 (solvable, ACC0) and
+# PSL(2,7) (non-solvable, NC1-complete) next to A5 and Z60. Prediction: direct k* tracks solvability
+# (S4 ~ Z60 > A5 ~ PSL27) at every depth; CoT closes the gap for all four.
+experiment: b1_groups
+base:
+  d_model: 128
+  n_heads: 2
+  pos: rope
+  k_train_max: 128
+  steps: 80000
+  stage_patience: 6000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+grids:
+  - seed: [0, 1, 2]
+    group: [S4, PSL27]
+    fmt: [direct]
+    n_layers: [2, 4, 8, 16]
+    d_model: [64, 128]
+  - seed: [0, 1, 2]
+    group: [S4, PSL27]
+    fmt: [cot, cot_echo]
+    n_layers: [4, 8]

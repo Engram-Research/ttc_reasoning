@@ -1,0 +1,22 @@
+# Large pod, Tier X, fp32 (27 Nov). NoPE control for b1_cot_scaling_a (plain CoT, RoPE). There, plain CoT
+# L2/L4 plateaued at k* 8-16 with teacher-forced step_p at k=32 near 0.08 (long-range lookup of x_i fails),
+# while b1_main plain CoT L4/L6 under NoPE reached the 128 cap in every seed. Same protocol as
+# b1_cot_scaling_a except pos; L8 left out (RoPE L8 already reached 512 in b1_cot_uncensored).
+experiment: b1_cot_scaling_nope
+base:
+  group: A5
+  d_model: 128
+  n_heads: 2
+  pos: nope
+  k_train_max: 2048
+  steps: 400000
+  stage_patience: 6000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 4, 8, 16, 32, 64, 96, 128, 192, 256, 384, 512, 768, 1024, 1536, 2048]
+  max_time_s: 28800  # 8 h guard (27 Nov: keeps the worst case within the remaining credit)
+grid:
+  seed: [0, 1, 2]
+  fmt: [cot]
+  n_layers: [2, 4]

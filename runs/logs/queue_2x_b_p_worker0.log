@@ -1,0 +1,243 @@
+=== worker 0 pass 1 2026-11-29 21:57:32
+--- grid: configs/strand_b/remote/p_pythia_end2.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+[1/1] A5_direct_pythia-410m@step36000_pretrained_k128_s0_bf16_lr3e-05
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 7518.43it/s]
+/workspace/venv/lib/python3.14/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+{"step": 500, "loss": 5.192703611101024e-06, "k_cur": 2, "lr": 3e-05, "elapsed_s": 611.0, "acc": {"1": 1.0, "2": 1.0, "3": 0.03125, "4": 0.01953125}, "k_star": 2}
+{"step": 1000, "loss": 0.5715556740760803, "k_cur": 3, "lr": 3e-05, "elapsed_s": 1165.1, "acc": {"1": 1.0, "2": 1.0, "3": 0.12109375, "4": 0.03125, "6": 0.01953125}, "k_star": 2}
+{"step": 1500, "loss": 0.45110782980918884, "k_cur": 3, "lr": 3e-05, "elapsed_s": 1656.1, "acc": {"1": 1.0, "2": 1.0, "3": 0.4296875, "4": 0.03515625, "6": 0.01953125}, "k_star": 2}
+{"step": 2000, "loss": 0.17208875715732574, "k_cur": 3, "lr": 3e-05, "elapsed_s": 2150.6, "acc": {"1": 1.0, "2": 1.0, "3": 0.74609375, "4": 0.04296875, "6": 0.0234375}, "k_star": 2}
+{"step": 2500, "loss": 0.06735629588365555, "k_cur": 3, "lr": 3e-05, "elapsed_s": 2647.9, "acc": {"1": 1.0, "2": 1.0, "3": 0.87890625, "4": 0.06640625, "6": 0.01953125}, "k_star": 2}
+{"step": 3000, "loss": 0.045502353459596634, "k_cur": 3, "lr": 3e-05, "elapsed_s": 3138.3, "acc": {"1": 1.0, "2": 1.0, "3": 0.94921875, "4": 0.0859375, "6": 0.03125}, "k_star": 3}
+{"step": 3500, "loss": 0.021654989570379257, "k_cur": 3, "lr": 3e-05, "elapsed_s": 3627.7, "acc": {"1": 1.0, "2": 1.0, "3": 0.94140625, "4": 0.0546875, "6": 0.03125}, "k_star": 3}
+{"step": 4000, "loss": 0.0015597365563735366, "k_cur": 3, "lr": 6e-06, "elapsed_s": 4117.1, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 0.08203125, "6": 0.01953125}, "k_star": 3}
+{"step": 4500, "loss": 0.8521691560745239, "k_cur": 5, "lr": 3e-05, "elapsed_s": 4570.3, "acc": {"1": 1.0, "2": 1.0, "3": 0.89453125, "4": 0.0546875, "6": 0.03125, "8": 0.015625}, "k_star": 2}
+{"step": 5000, "loss": 0.8252299427986145, "k_cur": 5, "lr": 3e-05, "elapsed_s": 4893.1, "acc": {"1": 1.0, "2": 1.0, "3": 0.94140625, "4": 0.08984375, "6": 0.01171875, "8": 0.0234375}, "k_star": 3}
+{"step": 5500, "loss": 0.8330755829811096, "k_cur": 5, "lr": 3e-05, "elapsed_s": 5213.5, "acc": {"1": 1.0, "2": 1.0, "3": 0.9609375, "4": 0.1015625, "6": 0.015625, "8": 0.0234375}, "k_star": 3}
+{"step": 6000, "loss": 0.8089683055877686, "k_cur": 5, "lr": 3e-05, "elapsed_s": 5533.7, "acc": {"1": 1.0, "2": 1.0, "3": 0.94140625, "4": 0.0625, "6": 0.00390625, "8": 0.01953125}, "k_star": 3}
+{"step": 6500, "loss": 0.7841213941574097, "k_cur": 5, "lr": 3e-05, "elapsed_s": 5853.9, "acc": {"1": 1.0, "2": 1.0, "3": 0.94140625, "4": 0.10546875, "6": 0.01171875, "8": 0.01171875}, "k_star": 3}
+{"step": 7000, "loss": 0.43179020285606384, "k_cur": 5, "lr": 3e-05, "elapsed_s": 6101.9, "acc": {"1": 1.0, "2": 1.0, "3": 0.98046875, "4": 0.85546875, "6": 0.05078125, "8": 0.01171875}, "k_star": 3}
+{"step": 7500, "loss": 0.1131201684474945, "k_cur": 5, "lr": 6e-06, "elapsed_s": 6357.1, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 0.984375, "6": 0.07421875, "8": 0.015625}, "k_star": 4}
+{"step": 8000, "loss": 0.014768481254577637, "k_cur": 5, "lr": 6e-06, "elapsed_s": 6605.5, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 0.99609375, "6": 0.1640625, "8": 0.015625}, "k_star": 4}
+{"step": 8500, "loss": 0.28658345341682434, "k_cur": 8, "lr": 3e-05, "elapsed_s": 6841.7, "acc": {"1": 1.0, "2": 1.0, "3": 0.99609375, "4": 0.98046875, "6": 0.875, "8": 0.27734375, "12": 0.01171875, "16": 0.02734375}, "k_star": 4}
+{"step": 9000, "loss": 0.054800983518362045, "k_cur": 8, "lr": 3e-05, "elapsed_s": 7077.8, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 0.96875, "8": 0.765625, "12": 0.0078125, "16": 0.01953125}, "k_star": 6}
+{"step": 9500, "loss": 0.033801473677158356, "k_cur": 8, "lr": 3e-05, "elapsed_s": 7314.1, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 0.9921875, "8": 0.90234375, "12": 0.015625, "16": 0.0078125}, "k_star": 8}
+{"step": 10000, "loss": 0.013474497944116592, "k_cur": 8, "lr": 3e-05, "elapsed_s": 7549.8, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 0.984375, "8": 0.890625, "12": 0.01171875, "16": 0.01953125}, "k_star": 6}
+{"step": 10500, "loss": 0.014819192700088024, "k_cur": 8, "lr": 3e-05, "elapsed_s": 7786.2, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 0.98828125, "8": 0.93359375, "12": 0.0234375, "16": 0.03125}, "k_star": 8}
+{"step": 11000, "loss": 0.013129234313964844, "k_cur": 8, "lr": 3e-05, "elapsed_s": 8229.8, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 0.99609375, "6": 0.9921875, "8": 0.953125, "12": 0.01953125, "16": 0.01171875}, "k_star": 8}
+{"step": 11500, "loss": 0.00024741620291024446, "k_cur": 8, "lr": 6e-06, "elapsed_s": 8848.0, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 0.02734375, "16": 0.01953125}, "k_star": 8}
+{"step": 12000, "loss": 0.15817278623580933, "k_cur": 12, "lr": 3e-05, "elapsed_s": 9413.7, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 0.99609375, "8": 1.0, "12": 0.15625, "16": 0.015625, "24": 0.01171875}, "k_star": 8}
+{"step": 12500, "loss": 0.11051871627569199, "k_cur": 12, "lr": 3e-05, "elapsed_s": 9973.6, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 1.0, "8": 0.99609375, "12": 0.59765625, "16": 0.0234375, "24": 0.0078125}, "k_star": 8}
+{"step": 13000, "loss": 0.0645376592874527, "k_cur": 12, "lr": 3e-05, "elapsed_s": 10536.0, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 1.0, "8": 0.984375, "12": 0.71875, "16": 0.01953125, "24": 0.0234375}, "k_star": 8}
+{"step": 13500, "loss": 0.049864910542964935, "k_cur": 12, "lr": 3e-05, "elapsed_s": 11109.3, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 1.0, "8": 0.99609375, "12": 0.75, "16": 0.015625, "24": 0.0078125}, "k_star": 8}
+{"step": 14000, "loss": 0.03174819052219391, "k_cur": 12, "lr": 3e-05, "elapsed_s": 11670.4, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 1.0, "8": 0.99609375, "12": 0.7421875, "16": 0.01171875, "24": 0.00390625}, "k_star": 8}
+{"step": 14500, "loss": 0.042648207396268845, "k_cur": 12, "lr": 3e-05, "elapsed_s": 12234.5, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 1.0, "8": 0.99609375, "12": 0.7890625, "16": 0.0078125, "24": 0.015625}, "k_star": 8}
+{"step": 15000, "loss": 0.0037307546008378267, "k_cur": 12, "lr": 6e-06, "elapsed_s": 12796.1, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 0.9765625, "16": 0.01953125, "24": 0.01171875}, "k_star": 12}
+{"step": 15500, "loss": 0.003645413788035512, "k_cur": 12, "lr": 6e-06, "elapsed_s": 13367.2, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 0.96484375, "16": 0.015625, "24": 0.015625}, "k_star": 12}
+{"step": 16000, "loss": 0.6248219609260559, "k_cur": 18, "lr": 3e-05, "elapsed_s": 13875.2, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 1.0, "8": 0.98828125, "12": 0.78515625, "16": 0.01171875, "24": 0.03125, "32": 0.015625}, "k_star": 8}
+{"step": 16500, "loss": 0.612332820892334, "k_cur": 18, "lr": 3e-05, "elapsed_s": 14354.6, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 1.0, "8": 0.99609375, "12": 0.84765625, "16": 0.01953125, "24": 0.01953125, "32": 0.01171875}, "k_star": 8}
+{"step": 17000, "loss": 0.5045047998428345, "k_cur": 18, "lr": 3e-05, "elapsed_s": 14830.8, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 0.8203125, "16": 0.0234375, "24": 0.0234375, "32": 0.0234375}, "k_star": 8}
+{"step": 17500, "loss": 0.5261319875717163, "k_cur": 18, "lr": 3e-05, "elapsed_s": 15316.2, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 0.99609375, "8": 1.0, "12": 0.875, "16": 0.00390625, "24": 0.00390625, "32": 0.0078125}, "k_star": 8}
+{"step": 18000, "loss": 0.5537329912185669, "k_cur": 18, "lr": 3e-05, "elapsed_s": 15799.2, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 0.875, "16": 0.015625, "24": 0.0234375, "32": 0.00390625}, "k_star": 8}
+{"step": 18500, "loss": 0.4703081250190735, "k_cur": 18, "lr": 3e-05, "elapsed_s": 16275.5, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 0.9921875, "6": 1.0, "8": 1.0, "12": 0.91015625, "16": 0.01953125, "24": 0.015625, "32": 0.01953125}, "k_star": 12}
+{"name": "A5_direct_pythia-410m@step36000_pretrained_k128_s0_bf16_lr3e-05", "k_star": 12, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 1.0, "8": 0.99609375, "12": 0.921875, "16": 0.0234375, "24": 0.0234375, "32": 0.01171875, "48": 0.015625, "64": 0.01953125, "96": 0.0234375, "128": 0.04296875}}
+--- cmd: bash scripts/remote/pick_pythia_lr36.sh
+step36000 seed-1 lr: 1.0e-4
+--- grid: configs/strand_b/remote/p_pythia_s1_b.yaml
+2 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+[1/2] A5_direct_pythia-410m@step143000_pretrained_k128_s1_bf16_lr3e-05
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 170/292 [00:00<00:00, 1689.37it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 1664.52it/s]
+/workspace/venv/lib/python3.14/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+{"step": 500, "loss": 0.006290420424193144, "k_cur": 2, "lr": 3e-05, "elapsed_s": 624.7, "acc": {"1": 1.0, "2": 1.0, "3": 0.0234375, "4": 0.015625}, "k_star": 2}
+{"step": 1000, "loss": 0.6301898956298828, "k_cur": 3, "lr": 3e-05, "elapsed_s": 1209.8, "acc": {"1": 1.0, "2": 0.984375, "3": 0.06640625, "4": 0.0078125, "6": 0.0078125}, "k_star": 2}
+{"step": 1500, "loss": 0.5793758034706116, "k_cur": 3, "lr": 3e-05, "elapsed_s": 1775.1, "acc": {"1": 1.0, "2": 1.0, "3": 0.11328125, "4": 0.01953125, "6": 0.015625}, "k_star": 2}
+{"step": 2000, "loss": 0.33887407183647156, "k_cur": 3, "lr": 3e-05, "elapsed_s": 2340.1, "acc": {"1": 1.0, "2": 1.0, "3": 0.44921875, "4": 0.0546875, "6": 0.01171875}, "k_star": 2}
+{"step": 2500, "loss": 0.01759505085647106, "k_cur": 3, "lr": 3e-05, "elapsed_s": 2916.9, "acc": {"1": 1.0, "2": 1.0, "3": 0.96484375, "4": 0.0546875, "6": 0.0078125}, "k_star": 3}
+{"step": 3000, "loss": 0.11002442240715027, "k_cur": 5, "lr": 3e-05, "elapsed_s": 3460.4, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 0.96875, "6": 0.05859375, "8": 0.015625}, "k_star": 4}
+{"step": 3500, "loss": 0.03594695031642914, "k_cur": 5, "lr": 3e-05, "elapsed_s": 4000.7, "acc": {"1": 1.0, "2": 1.0, "3": 0.99609375, "4": 0.9921875, "6": 0.15234375, "8": 0.01171875}, "k_star": 4}
+{"step": 4000, "loss": 0.0271835345774889, "k_cur": 5, "lr": 3e-05, "elapsed_s": 4561.7, "acc": {"1": 1.0, "2": 1.0, "3": 0.99609375, "4": 0.99609375, "6": 0.12890625, "8": 0.015625}, "k_star": 4}
+{"step": 4500, "loss": 0.010800175368785858, "k_cur": 5, "lr": 3e-05, "elapsed_s": 5135.6, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 0.99609375, "6": 0.15625, "8": 0.0078125}, "k_star": 4}
+{"step": 5000, "loss": 0.055451128631830215, "k_cur": 8, "lr": 3e-05, "elapsed_s": 5677.6, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 0.9921875, "6": 0.9765625, "8": 0.7890625, "12": 0.02734375, "16": 0.02734375}, "k_star": 6}
+{"step": 5500, "loss": 0.03482282906770706, "k_cur": 8, "lr": 3e-05, "elapsed_s": 6170.0, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 0.98828125, "8": 0.87890625, "12": 0.015625, "16": 0.01953125}, "k_star": 6}
+{"step": 6000, "loss": 0.03201751038432121, "k_cur": 8, "lr": 3e-05, "elapsed_s": 6628.0, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 0.9921875, "8": 0.90625, "12": 0.01953125, "16": 0.0234375}, "k_star": 8}
+{"step": 6500, "loss": 0.017306117340922356, "k_cur": 8, "lr": 3e-05, "elapsed_s": 7093.8, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 0.99609375, "6": 0.98046875, "8": 0.90234375, "12": 0.02734375, "16": 0.02734375}, "k_star": 8}
+{"step": 7000, "loss": 0.021775418892502785, "k_cur": 8, "lr": 3e-05, "elapsed_s": 7554.9, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 1.0, "8": 0.89453125, "12": 0.00390625, "16": 0.0234375}, "k_star": 6}
+{"step": 7500, "loss": 0.021888570860028267, "k_cur": 8, "lr": 3e-05, "elapsed_s": 8003.7, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 0.99609375, "6": 0.99609375, "8": 0.95703125, "12": 0.046875, "16": 0.0234375}, "k_star": 8}
+{"step": 8000, "loss": 0.001303805853240192, "k_cur": 8, "lr": 6e-06, "elapsed_s": 8400.8, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 1.0, "8": 0.99609375, "12": 0.00390625, "16": 0.00390625}, "k_star": 8}
+{"step": 8500, "loss": 0.12010195851325989, "k_cur": 12, "lr": 3e-05, "elapsed_s": 8777.9, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 0.99609375, "8": 0.984375, "12": 0.328125, "16": 0.03125, "24": 0.01953125}, "k_star": 8}
+{"step": 9000, "loss": 0.10758917778730392, "k_cur": 12, "lr": 3e-05, "elapsed_s": 9163.4, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 0.99609375, "8": 0.984375, "12": 0.51171875, "16": 0.01171875, "24": 0.0234375}, "k_star": 8}
+{"step": 9500, "loss": 0.06837731599807739, "k_cur": 12, "lr": 3e-05, "elapsed_s": 9489.5, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 1.0, "8": 0.98828125, "12": 0.60546875, "16": 0.015625, "24": 0.015625}, "k_star": 8}
+{"step": 10000, "loss": 0.08198417723178864, "k_cur": 12, "lr": 3e-05, "elapsed_s": 9800.5, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 1.0, "8": 0.99609375, "12": 0.63671875, "16": 0.015625, "24": 0.01171875}, "k_star": 8}
+{"step": 10500, "loss": 0.06217455118894577, "k_cur": 12, "lr": 3e-05, "elapsed_s": 10158.6, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 0.99609375, "8": 0.98828125, "12": 0.66796875, "16": 0.015625, "24": 0.01953125}, "k_star": 8}
+{"step": 11000, "loss": 0.04032517969608307, "k_cur": 12, "lr": 3e-05, "elapsed_s": 10539.1, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 0.99609375, "8": 0.984375, "12": 0.7421875, "16": 0.02734375, "24": 0.00390625}, "k_star": 8}
+{"step": 11500, "loss": 0.003919493407011032, "k_cur": 12, "lr": 6e-06, "elapsed_s": 10919.1, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 0.94140625, "16": 0.0078125, "24": 0.01953125}, "k_star": 12}
+{"step": 12000, "loss": 0.010241668671369553, "k_cur": 12, "lr": 6e-06, "elapsed_s": 11275.5, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 0.95703125, "16": 0.01953125, "24": 0.02734375}, "k_star": 12}
+{"step": 12500, "loss": 0.5689338445663452, "k_cur": 18, "lr": 3e-05, "elapsed_s": 11568.2, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 0.9921875, "8": 0.98828125, "12": 0.765625, "16": 0.0234375, "24": 0.01953125, "32": 0.0078125}, "k_star": 8}
+{"step": 13000, "loss": 0.5813942551612854, "k_cur": 18, "lr": 3e-05, "elapsed_s": 11867.0, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 1.0, "8": 0.99609375, "12": 0.8046875, "16": 0.01953125, "24": 0.0078125, "32": 0.0078125}, "k_star": 8}
+{"step": 13500, "loss": 0.6192435026168823, "k_cur": 18, "lr": 3e-05, "elapsed_s": 12170.6, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 0.99609375, "8": 0.9921875, "12": 0.875, "16": 0.03125, "24": 0.0234375, "32": 0.015625}, "k_star": 8}
+{"step": 14000, "loss": 0.6145385503768921, "k_cur": 18, "lr": 3e-05, "elapsed_s": 12474.5, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 0.99609375, "6": 1.0, "8": 0.98828125, "12": 0.890625, "16": 0.05078125, "24": 0.0078125, "32": 0.02734375}, "k_star": 8}
+{"step": 14500, "loss": 0.5098935961723328, "k_cur": 18, "lr": 3e-05, "elapsed_s": 12778.4, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 1.0, "8": 0.984375, "12": 0.890625, "16": 0.02734375, "24": 0.01171875, "32": 0.0234375}, "k_star": 8}
+{"step": 15000, "loss": 0.4994228780269623, "k_cur": 18, "lr": 3e-05, "elapsed_s": 13095.8, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 0.99609375, "8": 1.0, "12": 0.86328125, "16": 0.0546875, "24": 0.0234375, "32": 0.0078125}, "k_star": 8}
+{"step": 15500, "loss": 0.4450858235359192, "k_cur": 18, "lr": 6e-06, "elapsed_s": 13394.9, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 0.98828125, "16": 0.05078125, "24": 0.01171875, "32": 0.00390625}, "k_star": 12}
+{"step": 16000, "loss": 0.40038537979125977, "k_cur": 18, "lr": 6e-06, "elapsed_s": 13627.4, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 0.99609375, "16": 0.08203125, "24": 0.0234375, "32": 0.015625}, "k_star": 12}
+{"step": 16500, "loss": 0.4377605617046356, "k_cur": 18, "lr": 6e-06, "elapsed_s": 13782.8, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 0.984375, "16": 0.06640625, "24": 0.01953125, "32": 0.03125}, "k_star": 12}
+{"step": 17000, "loss": 0.4322736859321594, "k_cur": 18, "lr": 1.2e-06, "elapsed_s": 13936.6, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 1.0, "16": 0.1015625, "24": 0.015625, "32": 0.0078125}, "k_star": 12}
+{"step": 17500, "loss": 0.49047917127609253, "k_cur": 18, "lr": 1.2e-06, "elapsed_s": 14090.5, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 1.0, "16": 0.09765625, "24": 0.00390625, "32": 0.00390625}, "k_star": 12}
+{"step": 18000, "loss": 0.4310673177242279, "k_cur": 18, "lr": 1.2e-06, "elapsed_s": 14244.4, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 1.0, "16": 0.09765625, "24": 0.0234375, "32": 0.015625}, "k_star": 12}
+{"name": "A5_direct_pythia-410m@step143000_pretrained_k128_s1_bf16_lr3e-05", "k_star": 12, "acc": {"1": 1.0, "2": 1.0, "3": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 1.0, "16": 0.1015625, "24": 0.015625, "32": 0.015625, "48": 0.0234375, "64": 0.01171875, "96": 0.01171875, "128": 0.00390625}}
+=== worker 0: 1 cells left, 1 running
+=== worker 0 pass 2 2026-11-30 06:27:30
+--- grid: configs/strand_b/remote/p_pythia_end2.yaml
+0 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+--- cmd: bash scripts/remote/pick_pythia_lr36.sh
+step36000 seed-1 lr: 1.0e-4
+--- grid: configs/strand_b/remote/p_pythia_s1_b.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+=== worker 0: 1 cells left, 1 running
+=== worker 0 pass 3 2026-11-30 06:28:45
+--- grid: configs/strand_b/remote/p_pythia_end2.yaml
+0 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+--- cmd: bash scripts/remote/pick_pythia_lr36.sh
+step36000 seed-1 lr: 1.0e-4
+--- grid: configs/strand_b/remote/p_pythia_s1_b.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+=== worker 0: 1 cells left, 1 running
+=== worker 0 pass 4 2026-11-30 06:30:01
+--- grid: configs/strand_b/remote/p_pythia_end2.yaml
+0 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+--- cmd: bash scripts/remote/pick_pythia_lr36.sh
+step36000 seed-1 lr: 1.0e-4
+--- grid: configs/strand_b/remote/p_pythia_s1_b.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+=== worker 0: 1 cells left, 1 running
+=== worker 0 pass 5 2026-11-30 06:31:15
+--- grid: configs/strand_b/remote/p_pythia_end2.yaml
+0 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+--- cmd: bash scripts/remote/pick_pythia_lr36.sh
+step36000 seed-1 lr: 1.0e-4
+--- grid: configs/strand_b/remote/p_pythia_s1_b.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+=== worker 0: 1 cells left, 1 running
+=== worker 0 pass 6 2026-11-30 06:32:31
+--- grid: configs/strand_b/remote/p_pythia_end2.yaml
+0 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+--- cmd: bash scripts/remote/pick_pythia_lr36.sh
+step36000 seed-1 lr: 1.0e-4
+--- grid: configs/strand_b/remote/p_pythia_s1_b.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+=== worker 0: 1 cells left, 1 running
+=== worker 0 pass 7 2026-11-30 06:33:46
+--- grid: configs/strand_b/remote/p_pythia_end2.yaml
+0 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+--- cmd: bash scripts/remote/pick_pythia_lr36.sh
+step36000 seed-1 lr: 1.0e-4
+--- grid: configs/strand_b/remote/p_pythia_s1_b.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+=== worker 0: 1 cells left, 1 running
+=== worker 0 pass 8 2026-11-30 06:35:02
+--- grid: configs/strand_b/remote/p_pythia_end2.yaml
+0 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+--- cmd: bash scripts/remote/pick_pythia_lr36.sh
+step36000 seed-1 lr: 1.0e-4
+--- grid: configs/strand_b/remote/p_pythia_s1_b.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+=== worker 0: 1 cells left, 1 running
+=== worker 0 pass 9 2026-11-30 06:36:18
+--- grid: configs/strand_b/remote/p_pythia_end2.yaml
+0 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+--- cmd: bash scripts/remote/pick_pythia_lr36.sh
+step36000 seed-1 lr: 1.0e-4
+--- grid: configs/strand_b/remote/p_pythia_s1_b.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+=== worker 0: 1 cells left, 1 running
+=== worker 0 pass 10 2026-11-30 06:37:34
+--- grid: configs/strand_b/remote/p_pythia_end2.yaml
+0 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+--- cmd: bash scripts/remote/pick_pythia_lr36.sh
+step36000 seed-1 lr: 1.0e-4
+--- grid: configs/strand_b/remote/p_pythia_s1_b.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+=== worker 0: 1 cells left, 1 running
+=== worker 0 pass 11 2026-11-30 06:38:49
+--- grid: configs/strand_b/remote/p_pythia_end2.yaml
+0 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+--- cmd: bash scripts/remote/pick_pythia_lr36.sh
+step36000 seed-1 lr: 1.0e-4
+--- grid: configs/strand_b/remote/p_pythia_s1_b.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+=== worker 0: 1 cells left, 1 running
+=== worker 0 pass 12 2026-11-30 06:40:03
+--- grid: configs/strand_b/remote/p_pythia_end2.yaml
+0 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+--- cmd: bash scripts/remote/pick_pythia_lr36.sh
+step36000 seed-1 lr: 1.0e-4
+--- grid: configs/strand_b/remote/p_pythia_s1_b.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+=== worker 0: 1 cells left, 1 running
+=== worker 0 pass 13 2026-11-30 06:41:19
+--- grid: configs/strand_b/remote/p_pythia_end2.yaml
+0 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+--- cmd: bash scripts/remote/pick_pythia_lr36.sh
+step36000 seed-1 lr: 1.0e-4
+--- grid: configs/strand_b/remote/p_pythia_s1_b.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+=== worker 0: 1 cells left, 1 running
+=== worker 0 pass 14 2026-11-30 06:42:33
+--- grid: configs/strand_b/remote/p_pythia_end2.yaml
+0 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+--- cmd: bash scripts/remote/pick_pythia_lr36.sh
+step36000 seed-1 lr: 1.0e-4
+--- grid: configs/strand_b/remote/p_pythia_s1_b.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+=== worker 0: 1 cells left, 1 running
+=== worker 0 pass 15 2026-11-30 06:43:49
+--- grid: configs/strand_b/remote/p_pythia_end2.yaml
+0 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+--- cmd: bash scripts/remote/pick_pythia_lr36.sh
+step36000 seed-1 lr: 1.0e-4
+--- grid: configs/strand_b/remote/p_pythia_s1_b.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+=== worker 0: 1 cells left, 1 running
+=== worker 0 pass 16 2026-11-30 06:45:04
+--- grid: configs/strand_b/remote/p_pythia_end2.yaml
+0 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+--- cmd: bash scripts/remote/pick_pythia_lr36.sh
+step36000 seed-1 lr: 1.0e-4
+--- grid: configs/strand_b/remote/p_pythia_s1_b.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+=== worker 0: 1 cells left, 1 running
+=== worker 0 pass 17 2026-11-30 06:46:20
+--- grid: configs/strand_b/remote/p_pythia_end2.yaml
+0 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+--- cmd: bash scripts/remote/pick_pythia_lr36.sh
+step36000 seed-1 lr: 1.0e-4
+--- grid: configs/strand_b/remote/p_pythia_s1_b.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+=== worker 0: 1 cells left, 1 running
+=== worker 0 pass 18 2026-11-30 06:47:35
+--- grid: configs/strand_b/remote/p_pythia_end2.yaml
+0 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+--- cmd: bash scripts/remote/pick_pythia_lr36.sh
+step36000 seed-1 lr: 1.0e-4
+--- grid: configs/strand_b/remote/p_pythia_s1_b.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+=== worker 0: 1 cells left, 1 running
+=== worker 0 pass 19 2026-11-30 06:48:51
+--- grid: configs/strand_b/remote/p_pythia_end2.yaml
+0 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+--- cmd: bash scripts/remote/pick_pythia_lr36.sh
+step36000 seed-1 lr: 1.0e-4
+--- grid: configs/strand_b/remote/p_pythia_s1_b.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+=== worker 0: 1 cells left, 1 running
+=== worker 0 pass 20 2026-11-30 06:50:06
+--- grid: configs/strand_b/remote/p_pythia_end2.yaml
+0 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+--- cmd: bash scripts/remote/pick_pythia_lr36.sh
+step36000 seed-1 lr: 1.0e-4
+--- grid: configs/strand_b/remote/p_pythia_s1_b.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/p_pythia
+=== worker 0: 1 cells left, 1 running

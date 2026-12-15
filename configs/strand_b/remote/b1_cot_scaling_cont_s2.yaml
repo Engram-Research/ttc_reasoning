@@ -1,0 +1,23 @@
+# Continuation of b1_cot_scaling A5 cot_echo L8 s2 (28 Nov): stopped by the 8 h time guard at k* 1024 just after the curriculum
+# moved to k 1598 (acc@1536 0.02 -> 0.12 -> 0.73 in the last 2k steps: still improving). Weights only, fresh optimiser,
+# curriculum resumes at k 1598. Runs on p-cont-s1 (moved off p-cont2-s0, 28 Nov 00:10) with the s0 leg and the dense filler.
+experiment: b1_cot_scaling_cont
+base:
+  group: A5
+  fmt: cot_echo
+  n_layers: 8
+  d_model: 128
+  n_heads: 2
+  pos: rope
+  k_train_max: 2048
+  k_start: 1598
+  steps: 400000
+  stage_patience: 6000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 4, 8, 16, 32, 64, 96, 128, 192, 256, 384, 512, 768, 1024, 1536, 2048]
+  max_time_s: 14400  # 4 h guard
+  init_from: strand_b/b1_cot_scaling/A5_cot_echo_L8_d128_rope_k2048_s2/model.pt
+grid:
+  seed: [2]

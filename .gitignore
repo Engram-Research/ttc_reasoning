@@ -1,0 +1,108 @@
+.env
+.env.*
+!.env.example
+.pre-commit-config.yaml
+**/.DS_Store
+.codegraph/*
+.claude/*
+*skeleton*.md
+**/drafts/
+**/figures/**/index.md
+**/figures/index.md
+plot.ipynb
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+node_modules/
+frontend/coverage/
+playwright-report/
+test-results/
+.playwright/
+dist/
+build/
+.next/
+.vite/
+.antigravitycli/
+.git/
+.venv/
+
+data/raw/
+data/generated/
+reports/generated/
+runs/
+outputs/
+*.log
+backend/*
+record_gap.local.md
+.engram_cases/
+.engram_bench/
+.engram_campaign/
+
+*.step
+!backend2/testing/tests/fixtures/*.step
+*.stp
+*.iges
+*.png
+*.jpg
+*.pt
+*.json
+!frontend/package.json
+!tools/ty_baseline.json
+# The system-test journey corpus + recorded cassettes are committed data (ENGRAM-TEST-009).
+!tests/journeys/*.json
+!tests/journeys/cassettes/*.json
+# In-package test fixtures (e.g. a field case's exact model output) are committed data too.
+!backend2/**/tests/fixtures/*.json
+# The round-trip corpus (generated journeys + their reference documents) is committed data.
+!tests/journeys/roundtrip/*/*.json
+!tests/journeys/roundtrip/*/references/*.json
+!tests/journeys/references/*.json
+*.jsonl
+*.h5
+*.jpeg
+*.svg
+*.chk
+*.npz
+*.npy
+*.npz
+*.igs
+*.tsv
+*.dxf
+*.brep
+*.msh
+*.vtk
+*.vtu
+*.xdmf
+*.h5
+*.hdf5
+*.jsonl
+*.zip
+*.pdf
+
+# Mirrored research PDFs (copied from the SciML vault; kept out of the repo).
+docs/reference/papers/
+# Academic-workflow review index (process artefact; kept local).
+.review/
+
+# editable-install build metadata
+*.egg-info/
+# The fixture allow-list above must not re-include local Python caches.
+examples/golden_cases/**/__pycache__/
+examples/golden_cases/**/*.py[cod]
+# ...but keep the regenerable byte blobs out: a golden case commits its ledger,
+# JSON payloads and artefact metas only — the mesh/deck/geometry/log bytes are
+# derivable from the generator and stay ref-only ({artefact_id, byte_sha256}).
+examples/golden_cases/**/_artefacts/*.msh
+examples/golden_cases/**/_artefacts/*.inp
+examples/golden_cases/**/_artefacts/*.step
+examples/golden_cases/**/_artefacts/*.stl
+examples/golden_cases/**/_artefacts/*.log
+
+runs/
+
+# RunPod API key (scripts/remote, strand_b/remote/runpod_key.py)
+runpod.json

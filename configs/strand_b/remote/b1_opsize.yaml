@@ -1,0 +1,23 @@
+# Small pod, Tier X, fp32 (plan 28 Nov, experiments_plan.md E2). What does the group's size cost?
+# (a) The d64 collapse on PSL(2,7) (k* <= 2 at every depth vs. up to 48 at d128) used 2 heads x 32, so it
+#     confounds residual width with head width and MLP size (a 168 x 168 product table in a 256-wide MLP).
+#     At L8 d64, for all three groups: 1 head x 64 (head width restored), and 2 x 32 with a 16x MLP
+#     (1024 wide, the d128 MLP size x 2). The 2 x 32, 4x MLP baseline is b1_groups / b1_groups_a5.
+# (b) S5 (order 120, non-solvable, contains A5 with index 2; S5' = A5) fills the order axis between A5
+#     (60) and PSL(2,7) (168) inside the same complexity class: d128 ladder L2-16 plus d64 L8.
+experiment: b1_opsize
+base:
+  fmt: direct
+  pos: rope
+  k_train_max: 128
+  steps: 80000
+  stage_patience: 6000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+grids:
+  - {seed: [0, 1, 2], group: [PSL27, A5, S4], n_layers: [8], d_model: [64], n_heads: [1]}
+  - {seed: [0, 1, 2], group: [PSL27, A5, S4], n_layers: [8], d_model: [64], n_heads: [2], d_ff_mult: [16]}
+  - {seed: [0, 1, 2], group: [S5], n_layers: [2, 4, 8, 16], d_model: [128], n_heads: [2]}
+  - {seed: [0, 1, 2], group: [S5], n_layers: [8], d_model: [64], n_heads: [2]}

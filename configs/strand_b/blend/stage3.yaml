@@ -1,0 +1,13 @@
+# Stage 3: held-out S5 fine-tuning from the three pretrained inits at L8 d128 (random->S5 is
+# already in the master table). 9 cells = 3 inits x 3 seeds.  init_from resolves to the stage-1
+# model.pt for the matching arch and seed; MissingParent is deferred by grid.py.
+experiment: blend
+trainer: blend
+base:
+  stage: 3
+  amp: none
+  batch_tokens: 16384
+  eval_n: 512
+  ckpt_every_s: 900
+grids:
+  - {seed: [0, 1, 2], n_layers: [8], d_model: [128], n_heads: [2], head_dim: [64], arm: [blend_init, z60_init, a5_init]}

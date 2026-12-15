@@ -1,0 +1,5 @@
+# 5090 blend suite, stage order matters: stage 3 loads stage-1 model.pt files.
+configs/strand_b/blend/stage0.yaml
+configs/strand_b/blend/stage1.yaml
+configs/strand_b/blend/stage2.yaml
+configs/strand_b/blend/stage3.yaml

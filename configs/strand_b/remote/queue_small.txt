@@ -1,0 +1,7 @@
+# Small pod (RTX 4090 by default, Tier X, fp32). Several workers share these YAMLs; order = priority.
+configs/strand_b/remote/b1_precision.yaml
+configs/strand_b/remote/b1_groups.yaml
+configs/strand_b/remote/b1_depth.yaml
+configs/strand_b/remote/b1_aspect.yaml
+configs/strand_b/remote/b1_groups_dint.yaml
+configs/strand_b/remote/b1_cot_uncensored.yaml

@@ -1,0 +1,27 @@
+# Large pod, Tier X, fp32 (28 Nov). Dense-supervision direct arm (literature.md §2, §4). He et al. (2026)
+# and Merrill & Sabharwal (2025) train chainless A5 models with the running product as the label at every
+# input position and report one-pass lengths 2-5x our final-answer direct k*. They also use d512 / 8 heads.
+# This grid separates the two factors: dense at d128 (our shape) and d512 (theirs), plus final-answer
+# direct at d512, so every depth has a supervision x width 2x2 together with the existing d128 direct
+# cells. Same plateau protocol and k* definition as b1_main; cap raised to 256 so a dense model above
+# 128 is not censored.
+experiment: b1_dense
+base:
+  group: A5
+  pos: rope
+  k_train_max: 256
+  steps: 200000
+  stage_patience: 6000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256]
+  # max_time_s is a cost guard only: a cell stopped by it is a lower bound (stop reason "time").
+  max_time_s: 43200
+grids:
+  - {seed: [0, 1, 2], fmt: [dense], n_layers: [2, 4, 8, 16], d_model: [128], n_heads: [2]}
+  - {seed: [0, 1, 2], fmt: [dense], n_layers: [2, 4, 8, 16], d_model: [512], n_heads: [8]}
+  - {seed: [0, 1, 2], fmt: [direct], n_layers: [2, 4, 8], d_model: [512], n_heads: [8]}
+  # NoPE at d512 (L4, L8): our width and head effects are RoPE-only, so without these the d512 cells
+  # confound supervision with positional encoding (04_reconciliation_and_plan.md §5).
+  - {seed: [0, 1, 2], fmt: [dense, direct], n_layers: [4, 8], d_model: [512], n_heads: [8], pos: [nope]}

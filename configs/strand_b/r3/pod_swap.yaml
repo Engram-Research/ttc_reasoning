@@ -1,0 +1,31 @@
+# Round 3 (5 Dec), GPU pod (bf16). Where does the pretraining penalty live? Pythia-410M step143000 with its input and
+# output embeddings re-initialised (rand_embed: pretrained blocks) or with everything except the embeddings
+# re-initialised (rand_blocks), models/pretrained.py. The p_pythia recipe and token cap, lr 3e-5 (best for step143000
+# and for step0 in seed 0). References: p_pythia step143000 (k* 16 / 12, seeds 0 / 1) and step0 (>= 32 / >= 32). 4 cells.
+experiment: p_swap
+base:
+  group: A5
+  fmt: direct
+  k_train_max: 128
+  steps: 200000
+  stage_patience: 3000
+  lr_drop_patience: 1500
+  tokens_per_batch: 16384
+  micro_batch_tokens: 8192
+  warmup: 500
+  weight_decay: 0.0
+  eval_every: 500
+  eval_n: 256
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+  amp: bf16
+  max_tokens: 3.0e+8
+  max_time_s: 21600
+  ckpt_every_s: 1800
+  save_dtype: bf16
+  lr_tag: true
+grid:
+  seed: [0, 1]
+  pretrained: [EleutherAI/pythia-410m]
+  revision: [step143000]
+  init: [rand_embed, rand_blocks]
+  lr: [3.0e-5]

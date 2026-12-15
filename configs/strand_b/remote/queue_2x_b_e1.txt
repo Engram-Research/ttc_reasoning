@@ -1,0 +1,3 @@
+# 2x pod b, added 30 Nov 11:00: S4 cap 512 first (longest), then E1 at 4x patience seed 2 (Tier X).
+configs/strand_b/remote/b1_cap512_s4.yaml
+configs/strand_b/remote/b1_shapes_p4_b.yaml

@@ -1,0 +1,30 @@
+# Rerun of the Qwen3-1.7B panel cell (large pod b, after Tier M). The first run (lr 3e-5 from a near-tied
+# pilot: k* 3 / 3 / 2) stalled at k* 3 and then crashed on a full volume; it is kept as a record. Fixed
+# lr 1e-4 instead of lr_from; lr_tag gives the cell its own name so it does not resume the old checkpoint.
+# The first attempt at lr 1e-4 also hit the full volume (k* 8 at step 6000, still rising); it resumes.
+experiment: p_main
+base:
+  group: A5
+  fmt: direct
+  k_train_max: 128
+  steps: 200000
+  stage_patience: 3000
+  lr_drop_patience: 1500
+  tokens_per_batch: 16384
+  micro_batch_tokens: 8192
+  warmup: 100
+  weight_decay: 0.0
+  eval_every: 500
+  eval_n: 256
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+  amp: bf16
+  lr: 1.0e-4
+  lr_tag: true
+  max_tokens: 3.0e+8
+  max_time_s: 21600
+  ckpt_every_s: 1800
+  ckpt_overwrite: true  # ~21 GB checkpoint: two copies overflow the 60 GB volume
+  save_dtype: bf16
+grids:
+  - seed: [0]
+    pretrained: [Qwen/Qwen3-1.7B-Base]

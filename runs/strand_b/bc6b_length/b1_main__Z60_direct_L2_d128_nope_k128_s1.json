@@ -1,0 +1,22 @@
+{
+ "run": "runs/strand_b/b1_main/Z60_direct_L2_d128_nope_k128_s1",
+ "group": "Z60",
+ "fmt": "direct",
+ "pos": "nope",
+ "n_layers": 2,
+ "k_star": 64,
+ "K_train": 93,
+ "acc": {
+  "93": 0.9082,
+  "116": 0.7891,
+  "140": 0.3125,
+  "186": 0.0352
+ },
+ "retention": {
+  "93": 1.0,
+  "116": 0.8689,
+  "140": 0.3441,
+  "186": 0.0388
+ },
+ "skipped_ks": []
+}

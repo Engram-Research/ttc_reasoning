@@ -1,0 +1,21 @@
+# Round 3 (5 Dec), M1 Pro. Head splits at L8 d64 and 4x patience for A5 and S5 (b2_d64_heads did PSL(2,7) only), with
+# the 2 x 32 baseline at 4x on the same machine. 18 cells.
+experiment: b3_d64_heads
+base:
+  fmt: direct
+  n_layers: 8
+  d_model: 64
+  pos: rope
+  k_train_max: 128
+  steps: 400000
+  stage_patience: 24000
+  lr_drop_patience: 12000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+  ckpt_every_s: 1800
+grid:
+  seed: [0, 1, 2]
+  group: [A5, S5]
+  n_heads: [2, 4, 8]

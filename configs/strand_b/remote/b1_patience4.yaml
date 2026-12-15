@@ -1,0 +1,27 @@
+# Large pod, Tier X, fp32 (28 Nov). Patience sensitivity of the direct-arm plateau rule. In b1_groups all
+# 12 PSL(2,7) d64 cells and 3 d128 seeds stopped at k* <= 2 after 13-19k steps, i.e. at the minimum the
+# plateau rule allows (6k + 2 x 3k steps without a curriculum advance): the k = 3 stage needs the 168 x 168
+# product table. To test whether "plateau" there means capacity or a too-short window, the full direct grid
+# of the ladder (not only the stuck cells, which would bias upward) is rerun at 4x stage and lr-drop
+# patience, for A5, S4 and PSL(2,7) alike so the groups stay on one protocol. Otherwise identical to b1_groups.
+experiment: b1_patience4
+base:
+  pos: rope
+  fmt: direct
+  k_train_max: 128
+  steps: 400000
+  stage_patience: 24000
+  lr_drop_patience: 12000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+grids:
+  - seed: [0, 1, 2]
+    group: [PSL27, A5, S4]
+    n_layers: [2, 4, 8, 16]
+    d_model: [64, 128]
+    n_heads: [2]
+  # A5 L24: 2 of 3 b1_depth seeds fell to k* = 24 after L20's 96. Optimisation failure or the end of the
+  # depth law? (00_claims_and_internal_audit.md §2.1)
+  - {seed: [0, 1, 2], group: [A5], n_layers: [24], d_model: [128], n_heads: [2]}

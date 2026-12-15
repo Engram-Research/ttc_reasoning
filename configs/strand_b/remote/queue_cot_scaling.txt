@@ -1,0 +1,2 @@
+# Large pod (RTX PRO 6000), Tier X fp32, 4 workers (28 Nov): CoT scaling to cap 2048.
+configs/strand_b/remote/b1_cot_scaling.yaml

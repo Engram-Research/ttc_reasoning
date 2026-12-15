@@ -1,0 +1,22 @@
+# Local M4 Pro (MPS), Tier X, fp32 (1 Dec, review round). E3 fourth sample at L24: seed 3, after seed 2 plateaued at k* 24.
+# as the existing E3 cells (lr 1e-3, 4x patience, 800k-step budget). Seed 2 tests whether the L16 -> L32 flattening
+# (0.45 -> 0.04 log2 k* per layer) holds in a third seed. Same experiment name as the other E3 cells. L32 first: it is
+# the longest cell.
+experiment: b1_depth_form
+base:
+  group: A5
+  fmt: direct
+  d_model: 128
+  n_heads: 2
+  pos: rope
+  k_train_max: 512
+  steps: 800000
+  stage_patience: 24000
+  lr_drop_patience: 12000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256, 384, 512]
+  ckpt_every_s: 1800
+grids:
+  - {seed: [3], n_layers: [24]}

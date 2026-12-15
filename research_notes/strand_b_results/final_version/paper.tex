@@ -1,0 +1,963 @@
+\documentclass{article}
+
+\usepackage{PRIMEarxiv}
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsmath,amssymb,amsfonts} % blackboard & math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{fancyhdr}       % header
+\usepackage{graphicx}       % graphics
+\usepackage{array}          % extended table column definitions
+\usepackage{tabularx}       % wrapping table columns at full text width
+\usepackage{rotating}       % landscape (sideways) tables
+\usepackage{xcolor}         % link colours
+\usepackage[varqu]{zi4}     % Inconsolata: heavier monospace that matches Times
+\usepackage{hyperref}       % hyperlinks (load late)
+\hypersetup{colorlinks=true, linkcolor=[rgb]{0.0,0.25,0.55}, citecolor=[rgb]{0.0,0.25,0.55}, urlcolor=[rgb]{0.0,0.25,0.55}}
+
+% Table column types: wrapping (ragged / centred) fixed and flexible columns
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+% Header configuration (PRIMEarxiv style)
+\pagestyle{fancy}
+\thispagestyle{empty}
+\rhead{ \textit{ } }
+
+% Running header: PRIMEarxiv.sty already prints \shorttitle centred (\chead), so set it here rather than adding a second header
+\renewcommand{\shorttitle}{\small Single-Pass Representation Discovery and Dynamic Serial Computation in Transformer State Tracking}
+
+%% Title
+\title{Single-Pass Representation Discovery and Dynamic Serial Computation in Transformer State Tracking}
+
+\author{
+  Markus Dollmann \\
+  Engram Research \\
+  \texttt{markus@engram.org}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Circuit complexity theory predicts that bounded-depth transformers under log-precision arithmetic cannot solve $\mathsf{NC}^1$-complete state-tracking problems as sequence length $k \to \infty$ unless network depth scales with $\log k$ or intermediate states are written out via Chain-of-Thought (CoT). In practice, however, gradient-based learnability diverges sharply from worst-case expressivity, and existing empirical scaling studies confound optimisation stalls, right-censoring, and co-scaled sub-layer widths with architectural capacity. Across $994$ training runs and $1{,}100$ post-hoc mechanistic, dynamical, and out-of-distribution (OOD) evaluations on five finite-group word problems ($\mathbb{Z}_{60}$ and $S_4$ in $\mathsf{ACC}^0 \subseteq \mathsf{TC}^0$; $\mathsf{NC}^1$-complete $A_5$, $S_5$, and $\mathrm{PSL}(2,7)$), we use censoring-aware interval regression and paired patience controls to separate trainability artefacts from structural limits.
+
+First, quadrupling curriculum patience eliminates apparent single-pass ceilings on $A_5$ ($L=24$) and solvable $S_4$ ($L=16$), while the depth ladder shows that $S_4$ still requires depth scaling alongside $\mathsf{NC}^1$-complete $A_5$ rather than admitting a constant-depth solution like $\mathbb{Z}_{60}$, confirming a gradient-descent learnability barrier rather than an expressivity limit. Jointly controlling for width and parameter count confirms that sequential depth governs single-pass horizon $k^*$, though multiplicative per-layer gains slow markedly past $L=16$. Across narrow residual widths, non-solvable groups undergo a representation-discovery phase transition: below an optimisation threshold of $0.5\text{--}0.8\,\vert G \vert$ (under standard $1\times$ patience and $d_{\mathrm{ff}}=4d$), models memorise high-dimensional, non-equivariant lookup codes that collapse past $k^* \le 2$; above it, gradient descent collapses state space onto compact, linearly equivariant group representations, whose class-mean Gram matrices recover the exact normalised character of $A_5$'s $3$-dimensional icosahedral rotation representation ($9$ matrix coordinates) and $\mathrm{PSL}(2,7)$'s $6$-dimensional real irreducible representation. At equal sequential depth under final-answer loss and matched $1\times$ patience, $1\text{--}2$-block Pre-LN weight-tied loops trail untied networks by $4\text{--}16\times$.
+
+Second, dual-mode models evaluated at identical weights, controlled format ablations, and causal trace interventions across $131$ models demonstrate that CoT supplies dynamic serial computation via autoregressive token feedback, executing a memoryless one-step transition whose accuracy compounds as $p^k$ within $0.003$. Matching an $L=32$ single-pass model on $A_5$ ($k^*=384$) with an $L=4$ CoT model cuts parameters by $7.9\times$ and KV-cached forward FLOPs by $1.9\times$ in exchange for $96\times$ more sequential layer executions. Conversely, forcing parallel $\mathbb{Z}_{60}$ summation into plain CoT induces late-chain positional failures under shallow RoPE, and non-abelian CoT models under RoPE ($\theta=10^4$) and NoPE show zero length extrapolation to $1.5\times$ trained length. Finally, exploratory fine-tuning of pre-trained language models ($0.36\text{--}1.72\text{B}$ parameters) under single-token group mappings reveals adaptation inertia relative to $3\text{M}$-parameter scratch transformers and architecture-matched random initialisations.
+\end{abstract}
+
+\keywords{State Tracking \and Chain-of-Thought Reasoning \and Circuit Complexity \and Mechanistic Interpretability \and Group Representation Learning \and Looped Transformers}
+
+% ============================================================
+% 1. INTRODUCTION
+% ============================================================
+\section{Introduction}
+
+Circuit complexity theory establishes a formal separation between single-pass transformers and autoregressive Chain-of-Thought (CoT) decoding \cite{feng2023, li2024, merrill2023, merrill2024cot, merrill2025, perez2019}. Under log-precision arithmetic (as opposed to arbitrary-precision Turing completeness \cite{perez2019}), fixed-depth transformers lie in uniform $\mathsf{TC}^0$ \cite{merrill2023, merrill2024cot}: they can compute parallelisable abelian operations such as modular addition ($\mathbb{Z}_{60} \in \mathsf{ACC}^0 \subseteq \mathsf{TC}^0$) and admit constant-depth circuits, in principle, for solvable non-abelian groups ($S_4 \in \mathsf{ACC}^0 \subseteq \mathsf{TC}^0$) \cite{barrington1988, liu2023, petty2026}. Yet, assuming $\mathsf{TC}^0 \neq \mathsf{NC}^1$, bounded-depth transformers cannot solve $\mathsf{NC}^1$-complete non-solvable group word problems ($A_5, S_5, \mathrm{PSL}(2,7)$) as word length $k \to \infty$ unless network depth scales as $\Theta(\log k)$ \cite{barrington1989, merrill2025} or intermediate states are externalised across $\Theta(k)$ CoT tokens \cite{he2026ceiling, merrill2024cot}.
+
+Asymptotic expressivity theorems, however, characterise what weight configurations exist in principle rather than what gradient descent discovers under finite compute \cite{abbe2023, altabaa2026, huang2025}. In practice, theoretical expressivity often overpredicts standard training outcomes \cite{altabaa2026}: a constant-depth network can express bit-string parity ($\mathbb{Z}_2 \in \mathsf{ACC}^0$), yet fixed-length training fails because single-bit sensitivity starves gradient descent of local informative signal \cite{abbe2023, altabaa2026, petty2026}. At finite horizons $k$, an empirical CoT advantage over a direct forward pass therefore admits two distinct interpretations:
+\begin{itemize}
+    \item \textbf{Activation and optimisation view:} CoT primarily circumvents optimisation stalls or elicits latent circuitry shaped during pre-training and mid-training \cite{akter2025, gandhi2025, shah2025, venhoff2025, wang2025, yue2025, zhang2025interplay}, implying that sufficient curriculum patience, dense intermediate supervision \cite{li2024}, unlabelled workspace tokens \cite{pfau2024, svete2026}, step-wise internalisation \cite{bai2025, deng2024}, or weight-tied recurrence \cite{geiping2025, saunshi2025, zhang2026} should enable single-pass weights to match CoT.
+    \item \textbf{Dynamic serial computation view:} CoT supplies sequential state-feedback computation that bounded-depth weights cannot compactly learn \cite{feng2023, liu2025, merrill2024cot}, trading model parameters for sequential layer executions at inference time \cite{he2026ceiling, vompa2026, yehudai2025}.
+\end{itemize}
+
+Recent empirical studies have established baselines for finite-group state tracking, demonstrating that log-horizon scales roughly linearly with depth on $A_5$ under dense prefix supervision \cite{merrill2025}, characterising chainless accuracy limits and CoT erasure collapse \cite{he2026ceiling, li2024}, and mapping convergence frontiers in parameter-matched looped transformers \cite{zhang2026} (Table~\ref{tab:comparison}). Because these protocols were largely designed to probe upper-bound architectural expressivity, often using dense per-position hints, best-seed selection, or fixed step budgets, important questions of gradient-based learnability and internal mechanism remain open. First, under standard final-answer supervision, fixed step caps and right-censoring make it difficult to separate early-stopping stalls from architectural ceilings. Second, how narrow transformers internally represent group state, whether packing quasi-orthogonal lookup vectors or discovering compact algebraic representations, has not been probed. Third, while weight-tied recurrence succeeds at matched parameter counts under dense supervision \cite{zhang2026} or multi-layer blocks \cite{sesodia2026}, its behaviour at matched sequential depth under final-answer loss and Pre-LN norm drift remains unsettled \cite{he2026looping, kohli2026, li2026scaling, liang2026, sharma2026, sun2025curse}. Fourth, comparing separate \texttt{direct} and \texttt{cot} training runs leaves open how much of CoT's gain stems from inference-time state feedback versus training-time representation shaping, and how positional encodings bound trace reliability and length extrapolation \cite{altabaa2026, kazemnejad2023, lanham2023, ruoss2023, turpin2023}. Finally, how extended language pre-training \cite{dohare2024, kumar2022, springer2025, veitsman2025} affects direct state-tracking plasticity has not yet been isolated against architecture- and RoPE-$\theta$-matched random initialisations \cite{altabaa2026}.
+
+To address these questions, we conduct $994$ training runs and $1{,}100$ post-hoc evaluations on five finite-group word problems ($\mathbb{Z}_{60}, S_4, A_5, S_5, \mathrm{PSL}(2,7)$, plus shared-tuple subgroup transfer in $S_7$), spanning from-scratch transformers ($0.03\text{M}\text{--}59.1\text{M}$ parameters) and open-weight pre-trained language models ($360\text{M}\text{--}1.72\text{B}$ parameters). Using all-seed interval-censored regression and measuring an explicit cross-platform execution noise floor, we investigate: \textbf{(1)} how curriculum patience, transformer depth, sub-layer width, and equal-depth weight tying govern single-pass state tracking and internal representation geometry (Sections~\ref{sec:depth}--\ref{sec:width}); \textbf{(2)} whether CoT gains arise from inference-time autoregressive state feedback, what parameter--FLOP--latency trade-offs result, and where positional addressing and OOD extrapolation break down (Sections~\ref{sec:cot}--\ref{sec:ood}); and \textbf{(3)} how off-domain language pre-training alters fine-tuning token efficiency on direct state tracking (Section~\ref{sec:pretrain}).
+
+We build on prior log-depth scaling \cite{merrill2025} and single-pass ceiling \cite{he2026ceiling, li2024} results, shifting the focus from worst-case expressivity to gradient-based learnability and autoregressive mechanism through five contributions:
+\begin{enumerate}
+    \item \textbf{Separating patience and censoring from capacity:} Paired $1\times$ versus $4\times$ curriculum patience controls and interval-censored regression show that several apparent single-pass ceilings ($A_5$ at $L=24$; solvable $S_4$ at $L=16$) are under-training artefacts, while revealing per-layer diminishing returns past $L=16$ at cap $512$.
+    \item \textbf{Narrow-width representation phase transition:} State geometry probes and class-mean Gram matrices across $84$ models reveal that gradient descent transitions from high-dimensional non-equivariant lookup tables ($k^* \le 2$) to compact, linearly equivariant group representations ($3$-dimensional icosahedral irreducible representation (IR) across $9$ matrix coordinates on $A_5$; $6$-dimensional real IR on $\mathrm{PSL}(2,7)$), alongside an independent MLP operator bottleneck on $S_4$.
+    \item \textbf{Fixed-weight and format isolation of CoT feedback:} Dual-mode models supporting both direct and CoT readout at identical weights, paired with \texttt{fill\_states} (state targets without feedback), \texttt{copy} (length without states), and $131$-model causal trace interventions, prove that CoT executes a memoryless one-step state transition driven by token feedback, while exposing a shallow-RoPE CoT reversal on parallel $\mathbb{Z}_{60}$ addition.
+    \item \textbf{Scoped OOD and representational transfer audits:} OOD evaluations across $175$ solved checkpoints and compositional splits under RoPE ($\theta=10^4$) and NoPE establish reliance on trained positional and state-output support.
+    \item \textbf{Architecture-matched pre-training inertia:} Controlled comparisons against architecture-matched random initialisations (Qwen3-0.6B) and pre-training checkpoints (Pythia-410M) quantify an early-emerging token-efficiency penalty under direct single-token fine-tuning.
+\end{enumerate}
+
+\begin{table}[tp]
+\centering
+\caption{Methodological comparison with prior empirical studies on finite-group state tracking.}
+\label{tab:comparison}
+\small
+\begin{tabularx}{\textwidth}{@{}P{2.7cm}LLLLL@{}}
+\toprule
+ & \textbf{Li et al.~\cite{li2024}} & \textbf{Merrill \& Sabharwal~\cite{merrill2025}} & \textbf{He et al.~\cite{he2026ceiling}} & \textbf{Zhang et al.~\cite{zhang2026}} & \textbf{This Work} \\
+\midrule
+\textbf{Supervision} & Final \& dense & Dense prefix & Dense prefix & Dense prefix & \textbf{Final (\& dense)} \\
+\addlinespace
+\textbf{Convergence Control} & Fixed steps & Curriculum & Fixed steps & Curriculum & \textbf{$1\times$ \& $4\times$ plateau} \\
+\addlinespace
+\textbf{Horizon Estimator} & Fixed-$k$ accuracy & Best-seed OLS & Prefix $t^*$ & Point accuracy & \textbf{All-seed Interval Regression} \\
+\addlinespace
+\textbf{Width \& State Geometry} & $-$ & Global $d$ & $-$ & Tied versus untied & \textbf{Sub-layers \& Gram / Character} \\
+\addlinespace
+\textbf{Loop Diagnostics} & $-$ & $-$ & $-$ & Convergence frontier & \textbf{Norm, turn \& embedding/scale} \\
+\addlinespace
+\textbf{Pre-Trained Baseline} & $-$ & $-$ & Prompted ($4\text{--}32\text{B}$) & $-$ & \textbf{Matched from-scratch \& checkpoints} \\
+\addlinespace
+\textbf{CoT Mechanism Controls} & Dense hint & $-$ & Erasure / shuffle & $-$ & \textbf{Dual-mode, length \& feedback} \\
+\addlinespace
+\textbf{OOD Splits} & $-$ & $-$ & $-$ & $-$ & \textbf{Length, query \& $S_7$ tuples} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================
+% 2. EXPERIMENTAL DESIGN AND METHODS
+% ============================================================
+\section{Experimental Design and Methods}
+
+\subsection{Five Finite-Group Word Problems and Compositional OOD Splits}
+
+Let $G$ be a finite group with identity $e$ and multiplication table $T_G: G \times G \to G$. An input word of length $k$ consists of elements $x_1, \dots, x_k \in G$ drawn i.i.d.\ uniformly. We define running prefix products $s_0 = e$ and $s_t = s_{t-1} \cdot x_t$ for $1 \le t \le k$ under left-to-right composition ($(a \cdot b)(i) = b(a(i))$). The target output is the final state $y = s_k$. All training and evaluation batches are generated online, ensuring zero train--test overlap and zero pre-training contamination.
+
+We evaluate five primary groups chosen to separate circuit complexity, gradient learnability, and group order $\vert G \vert$ (Table~\ref{tab:groups}). In particular, $\mathbb{Z}_{60}$ and $A_5$ share identical order ($\vert G \vert = 60$), vocabulary size, and sequence formatting to isolate non-abelian serial composition from state-space cardinality \cite{merrill2024ssm}. Pairing these with solvable non-abelian $S_4$ tests whether gradient descent discovers constant-depth $\mathsf{ACC}^0$ circuits that exist in principle \cite{barrington1988, petty2026}.
+
+\begin{table}[tp]
+\centering
+\caption{Finite groups evaluated in single-pass and CoT grids ($S_5$ evaluated on single-pass grids only).}
+\label{tab:groups}
+\small
+\begin{tabularx}{\textwidth}{@{}lcLcL@{}}
+\toprule
+\textbf{Group} & \textbf{Order $\vert G \vert$} & \textbf{Algebraic Structure} & \textbf{Word Problem Class} & \textbf{Construction} \\
+\midrule
+$\mathbb{Z}_{60}$ & $60$ & Abelian (cyclic, commutative) & $\mathsf{ACC}^0 \subseteq \mathsf{TC}^0$ & $(a + b) \bmod 60$ \\
+$S_4$ & $24$ & Solvable, non-abelian ($S_4 \triangleright A_4 \triangleright V_4 \triangleright 1$) & $\mathsf{ACC}^0 \subseteq \mathsf{TC}^0$ & Permutations of $4$ points \\
+$A_5$ & $60$ & Simple, non-solvable & $\mathsf{NC}^1$-complete & Even permutations of $5$ points \\
+$S_5$ & $120$ & Non-solvable & $\mathsf{NC}^1$-complete & Permutations of $5$ points \\
+$\mathrm{PSL}(2,7)$ & $168$ & Simple, non-solvable & $\mathsf{NC}^1$-complete & $\mathrm{GL}(3,2)$, invertible $3 \times 3$ matrices over $\mathbb{F}_2$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Beyond single-group length extrapolation at $1.25\times, 1.5\times,$ and $2.0\times$ the maximum trained length $K$, we evaluate OOD generalisation up to $k_{\max}=32$ in two ways (task specification and positive-control mixtures in Appendix~\ref{app:H}). First, we test multi-hop relation composition (with single-hop facts memorised in weights) and in-context finite-state automaton execution (with transition tables provided in the prompt) across unseen sequence combinations, held-out adjacent operator pairs, and reversed backward queries. Second, we test subgroup transfer in $S_7$ by encoding every permutation as a $7$-element tuple \texttt{(p(0), ..., p(6))}, making composition a uniform per-point indexing rule, training on solvable subgroups ($\mathbb{Z}_{12}, S_4, \mathrm{AGL}(1,7) \subset S_7$), with and without short word ($k \le 2$) full-$S_7$ exposure, and evaluating on held-out non-solvable subgroups ($A_5$, $\mathrm{PSL}(2,7)$).
+
+\subsection{Supervision Formats and Mechanism Controls}
+
+In atomic-token experiments, each vocabulary maps group elements to token IDs $0, \dots, \vert G \vert - 1$ alongside special tokens \texttt{PAD}, \texttt{BOS}, \texttt{SEP}, \texttt{EOS}, and \texttt{FILL}. Cross-entropy loss is applied only to supervised target tokens (Table~\ref{tab:formats}).
+
+\begin{table}[tp]
+\centering
+\caption{Supervision formats illustrated on an $A_5$ word of length $k=4$ with inputs $(17, 42, 5, 33)$ and running products $(17, 24, 49, 15)$. Cross-entropy loss applies to tokens right of $\Vert$ (plus input-position prefix labels in \texttt{Dense}). In \texttt{Filler}, the $k$ \texttt{FILL} tokens are included in the training loss right of $\Vert$ (unlike \texttt{Think-echo}, whose single \texttt{FILL} mode tag sits in the unsupervised prompt), then supplied as fixed input tokens at evaluation; in \texttt{Fill-states}, \texttt{SEP} and the $k$ fixed \texttt{FILL} input tokens simultaneously predict \texttt{17 24 49 15 EOS} in one forward pass without state feedback.}
+\label{tab:formats}
+\small
+\begin{tabularx}{\textwidth}{@{}lP{7.6cm}L@{}}
+\toprule
+\textbf{Format} & \textbf{Sequence Structure (\texttt{Prompt / Fixed Input} $\Vert$ \texttt{Supervised Targets})} & \textbf{Inference Readout \& Mechanistic Role} \\
+\midrule
+\textbf{Direct} & \texttt{BOS 17 42 5 33 SEP} $\Vert$ \texttt{15 EOS} & Single-pass argmax at \texttt{SEP} ($O(1)$ output). \\
+\textbf{Dense} & \texttt{BOS 17 42 5 33 SEP} $\Vert$ \texttt{15 EOS} (+ prefix labels \texttt{17 24 49 15} on $x_{1..4}$) & Single-pass argmax at \texttt{SEP}; tests prefix hints \cite{he2026ceiling, li2024}. \\
+\textbf{Filler} & \texttt{BOS 17 42 5 33 SEP} $\Vert$ \texttt{FILL FILL FILL FILL 15 EOS} & Single-pass argmax at last \texttt{FILL} (\texttt{FILL} supervised in loss, fed as fixed input at eval); tests unlabelled workspace \cite{pfau2024}. \\
+\textbf{Copy} & \texttt{BOS 17 42 5 33 SEP} $\Vert$ \texttt{17 42 5 33 15 EOS} & Greedy $k+1$ tokens; tests long decoding without state targets. \\
+\textbf{Fill-states} & \texttt{BOS 17 42 5 33 SEP FILL FILL FILL FILL} (per-position targets: \texttt{17 24 49 15 EOS}) & Single-pass $k$-th logit (\texttt{FILL} inputs fixed; no state feedback). \\
+\textbf{CoT} & \texttt{BOS 17 42 5 33 SEP} $\Vert$ \texttt{17 24 49 15 EOS} & Greedy $k$ states; retrieves $x_t$ across offset $k+1$. \\
+\textbf{CoT-echo} & \texttt{BOS 17 42 5 33 SEP} $\Vert$ \texttt{17 17 42 24 5 49 33 15 EOS} & Greedy $2k$ tokens; copies $x_t$ adjacent to $s_t$ (local lookup). \\
+\textbf{Both} & $50\%$ \textbf{Direct} + $50\%$ \textbf{Think-echo} (\texttt{... SEP FILL} $\Vert$ \texttt{17 17 ... 33 15 EOS}) & Evaluates \textbf{Direct} and \textbf{Think-echo} at identical weights. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+These intermediate formats separate four mechanisms that standard \texttt{direct} versus \texttt{cot} comparisons conflate:
+\begin{itemize}
+    \item \textbf{Training-trajectory differences versus test-time feedback:} Separate \texttt{direct} and \texttt{cot} runs follow different optimisation trajectories. The \texttt{both} arm trains a single checkpoint on equal token budgets of \texttt{direct} and \texttt{think\_echo} ($8{,}192$ tokens/step each), tracking independent curriculum stages per mode so CoT gains can be scored at frozen weights. Both $1\times$ and $4\times$ runs are paired with same-machine $16{,}384$-token/step standalone \texttt{direct} baselines at matching patience, and $L=8, 4\times$ is additionally paired with a dedicated $8{,}192$-token/step $4\times$ standalone \texttt{direct} control matching the \texttt{direct} half-batch of \texttt{both}.
+    \item \textbf{Long-range retrieval versus local composition:} Plain \texttt{cot} requires step $t$ to attend $k+1$ tokens back to retrieve $x_t$; \texttt{cot\_echo} copies $x_t$ immediately before $s_t$, isolating group composition from long-range positional lookup.
+    \item \textbf{Output length and state targets without feedback:} \texttt{copy} tests $k+1$ autoregressive decoding steps without state supervision, whereas \texttt{fill\_states} provides identical state targets and loss positions to \texttt{cot} over fixed \texttt{FILL} inputs so predicted states are never read back.
+    \item \textbf{Step-wise curriculum internalisation:} Following Deng et al.\ \cite{deng2024}, \texttt{D-int} initialises from converged \texttt{cot}/\texttt{cot\_echo} checkpoints and progressively truncates the first $m$ trace tokens with optimiser resets until $m \ge k$ yields \texttt{direct} readout, compared to a $\mathbb{Z}_{60}$ positive control (Appendix~\ref{app:B}).
+\end{itemize}
+
+\subsection{Architectures and Adaptive Curriculum Training}
+
+Model tiers and architectural sweeps are summarised in Table~\ref{tab:tiers} (full provenance in Appendix~\ref{app:A}).
+
+\begin{table}[tp]
+\centering
+\caption{Summary of model tiers and architectural sweeps.}
+\label{tab:tiers}
+\small
+\begin{tabularx}{\textwidth}{@{}P{2.3cm}LLL@{}}
+\toprule
+\textbf{Tier} & \textbf{Scope \& Models} & \textbf{Architectural Sweep} & \textbf{Precision, Batch \& Base Optimiser} \\
+\midrule
+\textbf{From-scratch} (Tier X/M) & Standard Pre-LN / GELU decoders ($d_{\mathrm{ff}} = 4d$ default, $0.026\text{M}\text{--}59.1\text{M}$ params) & $L \in [2, 64],\ d \in [16, 640]$, \texttt{RoPE} ($\theta=10^4$) versus \texttt{NoPE}, decoupled $h, d_h, d_{\mathrm{ff}}$ & Tier X: \texttt{fp32}, $16\text{k}$ tok/step, LR $10^{-3}$, warmup $200$; Tier M: \texttt{bf16}, $32\text{k}$ tok/step, LR $3\times 10^{-4}$, warmup $200\text{--}1{,}000$ \\
+\addlinespace
+\textbf{Looped / Stitched} & Weight-tied Pre-LN recurrence \& post-hoc untied window repetition & $n_{\mathrm{unique}} \in \{1, 2\}$ cycled to $T \in \{8, 16, 32\}$; fixed $T$, random $r$, step emb.\ \& $0.25$ res.\ scale & \texttt{fp32} / \texttt{bf16}, $16\text{k}$ tok/step, LR $10^{-3}$, warmup $200$ \\
+\addlinespace
+\textbf{Pre-trained} (Tier P) & Qwen3-0.6B ($36\text{T}$), Pythia-410M \cite{biderman2023} ($0\text{--}300\text{B}$ ckpts), open-weight panel & Full fine-tuning versus architecture-matched random init ($L, d, \theta$), single-token map & \texttt{bf16} (\texttt{fp32} master), $16\text{k}$ tok/step, grid-searched LR, WD $0.0$, warmup $100\text{--}500$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+In looped transformers, $n_{\mathrm{unique}}$ blocks cycle for $T$ effective layers with input embeddings re-injected each iteration \cite{geiping2025}, evaluated under fixed-$T$ training, random loop counts $r \sim \mathcal{U}\{T/2, \dots, 2T\}$, and stabilised $T=16$ variants adding learned step embeddings and/or $0.25$ ($1/\sqrt{T}$) residual scaling \cite{he2026looping, kohli2026, saunshi2025}. In pre-trained models, group elements map onto existing single-token vocabulary IDs. Because open-weight model families vary RoPE base frequency $\theta$ across two orders of magnitude ($10^4$ to $10^6$), we isolate pre-training from model geometry by comparing Qwen3-0.6B-Base ($L=28, d=1024, \theta=10^6$) against architecture-matched random initialisations, and by sweeping Pythia-410M \cite{biderman2023} ($L=24, d=1024$, partial RoPE $\theta=10^4$) across five checkpoints from \texttt{step0} ($0$ tokens) to \texttt{step143000} ($\approx 300\text{B}$ tokens).
+
+All models train with AdamW at a constant post-warmup base learning rate so late curriculum stages are not starved by schedule decay (with batch size, warmup length, and weight decay adapted by model tier; Appendix~\ref{app:A}). Active length $k_{\mathrm{cur}}$ begins at $2$---sampling training lengths uniformly from $\{1, \dots, k_{\mathrm{cur}}\}$---and advances to $\min(k_{\max}, \lceil 1.5 \cdot k_{\mathrm{cur}} \rceil)$ while resetting the learning rate to base whenever fresh-sample accuracy at $k_{\mathrm{cur}}$ reaches $0.95$. Under $1\times$ patience, extended stalling triggers two sequential cooldown stages (each multiplying the learning rate by $0.2$) before declaring a \texttt{plateau} stop. To separate slow optimisation from genuine capacity ceilings, $4\times$ patience quadruples both the stage-stall and cooldown windows (and resets the optimiser across multi-leg pre-trained continuations).
+
+\subsection{Interval-Censored Horizon Estimation, Noise Floor, and Mechanistic Probes}
+
+Final checkpoints are scored on $n=512$ fresh words per length ($n=256$ at Tier P) across the geometric grid $\mathcal{G} = \{1, 2, 3, 4, 6, 8, 12, 16, 24, \dots, k_{\max}\}$ via single-pass argmax for non-autoregressive arms and unforced greedy decoding for autoregressive arms, restricting the per-step argmax to valid group-element logits ($0, \dots, \vert G \vert - 1$; or valid state/tuple tokens on OOD tasks) so decoding cannot terminate early via \texttt{EOS} or emit \texttt{FILL}. We define the reliable horizon as the longest contiguous length achieving at least $90\%$ accuracy:
+\begin{equation}
+k^* = \max \big\{ k \in \mathcal{G} : \mathrm{acc}(k') \ge 0.90 \text{ for all } k' \in \mathcal{G},\ k' \le k \big\}
+\end{equation}
+with $k^* = 0$ if $\mathrm{acc}(k=1) < 0.90$, alongside teacher-forced per-step state accuracy $p$. Where interior RoPE accuracy dips (``holes'') truncate contiguous $k^*$ below longer solved lengths, we also record the non-contiguous maximum $k_{\max \ge 0.90} = \max\{k \in \mathcal{G} : \mathrm{acc}(k) \ge 0.90\}$ and fine-grid ($\times 1.12$) confirmed hole counts ($z \ge 4$ or $n=4{,}096$ re-test $< 0.90$). Replicating identical \texttt{A5 L8 d128 RoPE direct} seeds across MPS and CUDA hardware backends produces up to a $2.7\times$ ($\approx 2\text{--}3$ grid-step) spread per seed due to non-deterministic backend execution (Appendix~\ref{app:C}, Table~\ref{tab:C3}), plotted as a reference noise band in the relevant Figures. Single-cell differences within this cross-platform spread are therefore interpreted only via same-machine seed pairs or fixed-weight (\texttt{both}) contrasts.
+
+Because $k^*$ is observed on a discrete grid and runs reaching $k_{\max}$ or token budgets are right-censored, ordinary least squares on capped point values biases scaling slopes downward, especially when combined with best-seed selection. We treat $y_r = \log_2 k^*$ for every seed run $r$ as an interval $[\ell_r, u_r)$---$[\log_2 g_i, \log_2 g_{i+1})$ for interior plateaus at $g_i$, $[\log_2 k^*, \infty)$ for capped/budget-stopped runs, and $(-\infty, 0)$ if $k^*=0$---and fit $y_r = x_r^\top \beta + \varepsilon_r$ ($\varepsilon_r \sim \mathcal{N}(0, \sigma^2)$) via maximum likelihood:
+\begin{equation}
+\ell(\beta, \sigma) = \sum_{r=1}^{R} \log \left[ \Phi\!\left(\frac{u_r - x_r^\top \beta}{\sigma}\right) - \Phi\!\left(\frac{\ell_r - x_r^\top \beta}{\sigma}\right) \right]
+\end{equation}
+where $\Phi$ is the standard normal CDF, reporting $500$-replicate cluster-bootstrap confidence intervals over seeds and $2{,}000$-replicate two-stage (instance $\times$ seed) bootstrap $90\%$ CIs for condition medians.
+
+Finally, we apply five weight-frozen mechanistic probes: (i) \textbf{causal trace interventions}, corrupting/overwriting intermediate state $s_j$ or splicing $s_j$ onto a foreign prefix, paired with linear probes for $y$ across all layers at \texttt{SEP}; (ii) \textbf{state-representation geometry}, computing centered, normalised class-mean embeddings $\mu_g$ at \texttt{SEP} ($n=8{,}192$ fresh $k=2$ words) to measure principal subspace rank (\texttt{dims90}, $r_{99}$), right-multiplication linear equivariance $R^2$ versus shuffled labels, output-head cosines, and the conjugacy-class averages of the class-mean Gram matrix $\langle \mu_g, \mu_h \rangle$ (which, for an isometric embedding of a representation $\rho$, equals its normalised character $\chi_\rho(g^{-1}h)/\chi_\rho(e)$); (iii) \textbf{layer-update participation}, computing relative residual updates $r_\ell = \Vert h_\ell - h_{\ell-1} \Vert / \Vert h_{\ell-1} \Vert$ at \texttt{SEP} and effective active depth $L_{\mathrm{eff}} = (\sum_{\ell=2}^L r_\ell)^2 / \sum_{\ell=2}^L r_\ell^2$; (iv) \textbf{unrolled loop phase dynamics} out to $8T$; and (v) \textbf{zero-shot layer stitching}, repeating contiguous $1$-, $2$-, or $4$-layer windows $\times 2$ or $\times 3$ in untied models.
+
+% ============================================================
+% 3. RESULTS AND ANALYSIS
+% ============================================================
+\section{Results and Analysis}
+
+Results and their empirical analysis are ordered as a sequential test of what single-pass weights can learn, how architectural sub-layers and weight-sharing constrain that capacity, how autoregressive CoT alters the compute frontier, what computation CoT executes internally, and how pre-training reshapes optimisation dynamics.
+
+\subsection{Single-Pass Depth Scaling: Patience Controls, Learnability Barriers, and Concave Curvature}
+\label{sec:depth}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_depth.png}
+\caption{\textit{Single-pass depth scaling, horizon cliffs, and weight-tied loop unrolling.} \textbf{(a)} $A_5$ direct ($d=128$, RoPE) horizon $k^*$ versus depth $L$ across models at $1\times$ patience (cap $128$), $4\times$ patience (caps $128$ and $512$, with power-law and $L=16$ hinge interval-regression fits alongside Merrill \& Sabharwal's \cite{merrill2025} dense-prefix slope), and weight-tied loops (\texttt{fixed} $T$, \texttt{random} $r$, and step-embedding / $0.25$ residual-scale variants). \textbf{(b)} Per-run accuracy curves across word length $k$ at $4\times$ patience (cap $512$), showing sharp step-function cliffs. \textbf{(c)} Unrolling weight-tied loops from $1T$ to $8T$ at inference: accuracy (top) and normalised hidden norm $\Vert h_t \Vert/\sqrt{d}$ (bottom).}
+\label{fig:depth}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_groups_width.png}
+\caption{\textit{Group ladder, residual-stream width thresholds, and narrow-width sub-layer capacity.} \textbf{(a)} Five-group direct depth ladder at $d=128$ ($L \in \{2, 4, 8, 16\}$, $1\times$ hollow dashed versus $4\times$ filled solid). \textbf{(b)} Fine-grained residual width sweep $d \in [16, 128]$ at $L=8$ ($1\times$ patience, $d_{\mathrm{ff}} = 4d$, plus $S_4$ at $d_{\mathrm{ff}} = 64d$): horizon $k^*$ (top) and \texttt{SEP} state right-multiplication equivariance $R^2$ versus shuffled baselines (bottom). \textbf{(c)} Sub-layer head-count and MLP-width ablations at narrow width ($d=64, L=8$) across $1\times$ and $4\times$ patience.}
+\label{fig:groups_width}
+\end{figure}
+
+A primary hazard in empirical scaling laws is mistaking an early-stopping stall for an architectural ceiling. Under standard $1\times$ curriculum patience, direct $A_5$ models appeared to suffer a trainability collapse at $L=24$ (median $k^*=24$, below $L=20$ at $\ge 96$), and solvable $S_4$ appeared to plateau at $k^*=32$ by $L=16$ (Figures~\ref{fig:depth}a, \ref{fig:groups_width}a). Layer-geometry probes identify the correlate of this stall (Appendix~\ref{app:E}): in stalled $1\times$-patience $L=24$ runs, effective layer participation $L_{\mathrm{eff}}/(L-1)$ fell to $0.18\text{--}0.43$ at $k=8$, leaving middle and upper Pre-LN blocks inactive. Quadrupling curriculum patience ($4\times$) recruits two-thirds of the network ($L_{\mathrm{eff}}/(L-1) = 0.65\text{--}0.77$) and pushes both $A_5$ ($L=16, 24$) and $S_4$ ($L=16$) to the $k_{\max}=128$ cap across every seed. Across $17$ same-platform paired seed controls (Appendix~\ref{app:C}, Figure~\ref{fig:A1}, Table~\ref{tab:C1}), $4\times$ patience yields a modest $+1$ median grid-step gain at $L=8$ ($14$ pairs across $A_5$ and $S_4$, within the cross-platform noise floor) but $\ge +2$ to $\ge +3$ steps at $A_5\ L=16$ (with unpaired $L=24$ medians also rising $\ge +5$ steps from $24$ to $\ge 128$, exceeding the $\approx 3$-step backend floor). By contrast, $\mathrm{PSL}(2,7)$ advances by zero median grid steps at $L=8$ ($d=64$ and $d=128$) and just one step at $L=16$ ($48 \to 64$), isolating a genuine capacity bottleneck that $4\times$ longer training does not shift. These paired controls suggest that fixed-budget chainless ceilings in prior literature \cite{he2026ceiling, li2024} may partially reflect under-training at deeper layers.
+
+With $1\times$ stalls resolved, gradient-based learnability still diverges from worst-case circuit complexity (Figure~\ref{fig:groups_width}a). Under our $k_{\mathrm{cur}}=2$ length curriculum (consistent with degree-curriculum results on high-sensitivity parity tasks \cite{abbe2023, altabaa2026}), abelian $\mathbb{Z}_{60} \in \mathsf{ACC}^0 \subseteq \mathsf{TC}^0$ reaches median $k^* \ge 96$ at $L=2$ ($0.41\text{M}$ parameters) via position-invariant modular addition (subsuming $\mathbb{Z}_2$ parity via $x \bmod 2$). By Barrington and Th\'{e}rien \cite{barrington1988}, solvable non-abelian $S_4 \in \mathsf{ACC}^0 \subseteq \mathsf{TC}^0$ likewise admits a constant-depth circuit for arbitrary $k$ via parallel prefix sums along its derived series ($S_4 \triangleright A_4 \triangleright V_4 \triangleright 1$). Yet final-answer cross-entropy supplies no local gradient toward that global algebraic change of basis: gradient descent learns hierarchical reduction on $S_4$ just as on $\mathsf{NC}^1$-complete $A_5$, requiring depth across $L \in [2, 16]$ alongside $A_5$ \cite{liu2023, petty2026}. Under $1\times$ patience at $d=128$, group order $\vert G \vert$ also fails to rank non-solvable horizons monotonically: $S_5$ ($\vert G \vert = 120$, median $k^*=24$ at $L=16$) trails larger $\mathrm{PSL}(2,7)$ ($\vert G \vert = 168$, median $k^*=48$), though we caution that $S_5$ was not re-run at $L=16$ under $4\times$ patience, leaving open how much of its $L=16$ lag reflects slower convergence on its index-$2$ $A_5$ coset structure.
+
+Replicating Merrill and Sabharwal's \cite{merrill2025} $A_5$ log-depth scaling under final-answer supervision, our $1\times$-patience $d=128$ RoPE ladder ($L \in [2, 24]$, $N=28$) yields a log-linear slope of $b = 0.178\ [0.140, 0.229]\ \log_2 k^*/\text{layer}$ whose confidence interval contains their dense-prefix best-seed slope of $0.208$ (Appendix~\ref{app:C}, Table~\ref{tab:C2}). Across our Stage-1/Tier-M architectural grid ($N=53$ $1\times$-patience runs spanning $L \in [2, 64]$ and $d \in [64, 640]$), sequential depth rather than total parameter count governs single-pass capacity, both marginally ($\Delta\mathrm{AIC} = 35.6$ for $\log_2 L$ over $\log_2 P$) and in the joint multi-predictor fit controlling simultaneously for width and head count ($\log_2 L$ slope $1.296\ [1.156, 1.470]$ versus $\log_2 d$ slope $0.112\ [-0.102, 0.379]$, $\mathrm{AIC}=176.4$; Table~\ref{tab:C2}). Iso-parameter aspect-ratio controls at $3.17\text{M}$ parameters confirm this: wide-and-shallow $L=4, d=256$ plateaus at median $k^*=12$, whereas thin-and-deep $L=64, d=64$ reaches $k^* \ge 128$ across all seeds.
+
+However, apparent sub-exponential power-law curvature on $1\times$-patience cap-$128$ slices is shaped by early-stopping stalls and cap censoring. Raising the evaluation cap on the $4\times$-patience $A_5$ depth ladder to $k_{\max}=512$ ($N=11$ runs across $L \in \{8, 16, 24, 32\}$; Figure~\ref{fig:depth}a,b) shows that median $k^*$ continues rising to $384$ at $L=32$, but multiplicative per-layer gains in $\log_2 k^*$ slow past $L=16$: per-layer slope drops $6.7\times$ in an $L=16$ hinge model ($b_1 = 0.398\ [0.219, 0.581]$ for $L \le 16$ versus $b_2 = 0.059\ [0.037, 0.082]\ \log_2 k^*/\text{layer}$ for $L > 16$) and $9.0\times$ in seed-mean $\log_2 k^*/\text{layer}$ ($0.448$ on $L=8 \to 16$ versus $0.050$ on $L=16 \to 32$). Because sample size in this expensive cap-$512$ regime is small ($2\text{--}4$ seeds per depth, with one stalled $L=24$ seed), AIC does not distinguish power-law ($k^* \propto L^{2.00\ [1.38, 2.65]}$, $\mathrm{AIC}=56.4$), hinge ($57.0$), and log-linear ($57.9$) functional forms ($\Delta\mathrm{AIC} \le 1.5$; Table~\ref{tab:C2}). Mechanistically, deep Pre-LN stacks exhibit late-layer angular update dilution ($0.033\text{--}0.039\pi$ in the second half of $L=64$) \cite{sun2025curse} and occasional loss spikes upon late curriculum advances (Appendix~\ref{app:C}). Unlabelled workspace tokens (\texttt{filler}, median $k^*=12$ at $L=8$) do not raise this bound. Adding \texttt{dense} per-prefix labels under our fixed $\mathrm{lr}=10^{-3}$ recipe likewise failed to improve horizons---in fact degrading $L=16, d=128$ from median $64$ (\texttt{direct}) to $12$ and collapsing both \texttt{dense} and \texttt{direct} at $d=512$ to $k^* = 6\text{--}16$---indicating that $k$-fold denser per-sequence gradients and wider layers require re-tuned learning rates to match published $d=512$ dense-supervision levels \cite{he2026ceiling, merrill2025}.
+
+\subsection{Narrow-Width Representation Discovery and Equal-Depth Looping Limits}
+\label{sec:width}
+
+Above the narrow-width regime ($d \in [64, 256]$ at $L \in \{4, 8\}$ on $A_5$), jointly fitting depth and width ($\log_2 k^* = a + b L + c\log_2 d$) reveals a modest positive width slope under RoPE ($c = 0.257\ [0.111, 0.401]$ per width doubling) and zero effect under NoPE ($c = 0.000\ [-0.124, 0.052]$), while increasing head count at fixed attention width ($d=128$) shows a modest positive slope under $1\times$-patience RoPE ($b = 0.370\ [0.053, 0.726]$) whose $90\%$ CI spans zero at $4\times$ patience ($b = 0.283\ [-0.100, 0.692]$; Appendices~\ref{app:C}--\ref{app:D}). Sweeping narrow residual widths ($d \in [16, 128]$ at $L=8$; $1\times$ patience, co-scaling $d_{\mathrm{ff}}=4d$), however, uncovers two distinct sub-layer bottlenecks (Figure~\ref{fig:groups_width}b,c; Appendix~\ref{app:D}):
+
+\begin{enumerate}
+    \item \textbf{Representational Phase Transition Across an IR-Discovery Threshold ($d \in [0.5, 0.8]\,\vert G \vert$ at $1\times$ Patience):} Over $\mathbb{R}$, $A_5$ admits a $3$-dimensional faithful irreducible representation (IR) (icosahedral rotations, $3 \times 3 = 9$ matrix coordinates), $S_5$ admits a $4$-dimensional simplex representation ($16$ coordinates), and $\mathrm{PSL}(2,7)$---constructed as $3\times 3$ matrices over $\mathbb{F}_2$ in Table~\ref{tab:groups}---admits a $6$-dimensional real form of its $3$-dimensional complex IR ($18$ independent real coordinates from $3\times 3$ complex matrix entries). Yet under $1\times$ patience with $d_{\mathrm{ff}}=4d$, every non-solvable group remains trapped at $k^* \le 2$ until ambient width crosses $0.5\text{--}0.8\,\vert G \vert$, jumping at $d = 32 \to 48$ on $A_5$ ($0.53 \to 0.80\,\vert G \vert$, median $k^*: 2 \to 32$), $d = 80 \to 96$ on $S_5$ ($0.67 \to 0.80\,\vert G \vert$, $k^*: 2 \to 8$), and $d = 112 \to 128$ on $\mathrm{PSL}(2,7)$ ($0.67 \to 0.76\,\vert G \vert$, $k^*: 2 \to 12$; Figure~\ref{fig:groups_width}b, Table~\ref{tab:D1}).
+
+    Probing \texttt{SEP} class-mean geometry across all $84$ $d$-sweep checkpoints (Table~\ref{tab:D2}) falsifies the hypothesis that working models need wide layers to pack $\vert G \vert$ quasi-orthogonal state vectors into $\mathbb{R}^d$. The opposite occurs: failing models below the threshold allocate more dimensions (\texttt{dims90} $= 16\text{--}40$, $r_{99} = 25\text{--}69$) to high-dimensional, non-equivariant lookup tables whose right-multiplication equivariance $R^2$ sits near shuffled-label baselines across narrow widths, showing partial precursor alignment ($R^2 = 0.77$) only immediately below the horizon jump, and whose output-head rows match random directions, memorising $k \le 2$ products and collapsing to chance at $k=4$. Conversely, every working model above the threshold collapses its state space onto a low-dimensional, linearly equivariant algebraic code (\texttt{dims90} $= 8\text{--}15$, equivariance $R^2 = 0.83\text{--}0.99$ versus $0.11\text{--}0.45$ shuffled). The same fork in IR-behaviour separates stalled from working seeds at the same width (e.g., on $\mathrm{PSL}(2,7)$ at $d=128$, one stalled seed at $k^*=2$ uses $r_{99}=67$ non-equivariant dimensions while working seeds compress to $r_{99}=6$ and $18$ equivariant dimensions; Table~\ref{tab:D2}).
+
+    Averaging the normalised class-mean Gram matrix over conjugacy classes of $g^{-1}h$ recovers the normalised character $(1, 0, -0.33, \pm 0.53, \mp 0.20) = \chi_3 / 3$ of $A_5$'s $3$-dimensional icosahedral rotation representation in all $9$ checkpoints probed at $d \in \{48, 64, 96\}$, while working $\mathrm{PSL}(2,7)$ models recover the $6$-dimensional real irreducible character $(\chi_3 + \bar{\chi}_3)/6 = (1, -0.33, 0, +0.33, -0.17, -0.17)$ and $S_5$ models learn equivariant representation mixtures. Decoupled $d=64$ controls (Figure~\ref{fig:groups_width}c, Table~\ref{tab:D3}) show that this $0.5\text{--}0.8\,\vert G \vert$ cliff is an optimisation search threshold rather than a hard representational capacity bound: near the threshold on $S_5$ ($d=64 \approx 0.53\,\vert G \vert$), either $4\times$ patience alone or widening the MLP to $d_{\mathrm{ff}}=16d$ triggers representation discovery ($k^*: 2 \to 8\text{--}12$), whereas deeper into the narrow regime on $\mathrm{PSL}(2,7)$ ($d=64 \approx 0.38\,\vert G \vert$), $k^* \le 2$ persists across all depths ($L \le 16$), head splits, $16d$ MLPs, and $4\times$ patience. Gradient descent requires a wide ambient search basin (jointly in $d$, $d_{\mathrm{ff}}$, and training budget) to locate a compact $6\text{--}18$-coordinate algebraic representation.
+
+    \item \textbf{MLP Operator Bottleneck on Solvable $S_4$:} On $S_4$ ($\vert G \vert = 24$, where small group order leaves shuffled Gram matrix baselines too high to resolve irreducible characters), $d=64$ trails $d=128$ (median $k^*=12$ versus $24$). Expanding only the MLP to $d_{\mathrm{ff}} = 16d = 1024$ at fixed $d=64$ restores median $k^*=32$ (Figure~\ref{fig:groups_width}c, Table~\ref{tab:D3}), and $d_{\mathrm{ff}}=64d$ partially rescues $S_4$ down to $d=16\text{--}32$ (Figure~\ref{fig:groups_width}b), isolating nonlinear MLP operator capacity.
+\end{enumerate}
+
+Even when width sits above these sub-layer thresholds ($d=128$), sequential depth cannot be compressed at equal effective depth under final-answer supervision by tying weights across layers. Cycling $1\text{--}2$ unique Pre-LN blocks for $T \in \{8, 16, 32\}$ iterations under $1\times$ patience trails equal-depth $1\times$-patience untied transformers by $4\text{--}6\times$ in median $k^*$ at $T=8$ ($4\text{--}6$ versus $24$) and $8\text{--}16\times$ at $T=16$ ($4\text{--}8$ versus $64$, or $\ge 16\text{--}32\times$ against $4\times$-patience untied $L=16$ at $\ge 128$), while $1\times$-patience $T=32$ loops reach median $k^*=16$ (versus $384$ in $4\times$-patience cap-$512$ untied $L=32$; Figure~\ref{fig:depth}a, Appendix~\ref{app:G}). Note that this equal-depth, final-answer comparison addresses a different question from Zhang et al.\ \cite{zhang2026}, who show that weight-tied loops outperform untied networks at matched parameter count under dense supervision, and Sesodia et al.\ \cite{sesodia2026}, who loop $4$-layer blocks with tuned learning rates. Unrolling fixed-$T$ Pre-LN loops to $8T$ at test time collapses accuracy toward chance as unscaled residual updates inflate $\Vert h_t \Vert / \sqrt{d}$ from $\sim 3$ to $41\text{--}724$, freezing readout angular turns at $0.000$ (Figure~\ref{fig:depth}c; Appendix~\ref{app:G}, Figure~\ref{fig:A3}) \cite{li2026scaling, sharma2026, sun2025curse}. Training with randomised loop counts enforces a contractive fixed point ($\mathrm{acc}@8T \ge 0.93$) only by stalling median $k^*$ at $4$, and adding learned step embeddings and/or $0.25$ ($1/\sqrt{T}$) residual scaling at $T=16$ still leaves median $k^*$ at $4\text{--}6$. Consistently, zero-shot layer stitching in untied checkpoints \cite{kapl2026, li2025skip, sun2024painters} yields minor sub-grid shifts near $1.25\,k^*$ (Figure~\ref{fig:A4}) but fails to advance $k^*$ by a grid step in $12/13$ models, with tolerance correlating negatively with baseline layer update norms in $10/13$ models (median Spearman $\rho = -0.32$; Appendix~\ref{app:G}). Under final-answer training, single-pass transformers learn distinct, depth-indexed reduction stages rather than a shift-invariant transition operator.
+
+\subsection{Chain-of-Thought Mechanism, Compute Trade-Offs, and RoPE Fragility}
+\label{sec:cot}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3_cot.png}
+\caption{\textit{CoT mechanism controls, equal-weight gains, and the $\mathbb{Z}_{60}$ RoPE reversal.} \textbf{(a)} Controlled format ablations on $A_5$ ($L=8, d=128$, RoPE) at $1\times$ (hollow) and $4\times$ (filled) patience. \textbf{(b)} Dual-mode \texttt{both} checkpoints evaluated in \texttt{direct} versus \texttt{think\_echo} trace mode with weights held fixed ($9$ models across $L=4, 8$). \textbf{(c, d)} Depth crossover ($L \in \{2, 4, 6, 8\}$) comparing \texttt{direct}, plain \texttt{cot} (RoPE versus NoPE), and \texttt{cot\_echo} on abelian $\mathbb{Z}_{60}$ \textbf{(c)} versus $\mathsf{NC}^1$-complete $A_5$ \textbf{(d)}.}
+\label{fig:cot}
+\end{figure}
+
+Matched controls on $A_5$ (single RTX 5090, identical batch token budget, and curriculum; $L \in \{4, 8\}, d=128$; Figure~\ref{fig:cot}a,b; Appendix~\ref{app:I}, Table~\ref{tab:I1}) separate inference-time state feedback from training-trajectory and output-length confounds:
+\begin{itemize}
+    \item \textbf{Neither extra decoding steps nor state targets without feedback improve single-pass horizons:} Generating $k+1$ tokens autoregressively without state supervision (\texttt{copy}, median $k^*=8$ at $L=8$) or supervising all $k$ intermediate states simultaneously over fixed \texttt{FILL} inputs without feeding predictions back (\texttt{fill\_states}, median $k^*=6$ at $1\times$ and $12$ at $4\times$) performs \textit{below} standalone \texttt{direct} (median $24$ at $1\times$ and $32$ at $4\times$; Figure~\ref{fig:cot}a). Together with \texttt{cot} and \texttt{cot\_echo} ($\ge 128$ across every seed), \texttt{fill\_states} and \texttt{copy} complete a $2\times 2$ ablation over $\{\text{state targets}\} \times \{\text{autoregressive feedback}\}$: without feeding $s_{t-1}$ back as an input token, position $t$ must still reduce $x_1 \cdots x_t$ within fixed depth $L$. (Step-wise curriculum internalisation, \texttt{D-int}, ended at $k^* = 3\text{--}16$ at Tier X and $\ge 32$ at Tier M on $A_5$, and also degraded easy $\mathbb{Z}_{60}$ RoPE positive controls well below scratch \texttt{direct}, rendering \texttt{D-int} inconclusive as a capacity test; Appendix~\ref{app:B}.)
+    \item \textbf{Inference-time serial computation at identical weights (and against standalone controls):} In dual-mode \texttt{both} runs---where one set of weights is co-trained on $8{,}192$ tokens/step each of \texttt{direct} and \texttt{think\_echo}---enabling \texttt{think\_echo} at test time raises median $k^*$ on frozen weights from $12 \to 48$ at $L=8\ (1\times)$, $16 \to 96$ at $L=8\ (4\times)$, and $6 \to \ge 128$ at $L=4\ (1\times)$ (a fixed-weight condition-median multiplier of $4.0\text{--}\ge 21.3\times$, or $2.7\text{--}\ge 21.3\times$ across individual seeds; Figure~\ref{fig:cot}b). Because co-training divides gradient budget and shared stopping across two modes, lowering \texttt{both:direct} relative to standalone \texttt{direct} ($12$ versus $24$ at $L=8\ 1\times$; $6$ versus $12$ at $L=4\ 1\times$; and $16$ versus $32$ at $L=8$ $4\times$ on both the $16{,}384$-token/step \texttt{direct} baseline and the paired $8{,}192$-token/step \texttt{direct} control) as well as \texttt{both:think\_echo} relative to standalone \texttt{cot\_echo} ($48$ versus $\ge 128$ at $L=8\ 1\times$), comparing \texttt{both:think\_echo} against standalone \texttt{direct} provides a conservative recipe-level lower bound of $2.0\text{--}\ge 10.7\times$ (while standalone $1\times$ \texttt{cot\_echo} versus standalone \texttt{direct} achieves $\ge 5.3\text{--}\ge 10.7\times$ at matched $1\times$ patience, and $\ge 4.0\times$ against $4\times$ \texttt{direct} at $L=8$, right-censored by the $k_{\max}=128$ cap). Under both baselines, test-time state feedback supplies serial capacity that frozen single-pass weights lack.
+\end{itemize}
+
+Extending the CoT to $k_{\max}=2048$ quantifies the parameter, token, FLOP, and sequential-depth trade-off against deep single-pass networks. Reaching median $k^* \ge 128$ requires $L=16$ in \texttt{direct} ($3.16\text{--}3.17\text{M}$ parameters) versus $L=4$ in \texttt{cot\_echo} or NoPE \texttt{cot} ($0.80\text{--}0.81\text{M}$ parameters, $3.9\times$ fewer parameters; $L=8$ \texttt{cot\_echo} at $1.59\text{M}$, $2.0\times$ fewer) on $A_5$ and $S_4$, while on $\mathrm{PSL}(2,7)$ $L=8$ CoT ($1.62\text{M}$ parameters) reaches $k^* \ge 128$ where $L=16$ \texttt{direct} ($3.20\text{M}$) plateaus at $64$. Matching our deepest $4\times$-patience $A_5$ \texttt{direct} baseline ($L=32, d=128$, $6.32\text{M}$ parameters, median $k^*=384$, $4.34\text{B}$ training tokens) with an $L=4, d=128$ RoPE \texttt{cot\_echo} model ($0.81\text{M}$ parameters, median $k^*=384$, $0.87\text{B}$ training tokens) cuts parameter count by $7.9\times$ and training tokens by $5.0\times$ in exchange for $96\times$ more sequential layer executions ($2k \cdot 4 = 3{,}072$ autoregressive layer steps versus $32$ at $k=384$). When KV-cached causal attention is included alongside linear projections ($24Ld^2 S + 2LdS(S+1)$, where attention comprises $42.7\%$ of \texttt{cot\_echo} compute at total sequence length $S = 3k + 2 = 1{,}154 \approx 9d$ versus $20.1\%$ of \texttt{direct} at $S = k + 2 = 386$), end-to-end forward FLOPs drop by $1.9\times$ ($3.19\text{G}$ versus $6.08\text{G}$; weight-only $2PS$ approximations overstate this ratio at $2.6\times$). Similarly, at $k^*=192$, $L=4$ NoPE plain \texttt{cot} ($0.81\text{M}$ parameters, $S=386$) uses $3.9\times$ fewer parameters and $1.8\times$ fewer exact forward FLOPs ($0.76\text{G}$ versus $1.38\text{G}$) than $L=16$ RoPE \texttt{direct} ($3.17\text{M}$ parameters, $S=194$) at $48\times$ more sequential layer executions. At $L=8$ ($1.59\text{M}$ parameters), plain \texttt{cot} reaches $k^* \ge 2048$ across all seeds---unmatched by our largest from-scratch \texttt{direct} models ($59.1\text{M}$ parameters, $37\times$ larger).
+
+Serialising an inherently parallel computation, however, introduces a positional-addressing failure under shallow RoPE. On abelian $\mathbb{Z}_{60}$, $L=2\text{--}4$ \texttt{direct} reaches median $k^* \ge 96\text{--}128$ via position-invariant summation, whereas $L=4$ RoPE plain \texttt{cot} degrades fourfold to median $k^*=32$ (Figure~\ref{fig:cot}c). Eliminating RoPE (\texttt{NoPE}) or copying $x_t$ locally (\texttt{cot\_echo}) restores median $\mathbb{Z}_{60}$ $L=4$ $k^*$ to $\ge 128$ ($3/3$ NoPE seeds; $2/3$ RoPE \texttt{cot\_echo} seeds, with one seed at $16$). Furthermore, across $130$ fine-grid ($\times 1.12$) CoT evaluations (\texttt{probe\_e7*}), interior ``accuracy holes''---isolated lengths $k$ where greedy accuracy plunges below $0.90$ before recovering to $\ge 0.90$ at longer $k$, causing $k_{\max \ge 0.90} > k^*$---occur exclusively under RoPE ($9/88$ confirmed RoPE models versus $0/42$ NoPE models; Appendix~\ref{app:H}, Figure~\ref{fig:A2}a). Teacher-forced step-quartile diagnostics (Figure~\ref{fig:A2}b) rule out a static relative-offset failure. At fixed word length $k$, every CoT step $t \in \{1, \dots, k\}$ retrieves $x_t$ across the same relative distance $\Delta\mathrm{pos} = k + 1$, yet the first four steps remain at accuracy $1.00$ even inside accuracy holes while Quarters 3--4 degrade as total prefix length $k + 1 + t$ grows. Modest late-chain per-step drops (e.g., mean $p = 0.955$ at $k=60$) then compound over generation ($0.955^{60} \approx 0.06$). Local copying (\texttt{cot\_echo}) eliminates all RoPE holes up to $k_{\max}=128$, though $3$ $A_5$ \texttt{cot\_echo} runs develop holes at $k_{\max}=2048$ (Appendix~\ref{app:H}), confirming that ultra-long RoPE contexts destabilise phase addressing even for local lookup.
+
+\subsection{Causal Trace Dependence and Scoped Out-of-Distribution Limits}
+\label{sec:ood}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig4_markov_ood.png}
+\caption{\textit{Causal trace dependence and OOD extrapolation boundaries.} \textbf{(a)} Causal trace interventions across $131$ CoT models: corrupt-state following rate, foreign-prefix retention, step agreement $1 - \vert \mathrm{acc}(k) - p^k \vert$, pre-trace \texttt{SEP} answer probe, and $s_1$ positive-control probe. \textbf{(b)} Length-extrapolation accuracy retention $\mathrm{acc}(1.5K)/\mathrm{acc}(K)$ across the $175/551$ checkpoints that solved their maximum trained length ($\mathrm{acc}(K) \ge 0.90$; dotted lines mark $1/\vert G \vert$). \textbf{(c)} Compositional OOD horizons $k^*$ on held-out adjacent pairs and unseen backward queries (multi-hop relations, left; RoPE in-context FSM, right) versus in-distribution medians (grey bars) and $5\%$ exposure controls (open orange markers).}
+\label{fig:markov_ood}
+\end{figure}
+
+Weight-frozen causal interventions across $131$ CoT models (spanning Tier X, $L=32$ Tier M, and Qwen3-0.6B) verify reliance on the written state in $125/131$ models ($0/131$ trace-independent; $6$ shallow/abelian NoPE or \texttt{cot\_echo} runs intermediate; Figure~\ref{fig:markov_ood}a, Appendix~\ref{app:H}, Table~\ref{tab:H1}). Linear probes for the final answer $y$ across all layers at \texttt{SEP} sit at uniform chance $1/\vert G \vert$ (while the $s_1$ positive-control probe scores $1.00$ in all $131$ models), demonstrating that CoT training suppresses multi-step lookahead pre-computation even in $28\text{--}32$-layer networks. Splicing $s_j$ onto an unrelated input prefix reduces original-answer retention to median $0.00$, overwriting $s_j$ with a wrong group element $s'_j$ steers the final output to $s'_j \cdot x_{j+1}\cdots x_k$ at group-median rates of $0.97\text{--}1.00$, and greedy generation accuracy matches independent step compounding $p^k$ within a median absolute discrepancy $\vert \mathrm{acc}(k) - p^k \vert$ of $0.001\text{--}0.003$. Autoregressive CoT thus unrolls a memoryless one-step state transition $f_{\mathrm{weights}}(s_{t-1}, x_t) \mapsto s_t$.
+
+OOD evaluations clarify the positional and distributional boundaries of this learned one-step operator:
+\begin{itemize}
+    \item \textbf{In-distribution recombination versus zero length extrapolation under RoPE ($\theta=10^4$) and NoPE:} Within trained length $K=32$ on parametric multi-hop composition and in-context FSM execution, CoT generalises to unseen sequences and held-out adjacent input pairs $(x_t, x_{t+1})$ (Figure~\ref{fig:markov_ood}c) though the FSM strictly requires RoPE ($0/18$ NoPE runs exceed $k^*=0$). Conversely, among all $551$ checkpoints evaluated for length extrapolation, $179$ solved their final trained curriculum length ($\mathrm{acc}(K) \ge 0.90$), of which $175$ had $1.5K$ within the evaluation cap: across all $175$ models, accuracy retention at $1.5K$ collapses to chance ($0.00\text{--}0.05$) on every non-abelian group under RoPE ($\theta=10^4$) and NoPE (Figure~\ref{fig:markov_ood}b; only NoPE \texttt{direct}/\texttt{filler} on abelian $\mathbb{Z}_{60}$ retains $0.20\text{--}0.26$). This zero-extrapolation result is scoped to standard RoPE ($\theta=10^4$) and NoPE, where unseen rotary phases or attention-entropy dilution break prompt addressing, and does not preclude length generalisation under randomised or alternative positional schemes \cite{kazemnejad2023, ruoss2023}. Similarly, models trained solely on forward multiplication score $k^*=0$ ($0/54$) on unseen backward-inverse format queries until granted $5\%$ training exposure (Figure~\ref{fig:markov_ood}c), an expected format-and-operator asymmetry since forward composition $(a, b) \mapsto a \cdot b$ neither exposes backward query syntax nor automatically inverts to $(a, c) \mapsto a^{-1}c$.
+    \item \textbf{Exploratory 7-tuple subgroup transfer in $S_7$ (Appendix~\ref{app:H}, Figure~\ref{fig:A5}):} Tokenising $S_7$ permutations as $7$-point tuples \texttt{(p(0), ..., p(6))} tests whether training on solvable subgroups ($\mathbb{Z}_{12}, S_4, \mathrm{AGL}(1,7) \subset S_7$) induces the uniform per-point indexing rule on held-out non-solvable subgroups ($A_5, \mathrm{PSL}(2,7)$). Zero-shot training ($18$ runs) suffered an output-support bottleneck ($k^*=0$ everywhere, as $k=1$ accuracy matched element overlap with the closed training subgroups). Mixing $25\%$ short words ($k \le 2$) from all of $S_7$ resolved single-step familiarity ($\mathrm{acc}(k=1) = 1.000$ across all $21$ main runs), yet multi-step transfer above the $k^*=2$ training floor remained partial and inconclusive (reaching $k^*=32$ in $1/12$ CoT runs, $3\text{--}8$ in $5/12$, and $2$ in $6/12$ on $A_5$, and $\le 3$ across all $12$ runs on $\mathrm{PSL}(2,7)$).
+\end{itemize}
+
+\subsection{Exploratory Analysis: Pre-Training Adaptation Inertia Under Single-Token Mapping}
+\label{sec:pretrain}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig5_pretraining.png}
+\caption{\textit{Pre-training adaptation inertia on direct $A_5$ state tracking.} \textbf{(a)} Qwen3-0.6B ($L=28, d=1024, \theta=10^6$) $k^*$ versus cumulative fine-tuning tokens comparing pre-trained weights ($\approx 36\text{T}$ tokens, five continuation legs), matched random initialisations, and low-LR ($\le 3\times 10^{-5}$) controls. \textbf{(b)} Pythia-410M ($L=24, d=1024$) within-budget $k^*$ ($\le 0.30\text{B}$ fine-tuning tokens) across five pre-training checkpoints from \texttt{step0} ($0\text{B}$) to \texttt{step143000} ($300\text{B}$, top) alongside unmodified base-checkpoint active layer participation $L_{\mathrm{eff}}$ (bottom).}
+\label{fig:pretraining}
+\end{figure}
+
+Under a single-stage fine-tuning budget ($\le 0.30\text{B}$ tokens) on $A_5$ \texttt{direct}, open-weight pre-trained language models (SmolLM2-360M ($k^*=12$), Qwen3-0.6B ($16$), Qwen3-1.7B ($16$), and Llama-3.2-1B ($24$)) trail $3.2\text{M}$-parameter $L=16$ from-scratch transformers by $2.7\text{--}5.3\times$ at $1\times$ patience ($k^*=64$) and $\ge 5.3\text{--}10.7\times$ at $4\times$ patience ($k^* \ge 128$; Appendix~\ref{app:F}). Controlling for architecture and RoPE $\theta$ \cite{altabaa2026} via matched random initialisations and pre-training checkpoints (Figure~\ref{fig:pretraining}; Table~\ref{tab:F1}) clarifies both the direction and the methodological bounds of this slowdown:
+
+First, on Qwen3-0.6B ($L=28, d=1024, \theta=10^6$, $n=2$ seeds), natural-language pre-training ($\approx 36\text{T}$ tokens) imposes a $2.7\text{--}\ge 4.1\times$ fine-tuning token penalty relative to random initialisation of the identical architecture (Figure~\ref{fig:pretraining}a). Randomly initialised Qwen3-0.6B reaches $k^*=64$ and $\ge 128$ within $0.36\text{--}0.56\text{B}$ tokens, whereas pre-trained weights require $1.47\text{--}1.53\text{B}$ tokens across five continuation legs to reach $\ge 48$ and $\ge 128$ (with one of two pre-trained seeds reaching the $128$ cap and the other still climbing at leg 4). Lowering the fine-tuning learning rate to $1\text{--}3\times 10^{-5}$ to avoid feature distortion \cite{kumar2022} collapses $k^*$ to $3\text{--}4$, whereas \texttt{cot} fine-tuning at $3\times 10^{-4}$ reaches $k^* \ge 128$ in $0.11\text{B}$ tokens.
+
+Second, sweeping Pythia-410M checkpoints ($3$-point LR grid per checkpoint; $n=2$ seeds at \texttt{step0}, \texttt{step1000}, \texttt{step143000} and $n=1$ at \texttt{step8000}, \texttt{step36000}; Figure~\ref{fig:pretraining}b) indicates that this within-budget ($\le 0.30\text{B}$-token) slowdown sets in early during pre-training: early checkpoints (\texttt{step0} at $0\text{B}$ and \texttt{step1000} at $\approx 2\text{B}$ tokens) reach $k^* \ge 32$ while still climbing at the token cap, whereas checkpoints from \texttt{step8000} ($\approx 17\text{B}$ tokens) through \texttt{step143000} ($\approx 300\text{B}$ tokens) plateau at $k^* = 12\text{--}16$. Unmodified base checkpoints maintain high layer-level participation ($L_{\mathrm{eff}} = 17.3\text{--}21.8/23$ on Pythia; $24.3/27$ on Qwen3), ruling out layer-wide Pre-LN dormancy \cite{sun2025curse} (though not neuron-level plasticity loss \cite{dohare2024}). However, layer-geometry diagnostics highlight a mechanistic caveat (Appendix~\ref{app:E}): base Qwen3-0.6B starts with a $107\times$ final-to-first-layer norm ratio ($\Vert h_L \Vert / \Vert h_1 \Vert = 107.3$ versus $3.0\text{--}12.3$ from random init), and direct fine-tuning forces Layer 1's relative update ratio to surge from $9.47$ to $99\text{--}883$. Because our protocol fine-tunes pre-trained semantic token embeddings directly without testing embedding re-initialisation or linear-probe warmup \cite{kumar2022}, and relies on small seed counts ($n=1\text{--}2$) and a $3$-point LR grid, we report this $2.7\text{--}\ge 4.1\times$ slowdown as an end-to-end adaptation penalty of standard full fine-tuning rather than isolating internal transformer-block rigidity from embedding-scale interference.
+
+% ============================================================
+% 4. CONCLUSION AND LIMITATIONS
+% ============================================================
+\section{Conclusion and Limitations}
+
+Measuring scaling laws on finite-group state tracking requires separating optimisation stalls, censoring bias, and co-scaled sub-layer widths from genuine architectural limits. Across $994$ training runs and $1{,}100$ post-hoc evaluations, paired $4\times$ curriculum patience controls eliminate apparent single-pass ceilings on $\mathsf{NC}^1$-complete $A_5$ ($L=24$) and solvable $S_4$ ($L=16$), while the depth ladder demonstrates that $S_4 \in \mathsf{ACC}^0$ still requires depth scaling alongside $A_5$ rather than collapsing to constant depth $L=2$ like abelian $\mathbb{Z}_{60}$, confirming a gradient-learnability barrier. Joint regressions and iso-parameter aspect-ratio sweeps confirm that sequential depth rather than total parameter count buys single-pass horizon $k^*$, though multiplicative per-layer gains slow $6.7\text{--}9.0\times$ past $L=16$ at cap $512$. Across narrow widths, state-geometry and Gram matrix representation-character probes uncover an optimisation phase transition: below an IR-discovery threshold ($0.5\text{--}0.8\,\vert G \vert$ at $1\times$ patience, $d_{\mathrm{ff}}=4d$), models memorise high-dimensional non-equivariant lookup codes ($k^* \le 2$), whereas above it gradient descent collapses state representations onto compact, linearly equivariant IRs ($9$ icosahedral matrix coordinates on $A_5$; the $6$-dimensional real IR across $6\text{--}18$ subspace coordinates on $\mathrm{PSL}(2,7)$). At equal sequential depth under final-answer loss and matched $1\times$ patience, $1\text{--}2$-block Pre-LN loops trail untied networks by $4\text{--}16\times$.
+
+Autoregressive Chain-of-Thought bypasses this single-pass depth bottleneck dynamically at inference time. Dual-mode models evaluated at identical weights, format ablations (\texttt{fill\_states}, \texttt{copy}), and $131$-model causal interventions establish that CoT relies on token feedback to execute a memoryless one-step state transition ($p^k$ step compounding within $0.003$), cutting parameters by $7.9\times$ and exact KV-cached forward FLOPs by $1.9\times$ at $k^*=384$ in exchange for $96\times$ more sequential layer executions. At the same time, serialising computation carries its own failure modes: forcing parallel $\mathbb{Z}_{60}$ addition into plain CoT induces late-chain positional errors under shallow RoPE, non-abelian CoT models under RoPE ($\theta=10^4$) and NoPE show zero length extrapolation to $1.5\times$ trained length, and standard full fine-tuning of pre-trained language models exhibits substantial adaptation inertia relative to small from-scratch transformers.
+
+\subsection{Scope and Limitations}
+
+Five constraints bound our conclusions:
+\begin{enumerate}
+    \item \textbf{Synthetic word problems and atomic tokenisation:} Except in the $7$-tuple $S_7$ grids, group elements are atomic tokens without natural-language ambiguity, and from-scratch networks span $0.03\text{M}\text{--}59.1\text{M}$ parameters.
+    \item \textbf{Sample sizes, functional-form identification, and backend variance:} Most cells use $3$ seeds ($n=2$ at $L=8, 16$ in cap-$512$ $A_5$ and Qwen3-0.6B; $n=1$ at two intermediate Pythia checkpoints), leaving cap-$512$ depth functional forms indistinguishable ($\Delta\mathrm{AIC} \le 1.5$), $S_5$ unmeasured at $L=16$ under $4\times$ patience, and single-cell shifts inside the $2.7\times$ cross-platform backend spread uninterpretable without same-machine pairing.
+    \item \textbf{Co-scaled MLP width in narrow-width sweeps:} Narrow-width sweeps co-scale $d_{\mathrm{ff}}=4d$ at $1\times$ patience; while decoupled $d=64$ controls isolate $d_{\mathrm{ff}}$ and patience on $S_4$, $S_5$, and $\mathrm{PSL}(2,7)$, a full orthogonal $(d \times d_{\mathrm{ff}} \times \text{patience})$ grid is needed to map the optimisation basin boundary for IR discovery.
+    \item \textbf{Fixed-LR \texttt{dense} supervision:} Our \texttt{dense} prefix-supervision runs used the Tier-X default $\mathrm{lr}=10^{-3}$ without re-tuning for $k$-fold denser gradient sums or $d=512$, a likely contributor to their degradation relative to tuned-LR dense baselines \cite{he2026ceiling, merrill2025}.
+    \item \textbf{Positional and loop recipe scope:} Zero $1.5\times$ length extrapolation is scoped to standard RoPE ($\theta=10^4$) and NoPE \cite{kazemnejad2023, ruoss2023}; equal-depth loop negatives are scoped to $1\text{--}2$ Pre-LN blocks under final-answer loss (contrasting with parameter-matched dense supervision \cite{zhang2026} or $4$-layer blocks \cite{sesodia2026}).
+\end{enumerate}
+
+\section*{Contributions and Acknowledgements}
+
+MD conceived the study, designed and executed all training runs and mechanistic probes, and wrote the manuscript. AI coding and verification assistants (Monad Code) were used under the author's direction during revision for statistical auditing, reference verification, and prose editing; the author verified and takes full responsibility for all code, data, and scientific claims.
+
+% ============================================================
+% REFERENCES
+% ============================================================
+\begin{thebibliography}{99}
+
+\bibitem{abbe2023}
+E. Abbe, S. Bengio, A. Lotfi, and K. Rizk.
+\newblock Generalization on the Unseen, Logic Reasoning and Degree Curriculum.
+\newblock \emph{arXiv:2301.13105}, 2023.
+
+\bibitem{akter2025}
+S. N. Akter, S. Prabhumoye, E. Nyberg, M. Patwary, M. Shoeybi, Y. Choi, and B. Catanzaro.
+\newblock Front-Loading Reasoning: The Synergy between Pretraining and Post-Training Data.
+\newblock \emph{arXiv:2510.03264}, 2025.
+
+\bibitem{altabaa2026}
+A. Altabaa, T. Schnabel, and K. Tomlinson.
+\newblock Putting Transformer Theories to the Test.
+\newblock \emph{arXiv:2610.32104}, 2026.
+
+\bibitem{bai2025}
+X. Bai, I. Pres, Y. Deng, C. Tan, S. Shieber, F. Vi\'{e}gas, M. Wattenberg, and A. Lee.
+\newblock Why Can't Transformers Learn Multiplication? Reverse-Engineering Reveals Long-Range Dependency Pitfalls.
+\newblock \emph{arXiv:2510.00184}, 2025.
+
+\bibitem{barrington1989}
+D. A. Barrington.
+\newblock Bounded-width polynomial-size branching programs recognize exactly those languages in $\mathsf{NC}^1$.
+\newblock \emph{Journal of Computer and System Sciences}, 38(1):150--164, 1989.
+
+\bibitem{barrington1988}
+D. A. Barrington and D. Th\'{e}rien.
+\newblock Finite monoids and the fine structure of $\mathsf{NC}^1$.
+\newblock \emph{Journal of the ACM}, 35(4):941--952, 1988.
+
+\bibitem{biderman2023}
+S. Biderman, H. Schoelkopf, Q. G. Anthony, H. Bradley, K. O'Brien, et al.
+\newblock Pythia: A Suite for Analyzing Large Language Models Across Training and Scaling.
+\newblock \emph{arXiv:2304.01373}, 2023.
+
+\bibitem{deng2024}
+Y. Deng, Y. Choi, and S. Shieber.
+\newblock From Explicit CoT to Implicit CoT: Learning to Internalize CoT Step by Step.
+\newblock \emph{arXiv:2405.14838}, 2024.
+
+\bibitem{dohare2024}
+S. Dohare, J. F. Hernandez-Garcia, Q. Lan, P. Rahman, A. R. Mahmood, and R. S. Sutton.
+\newblock Loss of plasticity in deep continual learning.
+\newblock \emph{Nature}, 632:768--774, 2024.
+
+\bibitem{feng2023}
+G. Feng, B. Zhang, Y. Gu, H. Ye, D. He, and L. Wang.
+\newblock Towards Revealing the Mystery behind Chain of Thought: A Theoretical Perspective.
+\newblock \emph{arXiv:2305.15408}, 2023.
+
+\bibitem{gandhi2025}
+K. Gandhi, A. Chakravarthy, A. Singh, N. Lile, and N. D. Goodman.
+\newblock Cognitive Behaviors that Enable Self-Improving Reasoners, or, Four Habits of Highly Effective STaRs.
+\newblock \emph{arXiv:2503.01307}, 2025.
+
+\bibitem{geiping2025}
+J. Geiping, S. McLeish, N. Jain, J. Kirchenbauer, S. Singh, B. R. Bartoldson, B. Kailkhura, A. Bhatele, and T. Goldstein.
+\newblock Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach.
+\newblock \emph{arXiv:2502.05171}, 2025.
+
+\bibitem{he2026looping}
+D. He, P. Li, D. Chang, Q. Meng, L. Yin, and S. Liu.
+\newblock Looping Beyond Twice: A Scalable Recipe for Looped Mixture-of-Experts.
+\newblock \emph{arXiv:2610.01153}, 2026.
+
+\bibitem{he2026ceiling}
+J. He, J. Fan, X. Xiao, R. Marculescu, and A. Ribeiro.
+\newblock Ceiling of a Task: When Can a Transformer Succeed Without Its Chain of Thought?
+\newblock \emph{arXiv:2609.33134}, 2026.
+
+\bibitem{huang2025}
+Y. Huang, Z. Wen, A. Singh, Y. Chi, and Y. Chen.
+\newblock Transformers Provably Learn Chain-of-Thought Reasoning with Length Generalization.
+\newblock \emph{arXiv:2511.07378}, 2025.
+
+\bibitem{kapl2026}
+F. Kapl, E. Angelis, K. Maile, J. von Oswald, and S. Bauer.
+\newblock From Growing to Looping: A Unified View of Iterative Computation in LLMs.
+\newblock \emph{arXiv:2602.16490}, 2026.
+
+\bibitem{kazemnejad2023}
+A. Kazemnejad, I. Padhi, K. N. Ramamurthy, P. Das, and S. Reddy.
+\newblock The Impact of Positional Encoding on Length Generalization in Transformers.
+\newblock \emph{arXiv:2305.19466}, 2023.
+
+\bibitem{kohli2026}
+H. Kohli, S. Parthasarathy, H. Sun, and Y. Yao.
+\newblock Loop, Think, \& Generalize: Implicit Reasoning in Recurrent-Depth Transformers.
+\newblock \emph{arXiv:2604.07822}, 2026.
+
+\bibitem{kumar2022}
+A. Kumar, A. Raghunathan, R. Jones, T. Ma, and P. Liang.
+\newblock Fine-Tuning can Distort Pretrained Features and Underperform Out-of-Distribution.
+\newblock \emph{arXiv:2202.10054}, 2022.
+
+\bibitem{lanham2023}
+T. Lanham, A. Chen, A. Radhakrishnan, B. Steiner, C. Denison, et al.
+\newblock Measuring Faithfulness in Chain-of-Thought Reasoning.
+\newblock \emph{arXiv:2307.13702}, 2023.
+
+\bibitem{li2026scaling}
+P. Li, D. Muhtar, D. He, G. Su, L. Yin, and S. Liu.
+\newblock Scaling to Tens of Thousands of Test-Time Iterations with Loop-Native Attention Residuals.
+\newblock \emph{arXiv:2610.11570}, 2026.
+
+\bibitem{li2025skip}
+Z. Li, Y. Li, and T. Zhou.
+\newblock Skip a Layer or Loop it? Test-Time Depth Adaptation of Pretrained LLMs.
+\newblock \emph{arXiv:2507.07996}, 2025.
+
+\bibitem{li2024}
+Z. Li, H. Liu, D. Zhou, and T. Ma.
+\newblock Chain of Thought Empowers Transformers to Solve Inherently Serial Problems.
+\newblock \emph{arXiv:2402.12875}, 2024.
+
+\bibitem{liang2026}
+J. Liang, X. Jin, and L. Pan.
+\newblock Beyond the Training Horizon: Mechanisms and Limits of Length Generalization in Looped Transformers.
+\newblock \emph{arXiv:2609.33144}, 2026.
+
+\bibitem{liu2023}
+B. Liu, J. T. Ash, S. Goel, A. Krishnamurthy, and C. Zhang.
+\newblock Transformers Learn Shortcuts to Automata.
+\newblock \emph{arXiv:2210.10749}, 2023.
+
+\bibitem{liu2025}
+Y. Liu, K. Preechakul, K. Kuwaranancharoen, and Y. Bai.
+\newblock The Serial Scaling Hypothesis.
+\newblock \emph{arXiv:2507.12549}, 2025.
+
+\bibitem{merrill2023}
+W. Merrill and A. Sabharwal.
+\newblock The Parallelism Tradeoff: Limitations of Log-Precision Transformers.
+\newblock \emph{arXiv:2207.00729}, 2023.
+
+\bibitem{merrill2024cot}
+W. Merrill and A. Sabharwal.
+\newblock The Expressive Power of Transformers with Chain of Thought.
+\newblock \emph{arXiv:2310.07923}, 2024.
+
+\bibitem{merrill2025}
+W. Merrill and A. Sabharwal.
+\newblock A Little Depth Goes a Long Way: The Expressive Power of Log-Depth Transformers.
+\newblock \emph{arXiv:2503.03961}, 2025.
+
+\bibitem{merrill2024ssm}
+W. Merrill, J. Petty, and A. Sabharwal.
+\newblock The Illusion of State in State-Space Models.
+\newblock \emph{arXiv:2404.08819}, 2024.
+
+\bibitem{perez2019}
+J. P\'{e}rez, J. Marinkovi\'{c}, and P. Barcel\'{o}.
+\newblock On the Turing Completeness of Modern Neural Network Architectures.
+\newblock \emph{arXiv:1901.03429}, 2019.
+
+\bibitem{petty2026}
+J. Petty, W. Merrill, and A. Sabharwal.
+\newblock A Fine-Grained Hierarchy and Benchmark for State Tracking in Language Models.
+\newblock \emph{arXiv:2611.03094}, 2026.
+
+\bibitem{pfau2024}
+J. Pfau, W. Merrill, and S. R. Bowman.
+\newblock Let's Think Dot by Dot: Hidden Computation in Transformer Language Models.
+\newblock \emph{arXiv:2404.15758}, 2024.
+
+\bibitem{ruoss2023}
+A. Ruoss, G. Del\'{e}tang, T. Genewein, J. Grau-Moya, R. Csord\'{a}s, et al.
+\newblock Randomized Positional Encodings Boost Length Generalization of Transformers.
+\newblock \emph{arXiv:2305.16843}, 2023.
+
+\bibitem{saunshi2025}
+N. Saunshi, N. Dikkala, Z. Li, S. Kumar, and S. J. Reddi.
+\newblock Reasoning with Latent Thoughts: On the Power of Looped Transformers.
+\newblock \emph{arXiv:2502.17416}, 2025.
+
+\bibitem{sesodia2026}
+M. Sesodia, J. Sock, P. Torr, and C. Schroeder de Witt.
+\newblock Inside the Loop: A Mechanistic Study of Looped Transformers on Permutation Traversal.
+\newblock \emph{arXiv:2610.24135}, 2026.
+
+\bibitem{shah2025}
+D. J. Shah, P. Rushton, S. Singla, M. Parmar, K. Smith, Y. Vanjani, A. Vaswani, et al.
+\newblock Rethinking Reflection in Pre-Training.
+\newblock \emph{arXiv:2504.04022}, 2025.
+
+\bibitem{sharma2026}
+R. Sharma and T. Vu.
+\newblock Dense Supervision Is Not Enough: The Readout Blind Spot in Looped Language Models.
+\newblock \emph{arXiv:2606.24898}, 2026.
+
+\bibitem{springer2025}
+J. M. Springer, S. Goyal, K. Wen, T. Kumar, X. Yue, S. Malladi, G. Neubig, and A. Raghunathan.
+\newblock Overtrained Language Models Are Harder to Fine-Tune.
+\newblock \emph{arXiv:2503.19206}, 2025.
+
+\bibitem{sun2024painters}
+Q. Sun, M. Pickett, A. K. Nain, and L. Jones.
+\newblock Transformer Layers as Painters.
+\newblock \emph{arXiv:2407.09298}, 2024.
+
+\bibitem{sun2025curse}
+W. Sun, X. Song, P. Li, L. Yin, Z. Zheng, and S. Liu.
+\newblock The Curse of Depth in Large Language Models.
+\newblock \emph{arXiv:2502.05795}, 2025.
+
+\bibitem{svete2026}
+A. Svete, W. Merrill, R. Cotterell, and A. Sabharwal.
+\newblock Revisiting Padded Transformer Expressivity: Which Architectural Choices Matter and Which Don't.
+\newblock \emph{arXiv:2605.30523}, 2026.
+
+\bibitem{turpin2023}
+M. Turpin, J. Michael, E. Perez, and S. R. Bowman.
+\newblock Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting.
+\newblock \emph{arXiv:2305.04388}, 2023.
+
+\bibitem{veitsman2025}
+Y. Veitsman, M. Jobanputra, Y. Sarrof, A. Bakalova, V. Demberg, E. Pavlick, and M. Hahn.
+\newblock Born a Transformer --- Always a Transformer? On the Effect of Pretraining on Architectural Abilities.
+\newblock \emph{arXiv:2505.21785}, 2025.
+
+\bibitem{venhoff2025}
+C. Venhoff, I. Arcuschin, P. Torr, A. Conmy, and N. Nanda.
+\newblock Base Models Know How to Reason, Thinking Models Learn When.
+\newblock \emph{arXiv:2510.07364}, 2025.
+
+\bibitem{vompa2026}
+M. Vompa and T. Tammet.
+\newblock The Scaling Properties of Implicit Deductive Reasoning in Transformers.
+\newblock \emph{arXiv:2605.04330}, 2026.
+
+\bibitem{wang2025}
+Z. Wang, F. Zhou, X. Li, and P. Liu.
+\newblock OctoThinker: Mid-training Incentivizes Reinforcement Learning Scaling.
+\newblock \emph{arXiv:2506.20512}, 2025.
+
+\bibitem{yehudai2025}
+G. Yehudai, N. Amsel, and J. Bruna.
+\newblock Compositional Reasoning with Transformers, RNNs, and Chain of Thought.
+\newblock \emph{arXiv:2503.01544}, 2025.
+
+\bibitem{yue2025}
+Y. Yue, Z. Chen, R. Lu, A. Zhao, Z. Wang, Y. Yue, S. Song, and G. Huang.
+\newblock Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?
+\newblock \emph{arXiv:2504.13837}, 2025.
+
+\bibitem{zhang2025interplay}
+C. Zhang, G. Neubig, and X. Yue.
+\newblock On the Interplay of Pre-Training, Mid-Training, and RL on Reasoning Language Models.
+\newblock \emph{arXiv:2512.07783}, 2025.
+
+\bibitem{zhang2026}
+T. Zhang, J. Hu, Y. Peng, and T. Xie.
+\newblock When Does Recurrence Become an Algorithm? Convergence Selection in Weight-Tied Looped Transformers.
+\newblock \emph{arXiv:2607.20594}, 2026.
+
+\end{thebibliography}
+
+% ============================================================
+% APPENDICES
+% ============================================================
+\newpage
+\appendix
+
+\section*{Appendices}
+Specific experimental grids, documentation, and analysis code are available at \url{https://github.com/Engram-Research/ttc_reasoning} and referenced by grid identifier (e.g., \texttt{b1\_aspect}, \texttt{b3\_dsweep}, \texttt{b3\_both\_p4}, \texttt{p\_pythia}) below.
+
+\section{Reproducibility, Estimators, Multi-Group Blends, and Compute Provenance}
+\label{app:A}
+\renewcommand{\thetable}{A.\arabic{table}}
+\setcounter{table}{0}
+
+\begin{itemize}
+    \item \textbf{Algebraic Constructions \& Precision:} $\mathbb{Z}_{60}$ uses $(a+b) \bmod 60$; $S_4, A_5, S_5$ compose permutation arrays left-to-right; $\mathrm{PSL}(2,7)$ uses invertible $3\times 3$ matrices over $\mathbb{F}_2$ ($\mathrm{GL}(3,2)$). In $S_7$ transfer (\texttt{PermTransfer}), solvable ($\mathbb{Z}_{12}, S_4, \mathrm{AGL}(1,7)$) and non-solvable ($A_5, \mathrm{PSL}(2,7)$) subgroups are embedded as $7$-point permutations written as $7$-token tuples \texttt{(p(0), ..., p(6))} over $7$ shared content tokens plus $5$ specials, scored by exact $7$-token match. Tier-P models fine-tune in \texttt{bf16} with \texttt{fp32} master weights.
+    \item \textbf{Seeds, Numerical Optimisation, and Bootstrap Details:} Training seeds ($s \in \{0, 1, 2\}$, plus $s \in \{3..6\}$ for same-machine patience pairs and $s=3$ for cap-$512$ $L=24$) seed weight initialisation and online data streams. Final evaluations use disjoint fixed seeds (\texttt{999999} standard, \texttt{777777} for $n=2{,}048$ format re-scoring, \texttt{20261201} for $n=4{,}096$ hole re-tests, \texttt{20261209} for $n=8{,}192$ state-geometry probes). Log-interpolated crossings $k_{90}$ are computed alongside $k^*$; per-point accuracies carry $95\%$ Wilson score intervals. Interval-regression log-likelihoods are maximised via Nelder--Mead initialised from OLS on interval midpoints, with $500$-replicate cluster-bootstrap CIs resampled over seeds within each condition; condition medians use a $2{,}000$-replicate two-stage (binomial instance $\times$ seed) bootstrap. In post-hoc layer stitching, repeating window $x\dots y$ with factor $r \in \{2, 3\}$ executes layer schedule $0\dots y$, $(r-1)$ repeats of $x\dots y$, and $y+1\dots L-1$.
+    \item \textbf{Exact Forward FLOP Accounting:} For a Pre-LN decoder with $L$ layers, residual width $d$, MLP expansion $4d$, vocabulary $\vert V \vert$, total forward tokens $S$ ($k+2$ for \texttt{direct}, $2k+2$ for \texttt{cot}, $3k+2$ for \texttt{cot\_echo}), and $S_{\mathrm{out}}$ readout positions, KV-cached forward FLOPs equal $24Ld^2 S + 2LdS(S+1) + 2d\vert V \vert S_{\mathrm{out}}$. At $d=128, \vert V \vert=65, k=384$: $L=32$ \texttt{direct} ($S=386$) executes $4.86\text{G}$ linear + $1.22\text{G}$ attention = $6.08\text{G}$ FLOPs; $L=4$ \texttt{cot\_echo} ($S=1{,}154$) executes $1.82\text{G}$ linear + $1.36\text{G}$ attention + $0.01\text{G}$ head = $3.19\text{G}$ FLOPs (ratio $1.905\times$). At $k=192$: $L=16$ \texttt{direct} ($S=194$) executes $1.38\text{G}$ FLOPs versus $0.76\text{G}$ for $L=4$ NoPE \texttt{cot} ($S=386$; ratio $1.802\times$).
+    \item \textbf{Multi-Group Cross-Training (\texttt{blend}, $7$ runs):} Co-training \texttt{L8 d128 RoPE direct} (M1 Pro, seed $0$) on $50/50$ $\mathbb{Z}_{60}+A_5$ or $S_4+A_5$ blends reached $A_5\ k^*=6$ at $328\text{M}$ tokens and $k^*=8$ after $+328\text{M}$ pure-$A_5$ continuation (forgetting $\mathbb{Z}_{60}/S_4$ to $k^*=0$), trailing pure $A_5$ ($k^*=16 \to 24$, and $32$ at $800\text{M}$ single-stage tokens). Easier groups do not scaffold single-pass $A_5$ circuits.
+    \item \textbf{Optimiser \& Patience Hyperparameters:} All runs use AdamW ($\beta_1 = 0.9, \beta_2 = 0.98$, gradient clip $1.0$). Tier X and looped models use $16{,}384$ tokens/step, weight decay $0.01$, and $200$-step linear warmup; Tier M doubles batch size to $32{,}768$ tokens/step ($200$-step warmup in \texttt{m\_dint}, $1{,}000$-step in \texttt{m\_shapes}). Pre-trained Tier P fine-tunes use $16{,}384$ tokens/step and weight decay $0.0$ ($100$-step warmup in single-leg panels/pilots/\texttt{p\_dint}; $500$-step warmup in Pythia sweeps and \texttt{p\_cont*}), while matched random-init Qwen3 (\texttt{p\_rand}) uses weight decay $0.01$ and $500$-step warmup. Under $1\times$ patience, stage-stall and per-drop cooldown windows are $6{,}000 / 3{,}000$ steps at Tier X/M and $3{,}000 / 1{,}500$ steps at Tier P; $4\times$ patience quadruples these to $24{,}000 / 12{,}000$ steps at Tier X (up to $400\text{k}$ steps) and $12{,}000 / 6{,}000$ steps with per-leg optimiser resets in \texttt{p\_cont*}.
+    \item \textbf{Complete Run, Evaluation, and Compute Accounting:} All $994$ finished training run directories comprise $868$ experimental runs in \texttt{runs\_master.csv} (producing $877$ mode-rows due to $9$ dual-mode \texttt{both} runs) + $7$ infrastructure test runs (\texttt{smoke\_small\_locks}, \texttt{smoke\_small\_resume}; yielding $875$ unique directories and $884$ experiments total) + $112$ compositional OOD runs (\texttt{bc6\_pilot}, \texttt{bc6a\_strategy}, \texttt{bc6a\_t4\_patience4}, \texttt{bc6c\_t6}, \texttt{b3\_t6\_short}) + $7$ multi-group \texttt{blend} runs ($868 + 7 + 112 + 7 = 994$). All $1{,}100$ post-hoc evaluation outputs executed on the Apple M4 Pro and comprise: $21$ zero-shot stitching screens and confirmation passes (\texttt{b1\_stitch}, \texttt{p\_stitch*}), $131$ causal trace interventions (\texttt{bc5\_interventions}), $551$ length-extrapolation tests (\texttt{bc6b\_length}), $15$ unrolled loop fixed-point probes (\texttt{fixed\_point}), $143$ fine-grid CoT length probes ($104$ \texttt{probe\_e7} + $24$ \texttt{probe\_e7\_k2048} + $2$ \texttt{probe\_e7\_k2048\_cont} + $13$ pilot probes \texttt{probe\_cot}/\texttt{probe\_s4cot}), $92$ layer-update geometry evaluations (\texttt{layer\_geometry}), $63$ standalone format-inference re-scorings (\texttt{format\_infer}, producing $72$ mode-rows), and $84$ narrow-width \texttt{SEP} state-geometry/Gram evaluations (\texttt{state\_geometry}; $21 + 131 + 551 + 15 + 143 + 92 + 63 + 84 = 1{,}100$).
+\end{itemize}
+
+\begin{table}[tp]
+\centering
+\caption{Hardware provenance across all $994$ finished training runs.}
+\label{tab:A1}
+\small
+\begin{tabularx}{\textwidth}{@{}P{2.6cm}P{1.5cm}P{1.9cm}C{1.2cm}L@{}}
+\toprule
+\textbf{Machine} & \textbf{Backend} & \textbf{PyTorch Build} & \textbf{Finished Runs} & \textbf{Primary Experimental Grids} \\
+\midrule
+Apple M4 Pro (MacBook Pro) & MPS, \texttt{fp32} & 2.15.0 & $441$ & Stage 1 $A_5/\mathbb{Z}_{60}$, $d$-sweeps ($A_5, S_4, \mathrm{PSL}(2,7)$), loops \& \texttt{b3\_loop}, \texttt{D-int}, multi-hop \& FSM OOD, \texttt{b3\_t6\_short}, cap-$512$ seeds, all $1{,}100$ post-hoc evals \\
+\addlinespace
+Apple M1 Pro (32 GB) & MPS, \texttt{fp32} & 2.15.0 & $63$ & $S_5$ $d$-sweep \& \texttt{d64} opsize/heads, in-context FSM $4\times$, $A_5$ patience pairs, \texttt{dense} $4\times$, \texttt{blend} \\
+\addlinespace
+NVIDIA RTX PRO 6000 96 GB & CUDA 13.2 & 2.15.0+cu132 & $307$ & Head/width shapes, \texttt{dense}, CoT cap $2048$, $4\times$ patience, cap $512$, $S_5$, $S_7$ transfer, Tier M/P LLM panels \\
+\addlinespace
+NVIDIA RTX 4090 24 GB & CUDA 13.2 & 2.15.0+cu132 & $113$ & $S_4/\mathrm{PSL}(2,7)$ ladders, $L=20/24$, aspect ratio, \texttt{bf16} controls, CoT cap $512$, \texttt{d64} heads \\
+\addlinespace
+NVIDIA RTX 5090 & CUDA 13.2 & 2.15.0+cu132 & $70$ & $54$ \texttt{b3\_*} format-control \& \texttt{both} runs, \texttt{d64} head splits (\texttt{4x16}, \texttt{8x8}), $L=12/16$ \& loop replicates \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Diagnostic Audit of Step-wise CoT Internalisation (\texttt{D-int})}
+\label{app:B}
+
+Step-wise CoT internalisation (\texttt{D-int}) \cite{bai2025, deng2024} initialised from converged $k^* \ge 128$ CoT/CoT-echo checkpoints and progressively deleted the first $m$ trace steps ($m$ advancing at $0.95$ accuracy with optimiser resets) until $m \ge k$ yielded single-pass \texttt{direct} readout. Under geometric deletion ($\times 1.5$), $A_5$ ($L=4\text{--}8$) finished at $k^* = 3\text{--}8$ ($2\text{--}8$ on $S_4, \mathrm{PSL}(2,7)$; $8$ and $\ge 32$ at $L=32, d=384$; $\ge 16$ on Qwen3-0.6B). Two controls show that step-wise deletion induces optimisation collapse alongside capacity limits, rendering \texttt{D-int} inconclusive as a standalone test of single-pass capacity: (i) linear deletion ($+1$ step/stage) on $A_5$ $L=8$ RoPE raised seed horizons from $(6, 4, 8)$ to $(8, \ge 16, 12)$, and (ii) on $\mathbb{Z}_{60}$ RoPE---where scratch \texttt{direct} reaches $k^* \ge 128$---geometric deletion degraded horizons to $(48, 4, 24)$ at $L=4$ and $(48, 8, 2)$ at $L=8$.
+
+\section{Patience Controls, Joint Interval Regressions, and Cross-Platform Noise Floor}
+\label{app:C}
+\renewcommand{\thetable}{C.\arabic{table}}
+\setcounter{table}{0}
+\renewcommand{\thefigure}{A1}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figA1_patience_pairs.png}
+\caption{\textit{Same-platform paired $1\times$ versus $4\times$ curriculum patience comparisons across $17$ seed pairs on $A_5$ ($L=8$, $10$ pairs; $L=16$, $3$ pairs) and $S_4$ ($L=8$, $4$ pairs), coloured by hardware backend.}}
+\label{fig:A1}
+\end{figure}
+
+\begin{table}[tp]
+\centering
+\caption{Direct single-pass horizons $k^*$ under $1\times$ versus $4\times$ curriculum patience (RoPE, $k_{\max}=128$). Under $k_{\max}=512$ ($4\times$ patience), $A_5$ seeds reach $(32, 8)$ at $L=8$, $(192, 192)$ at $L=16$, $(\ge 512, 256, 24, 192)$ at $L=24$, and $(256, 384, 384)$ at $L=32$ (where $L=32\ s_0$ twice dipped to $k^*=8\text{--}24$ after curriculum advances before recovering; $S_4\ L=16\ s_0$ reached $k^*=192$ before diverging to $k^*=1$ at $k_{\mathrm{cur}}=315$).}
+\label{tab:C1}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}llrrLLC{1.1cm}C{1.4cm}@{}}
+\toprule
+\textbf{Group} & \textbf{Class ($\vert G \vert$)} & $L$ & $d$ & \textbf{$1\times$ Patience Seeds $k^*$ (Median)} & \textbf{$4\times$ Patience Seeds $k^*$ (Median)} & \textbf{$\Delta$ Grid Steps} & \textbf{$4\times$ Tokens (Median)} \\
+\midrule
+\textbf{$A_5$} & $\mathsf{NC}^1$ ($60$) & $8$ & $128$ & $24, 8, 24$ (24) & $48, 12, 48$ (48) & $+2$ & $1.16\text{B}$ \\
+\textbf{$A_5$} & $\mathsf{NC}^1$ ($60$) & $16$ & $128$ & $48, 64, 64, 64, 64, 96$ (64) & ${\ge 128}, {\ge 128}, {\ge 128}$ (${\ge 128}$) & $\ge +2$ & $2.09\text{B}$ \\
+\textbf{$A_5$} & $\mathsf{NC}^1$ ($60$) & $24$ & $128$ & ${\ge 128}, 24, 24$ (24) & ${\ge 128}, {\ge 128}, {\ge 128}$ (${\ge 128}$) & $\ge +5$ & $2.42\text{B}$ \\
+\textbf{$S_4$} & $\mathsf{ACC}^0$ ($24$) & $8$ & $128$ & $24, 32, 12$ (24) & $48, 64, 96$ (64) & $+3$ & $2.09\text{B}$ \\
+\textbf{$S_4$} & $\mathsf{ACC}^0$ ($24$) & $16$ & $128$ & $32, 32, 16$ (32) & ${\ge 128}, {\ge 128}, {\ge 128}$ (${\ge 128}$) & $\ge +4$ & $0.88\text{B}$ \\
+\textbf{$\mathrm{PSL}(2,7)$} & $\mathsf{NC}^1$ ($168$) & $8$ & $64$ & $2, 2, 2$ (2) & $2, 2, 2$ (2) & $0$ & $0.85\text{B}$ \\
+\textbf{$\mathrm{PSL}(2,7)$} & $\mathsf{NC}^1$ ($168$) & $8$ & $128$ & $2, 8, 12$ (8) & $8, 8, 24$ (8) & $0$ & $1.25\text{B}$ \\
+\textbf{$\mathrm{PSL}(2,7)$} & $\mathsf{NC}^1$ ($168$) & $16$ & $128$ & $32, 48, 48$ (48) & $48, 64, 64$ (64) & $+1$ & $3.06\text{B}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[tp]
+\centering
+\caption{Marginal and joint interval-regression scaling fits across direct architectural sweeps.}
+\label{tab:C2}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}P{4.0cm}C{0.9cm}LC{2.2cm}L@{}}
+\toprule
+\textbf{Model Specification and Subset} & \textbf{Runs $N$} & \textbf{Parameter Estimates ($90\%$ CI)} & \textbf{$\sigma$ / AIC} & \textbf{Statistical Finding} \\
+\midrule
+$A_5$ RoPE $d=128$ ($1\times$, cap $128$), $L \in [2, 24]$: $a + b L$ & $28$ & $b = 0.178\ [0.140, 0.229]$ & $\sigma = 1.06$ & CI contains Merrill \& Sabharwal's \cite{merrill2025} dense-prefix $0.208$ ($L \in [2, 16]$: $0.295$). \\
+\addlinespace
+$A_5$ Direct $L \in \{4,8\}, d \in \{64, 128, 256\}$: $a + b L + c\log_2 d$ & $12 / 9$ & RoPE: $b=0.352,\ c=0.257\ [0.111, 0.401]$; NoPE: $b=0.331,\ c=0.000\ [-0.124, 0.052]$ & $-$ & Joint $(L, d)$ fit: modest positive width slope under RoPE; zero under NoPE. \\
+\addlinespace
+$A_5$ Stage-1/Tier-M ($1\times$, cap $128$): marginal $\log_2 L$ versus $\log_2 P$ & $53$ & $\log_2 L$: $b=1.247\ [1.074, 1.443]$ versus $\log_2 P$: $c=0.917\ [0.806, 1.047]$ & $181.8$ versus $217.4$ & Depth outperforms parameter count marginally ($\Delta\mathrm{AIC}=35.6$); $1\times$ slope reflects stalls/cap. \\
+\addlinespace
+$A_5$ Stage-1/Tier-M ($1\times$, cap $128$): joint $a + b\log_2 L + c\log_2 P$ & $53$ & $b=1.031\ [0.786, 1.277],\ c=0.271\ [0.151, 0.426]$ & $177.7$ & Depth remains dominant predictor when jointly controlling for $\log_2 P$. \\
+\addlinespace
+$A_5$ Stage-1/Tier-M ($1\times$): joint $a + b\log_2 L + c\log_2 d + e\log_2 h$ & $53$ & $b=1.296\ [1.156, 1.470],\ c=0.112\ [-0.102, 0.379],\ e=0.376\ [0.257, 0.497]$ & $176.4$ & Joint $(L, d, h)$ fit: depth dominates; width CI spans $0$ (heads/width partially collinear in \texttt{b1\_heads}). \\
+\addlinespace
+$A_5$ $L=8, d=128$ RoPE ($4\times$): $a + b\log_2 h$ (\texttt{b1\_shapes\_p4}) & $12$ & $b = 0.283\ [-0.100, 0.692]$ ($1\times$: $0.367\ [-0.029, 0.753]$) & $\sigma = 0.96$ & $90\%$ CI spans $0$ at both budgets; head count inconclusive at fixed attention width. \\
+\addlinespace
+$A_5$ $d=128$ RoPE ($4\times$, cap $512$), $L \in \{8, 16, 24, 32\}$ & $11$ & $\log_2 L$: $1.998\ [1.383, 2.650]$; Linear: $0.155\ [0.111, 0.201]$; Hinge: $0.398 \to 0.059$ & $56.4 / 57.9 / 57.0$ & Per-layer gain drops $6.7\times$ in hinge ($9.0\times$ in seed means) past $L=16$; $\Delta\mathrm{AIC} {\le 1.5}$. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[tp]
+\centering
+\caption{Cross-platform execution spread on identical \texttt{A5 L8 d128 RoPE direct} configurations ($1\times$ patience, cap $128$).}
+\label{tab:C3}
+\small
+\begin{tabularx}{\textwidth}{@{}cYYYYY@{}}
+\toprule
+\textbf{Seed} & \textbf{M4 Pro MPS (\texttt{fp32}, \texttt{b1\_main})} & \textbf{RTX 4090 CUDA (\texttt{fp32}, \texttt{b1\_precision})} & \textbf{RTX 4090 CUDA (\texttt{bf16}, \texttt{b1\_precision})} & \textbf{RTX 5090 CUDA (\texttt{fp32}, \texttt{b3\_formats})} & \textbf{Max Cross-Platform Spread} \\
+\midrule
+\texttt{s0} & $24$ & $64$ & $32$ & $32$ & $2.67\times$ ($3$ grid steps) \\
+\texttt{s1} & $8$ & $12$ & $12$ & $6$ & $2.00\times$ ($2$ grid steps) \\
+\texttt{s2} & $24$ & $32$ & $24$ & $24$ & $1.33\times$ ($1$ grid step) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Narrow-Width Sweeps, State-Representation Geometry, and Sub-Layer Ablations}
+\label{app:D}
+\renewcommand{\thetable}{D.\arabic{table}}
+\setcounter{table}{0}
+
+Holding $d_{\mathrm{model}} = 128$ and $d_{\mathrm{ff}} = 512$ fixed on $A_5$ \texttt{direct} ($L=8$, RTX PRO 6000), sweeping $h \in \{1, 2, 4, 8\}$ at $d_{\mathrm{attn}} = 128$ alongside $d_{\mathrm{attn}} \in \{64, 128, 256\}$ at $h=2$ (plus $4\times 64$) under $1\times$ patience ($21$ runs/encoding) gave $\log_2 k^* = a + b\log_2 h + c\log_2 d_{\mathrm{attn}}$ slopes of $b = 0.370\ [0.053, 0.726], c = -0.027\ [-0.283, 0.266]$ (RoPE) and $b = 0.059\ [-0.192, 0.320], c = -0.265\ [-0.468, -0.068]$ (NoPE); $4\times$ patience on the fixed-width RoPE series yielded $b = 0.283\ [-0.100, 0.692]$ (Table~\ref{tab:C2}). Tables~\ref{tab:D1}--\ref{tab:D3} report the narrow-width horizons (\texttt{b3\_dsweep}), the $84$-model Gram/equivariance probe, and the $d=64$ sub-layer rescues.
+
+\begin{table}[tp]
+\centering
+\caption{Same-platform residual-stream width sweeps (\texttt{b3\_dsweep}, $L=8$, RoPE, $2$ heads, $d_{\mathrm{ff}}=4d$, $1\times$ patience: seeds \texttt{s0, s1, s2} and median $k^*$). Here $d_{\mathrm{rep}}$ is the minimal faithful real representation dimension and $d_{\mathrm{rep}}^2$ is its ambient real matrix entry count (for $\mathrm{PSL}(2,7)$, the $6$-dimensional real form of the $3$-dimensional complex IR spans $2\times 3^2 = 18$ independent real coordinates inside $\mathbb{R}^{6\times 6}$). On $S_4$ ($\vert G \vert = 24$, M4 Pro), $d \in \{16, 24, 32, 64\}$ with $d_{\mathrm{ff}}=4d$ gives $(2,2,2), (2,3,3), (3,3,3), (16,6,12)$, whereas $d_{\mathrm{ff}}=64d$ lifts $d \in \{16, 24, 32\}$ to $(3,32,3), (3,4,8), (6,48,6)$.}
+\label{tab:D1}
+\small
+\begin{tabularx}{\textwidth}{@{}P{4.4cm}YYY@{}}
+\toprule
+\textbf{Group} ($\vert G \vert$, min real $d_{\mathrm{rep}}$, $d_{\mathrm{rep}}^2$) & \textbf{$A_5$} ($60,\ 3,\ 9$) & \textbf{$S_5$} ($120,\ 4,\ 16$) & \textbf{$\mathrm{PSL}(2,7)$} ($168,\ 6,\ 36$) \\
+\textbf{Hardware} & M4 Pro & M1 Pro & M4 Pro \\
+\midrule
+$d=32$ & $2, 2, 2$ (2) & $2, 2, 2$ (2) & $1, 1, 1$ (1) \\
+$d=48$ & $32, 24, 32$ (32) & $2, 2, 2$ (2) & $2, 2, 2$ (2) \\
+$d=64$ & $32, 32, 32$ (32) & $2, 2, 2$ (2) & $2, 2, 2$ (2) \\
+$d=80$ & $32, 24, 8$ (24) & $2, 2, 2$ (2) & $2, 2, 2$ (2) \\
+$d=96$ & $32, 24, 32$ (32) & $12, 2, 8$ (8) & $2, 2, 2$ (2) \\
+$d=112$ & $32, 32, 24$ (32) & $8, 2, 6$ (6) & $2, 2, 2$ (2) \\
+$d=128$ & $24, 12, 32$ (24) & $12, 6, 8$ (8) & $2, 12, 16$ (12) \\
+\midrule
+\textbf{$1\times$ Discovery Threshold $d / \vert G \vert$} & $32 \to 48$ ($0.53 \to 0.80$) & $80 \to 96$ ($0.67 \to 0.80$) & $112 \to 128$ ($0.67 \to 0.76$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[tp]
+\centering
+\caption{State-representation geometry at \texttt{SEP} (medians over $3$ seeds across $84$ \texttt{b3\_dsweep} models, $n=8{,}192$ fresh $k=2$ words). $S_4$ ($\vert G \vert = 24$) is omitted as $r_{99}=12\text{--}18$ sits near $\vert G \vert - 1$ with high shuffled baselines ($0.54\text{--}0.79$).}
+\label{tab:D2}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}lLLL@{}}
+\toprule
+\textbf{Group} & \textbf{Below Threshold ($k^* {\le 2}$): \texttt{dims90} ($r_{99}$) \& Equivariant $R^2$ (versus Shuffle)} & \textbf{Above Threshold (Working): \texttt{dims90} ($r_{99}$) \& Equivariant $R^2$ (versus Shuffle)} & \textbf{Identified Representation (Normalised Character $\chi / d_{\mathrm{rep}}$ from Class-Mean Gram Matrix)} \\
+\midrule
+\textbf{$A_5$} & $d=32$: $16$ ($25$) dims; $0.50$ (versus $0.43$); $\vert\cos\vert_{\mathrm{head}} = 0.14$ ($0.14$ rand) & $d {\ge 48}$: $8\text{--}11$ ($9\text{--}26$) dims; $0.96\text{--}0.99$ (versus $0.17\text{--}0.45$) & $3$-dim icosahedral rotation IR ($3\times 3 = 9$ coords): $(1, 0, -0.33, \pm 0.53, \mp 0.20)$ in $9/9$ models \\
+\addlinespace
+\textbf{$\mathrm{PSL}(2,7)$} & $d=32\text{--}96$: $18\text{--}40$ ($28\text{--}69$) dims, $0.18\text{--}0.49$ (within $0.07$ of shuf.); $d=112$: $18$ ($60$) dims, $0.77$ (versus $0.36$) & $d=128$: $13$ ($18$) dims; $0.97$ (versus $0.11$); \texttt{s1, s2} $r_{99}=6, 18$ versus stuck \texttt{s0} $r_{99}=67$ & $6$-dim real form $(\chi_3 + \bar{\chi}_3)/6$ of $3$-dim complex IR: $(1, -0.33, 0, +0.33, -0.17, -0.17)$ \\
+\addlinespace
+\textbf{$S_5$} & $d {\le 80}$: $16\text{--}27$ ($26\text{--}48$) dims; $0.46\text{--}0.77$ (versus $0.23\text{--}0.41$) & $d {\ge 96}$: $13\text{--}15$ ($23\text{--}29$) dims; $0.83\text{--}0.98$ (versus $0.20\text{--}0.25$); stuck seeds $r_{99} = 48\text{--}51$ & Linearly equivariant mixtures of IRs \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[tp]
+\centering
+\caption{Sub-layer width, MLP, and head ablations at $L=8$ (RoPE, $3$ seeds: per-seed and median $k^*$). Same-platform (\texttt{1x64} versus \texttt{2x32, 16d}) pairs ran on RTX PRO 6000 for $A_5, S_4, \mathrm{PSL}(2,7)$ and on M1 Pro for $S_5$. $^\ddagger S_4$: \texttt{2x32, 4d} ran on RTX 4090 ($16, 6, 12$, median \textbf{12} on M4 Pro in \texttt{b3\_dsweep}).}
+\label{tab:D3}
+\small
+\begin{tabularx}{\textwidth}{@{}P{5.0cm}YYYY@{}}
+\toprule
+\textbf{Configuration} & \textbf{$A_5$} ($60$) & \textbf{$S_4$} ($24$) & \textbf{$S_5$} ($120$) & \textbf{$\mathrm{PSL}(2,7)$} ($168$) \\
+\midrule
+$d=64$ ($1\times 64, 4d$, $1\times$) & $32, 24, 32$ (32) & $6, 32, 6$ (6) & $2, 2, 2$ (2) & $2, 2, 2$ (2) \\
+$d=64$ ($2\times 32, 4d$, $1\times$) & $24, 6, 32$ (24) & $24, 6, 12^\ddagger$ (12) & $2, 2, 2$ (2) & $2, 2, 2$ (2) \\
+$d=64$ Wide MLP ($2\times 32, 16d$, $1\times$) & $32, 32, 32$ (32) & $32, 16, 48$ (32) & $8, 12, 6$ (8) & $2, 2, 2$ (2) \\
+\addlinespace
+$d=64, 4\times$ patience ($2\times 32$, $4d$) & $32, 64, 64$ (64) & $-$ & $6, 16, 8$ (8) & $2, 2, 2$ (2) \\
+$d=64, 4\times$ patience ($4\times 16$, $4d$) & $48, 48, 32$ (48) & $48, 24, 12$ (24) & $2, 16, 8$ (8) & $2, 2, 2$ (2) \\
+$d=64, 4\times$ patience ($8\times 8$, $4d$) & $64, 64, 32$ (64) & $-$ & $8, 12, 16$ (12) & $2, 2, 2$ (2) \\
+\addlinespace
+$d=128$ ($2\times 64, 4d$, $1\times$ / $4\times$) & 24 / 48 & 24 / 64 & 8 / $-$ & 8 / 8 ($L=16$: 64) \\
+\midrule
+\textbf{Diagnosed Sub-Layer Limit} & Above discovery threshold at $d=64$ & MLP operator capacity & Near-threshold IR search (MLP / patience) & Hard narrow-width floor at $0.38\,\vert G \vert$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Layer-Update Participation Geometry}
+\label{app:E}
+
+Computing relative residual updates $r_\ell = \Vert h_\ell - h_{\ell-1} \Vert / \Vert h_{\ell-1} \Vert$ at \texttt{SEP} ($n=256$ fresh $A_5$ words at $k=8, 24$) and participation ratios $L_{\mathrm{eff}} = (\sum_{\ell=2}^L r_\ell)^2 / \sum_{\ell=2}^L r_\ell^2$ diagnoses layer utilisation \cite{sun2025curse}:
+\begin{itemize}
+    \item \textbf{Patience and Narrow-Width Stalls:} Stalled $1\times$-patience $A_5\ L=24$ seeds (\texttt{s1, s2}, $k^*=24$) used only $L_{\mathrm{eff}} = 4.1/23$ and $9.8/23$ layers at $k=8$ ($7.2, 12.2/23$ at $k=24$), whereas the uncapped $1\times$ seed ($15.4/23$) and all $4\times$-patience seeds ($14.9\text{--}16.4/23$ at $k=8$; $15.7\text{--}17.7/23$ at $k=24$) recruited two-thirds of the stack. On \texttt{PSL27 L8 d64} ($4\times$ patience, $k^*=2$), layers $1\dots 7$ stagnated uniformly ($r_\ell \approx 0.65\text{--}1.01$) before a $42\text{--}55\times$ norm spike at layer $8$.
+    \item \textbf{Pre-Trained Checkpoints and Embedding-Scale Jump:} Unmodified base Pythia-410M checkpoints (\texttt{step0} through \texttt{step143000}) maintained high participation ($L_{\mathrm{eff}} = 18.6, 17.3, 21.5, 21.8, 20.8$ of $23$), while Qwen3-0.6B started with $\Vert h_L \Vert / \Vert h_1 \Vert = 107.3$ and narrowed from $L_{\mathrm{eff}} = 24.3/27$ (base) to $9.3\text{--}16.4/27$ after fine-tuning as Layer 1's update ratio surged from $9.47$ to $99\text{--}883$ across continuation legs (versus $\Vert h_L \Vert / \Vert h_1 \Vert = 3.0\text{--}12.3$ from random initialisation).
+\end{itemize}
+
+\section{Pre-Training Plasticity Tables and Cross-Family Baselines}
+\label{app:F}
+\renewcommand{\thetable}{F.\arabic{table}}
+\setcounter{table}{0}
+
+At single-stage budgets ($246\text{M}\text{--}270\text{M}$ tokens, seed $0$) on $A_5$ \texttt{direct}, SmolLM2-360M ($L=32, \theta=10^5, \approx 4\text{T}$ pre-training tokens) reached $k^*=12$, Qwen3-0.6B and Qwen3-1.7B ($L=28, \theta=10^6, \approx 36\text{T}$) reached $k^*=16$, and Llama-3.2-1B ($L=16, \theta=5\times 10^5, \approx 9\text{T}$) reached $k^*=24$. Table~\ref{tab:F1} reports the architecture-matched Qwen3-0.6B and Pythia-410M results plotted in Figure~\ref{fig:pretraining}. Note that Pythia's best LR per checkpoint was selected over $\{3\times 10^{-5}, 10^{-4}, 3\times 10^{-4}\}$ on seed $0$ (\texttt{step0}: $\ge 32, \ge 24, \ge 24$; \texttt{step1000}: $16, \ge 32, \ge 32$; \texttt{step8000}: $12, 16, 16$; \texttt{step36000}: $\ge 12, 12, 12$; \texttt{step143000}: $16, 12, 8$), so single-grid-step LR differences (\texttt{step143000} $16$ versus $12$) sit within run-to-run noise.
+
+\begin{table}[tp]
+\centering
+\caption{Architecture-matched plasticity experiments on $A_5$ \texttt{direct} ($k_{\max}=128$, \texttt{bf16}; $^\dagger$: seed 0 through leg 4).}
+\label{tab:F1}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}P{3.7cm}C{1.2cm}C{1.5cm}C{1.9cm}C{1.9cm}L@{}}
+\toprule
+\textbf{Experiment \& Checkpoint} & \textbf{Pre-Train Tokens} & \textbf{Best LR} & \textbf{Seed 0 $k^*$ (Tokens)} & \textbf{Seed 1 $k^*$ (Tokens)} & \textbf{Stop Status \& Post-FT Active Depth ($L_{\mathrm{eff}}$)} \\
+\midrule
+\textbf{Pythia-410M @ \texttt{step0} (init)} & $0$ & $3\times 10^{-5}$ & ${\ge 32}$ ($0.30\text{B}$) & ${\ge 32}$ ($0.30\text{B}$) & Token cap (climbing), $17.9/23$ \\
+\textbf{Pythia-410M @ \texttt{step1000}} & $\approx 2\text{B}$ & $1\times 10^{-4}$ & ${\ge 32}$ ($0.30\text{B}$) & ${\ge 32}$ ($0.30\text{B}$) & Token cap (climbing), $19.8/23$ \\
+\textbf{Pythia-410M @ \texttt{step8000}} & $\approx 17\text{B}$ & $1\times 10^{-4}$ & $16$ ($0.25\text{B}$) & $-$ & \textbf{Plateau}, $17.1/23$ \\
+\textbf{Pythia-410M @ \texttt{step36000}} & $\approx 75\text{B}$ & $1\times 10^{-4}$ & $12$ ($0.24\text{B}$) & $-$ & \textbf{Plateau}, $17.7/23$ \\
+\textbf{Pythia-410M @ \texttt{step143000}} & $\approx 300\text{B}$ & $3\times 10^{-5}$ & $16$ ($0.25\text{B}$) & $12$ ($0.30\text{B}$) & Plateau, $21.4/23$ \\
+\addlinespace
+\textbf{Qwen3-0.6B (random init)} & $0$ & $3\times 10^{-4}$ & $64$ ($0.36\text{B}$) & ${\ge 128}$ ($0.56\text{B}$) & Plateau, $10.0\text{--}21.1/27$ \\
+\textbf{Qwen3-0.6B (pre-trained, leg 1)} & $\approx 36\text{T}$ & $3\times 10^{-4}$ & $16$ ($0.26\text{B}$) & ${\ge 32}$ ($0.30\text{B}$) & Plateau (s0) / Cap (s1), $10.8\text{--}16.4/27$ \\
+\textbf{Qwen3-0.6B (pre-trained, final leg)} & $\approx 36\text{T}$ & $3\times 10^{-4}$ & ${\ge 48^\dagger}$ ($1.47\text{B}$) & ${\ge 128}$ ($1.53\text{B}$) & Cap (s0, leg 4; $k_{90}=48.6$) / Complete (s1, leg 5; leg 4 $k^*=64$ at $1.32\text{B}$), $9.3\text{--}12.9/27$ \\
+\textbf{Qwen3-0.6B (low-LR controls)} & $\approx 36\text{T}$ & $1\text{--}3\times 10^{-5}$ & $3\text{--}4$ ($0.13\text{--}0.16\text{B}$) & $-$ & Plateau, $11.1\text{--}23.9/27$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Loop-Stabilisation Controls, Phase Dynamics, and Layer Stitching}
+\label{app:G}
+
+\renewcommand{\thefigure}{A2}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figA3_loop_dynamics.png}
+\caption{\textit{Weight-tied loop unrolling diagnostics ($1T \to 8T$ across $12$ fixed-count and $3$ random-count runs): \textbf{(a)} readout angular turn $1 - \cos(h_{t-1}, h_t)$ across iterations and \textbf{(b)} phase portrait of angular turn versus normalised hidden norm $\Vert h_t \Vert/\sqrt{d}$.}}
+\label{fig:A3}
+\end{figure}
+
+\renewcommand{\thefigure}{A3}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figA4_stitching.png}
+\caption{\textit{Paired fine-$k$ accuracy curves ($n=1{,}024$ fresh words per length) for the top three post-hoc repeated layer windows versus unmodified baselines across four models.}}
+\label{fig:A4}
+\end{figure}
+
+In \texttt{b1\_loop} ($A_5$ \texttt{direct}, $d=128$, RoPE, $3$ seeds/cell), $T=8$ gave $(4, 6, 16)$ (median $6$, $4\times$ below untied $24$) for $1\text{u}$ and $(4, 6, 4)$ (median $4$, $6\times$ below untied) for $2\text{u}$; $T=16\ 1\text{u}$ gave $(6, 8, 32)$ (median $8$) and random-loop \texttt{1rr} gave $(4, 2, 32)$ (median $4$); and $1\times$-patience $T=32\ 1\text{u}$ gave $(24, 6, 16)$ (median $16$, versus $384$ in $4\times$-patience cap-$512$ untied $L=32$). In \texttt{b3\_loop} ($T=16, 1\text{u}, d=128$, RoPE, M4 Pro, $3$ seeds), adding learned loop-step embeddings (\texttt{le}) gave $(6, 4, 32)$ (median $6$), scaling loop residual updates by $0.25 = 1/\sqrt{16}$ (\texttt{rs0.25}) gave $(4, 2, 8)$ (median $4$), and combining both (\texttt{le\_rs0.25}) gave $(12, 4, 4)$ (median $4$)---all $8\text{--}16\times$ below $1\times$ untied $L=16$ ($64$) and $\ge 16\text{--}32\times$ below $4\times$ untied $L=16$ ($\ge 128$). Across $13$ untied models screened under zero-shot layer stitching ($\times 2, \times 3$ windows of widths $1, 2, 4$), windows with lower baseline update ratios $r_\ell$ degraded $k^*$ less ($10/13$ models negative, median Spearman correlation $\rho = -0.32$, range $-0.71$ to $+0.30$; only \texttt{L16 RoPE} repeating \texttt{L12-12 x2} gained a full grid step, $64 \to 96$), with modest sub-grid shifts near $1.25\,k^*$ (Figure~\ref{fig:A4}).
+
+\section{RoPE Length Holes, Quartile Step Diagnostics, Causal Interventions, and OOD Splits}
+\label{app:H}
+\renewcommand{\thetable}{H.\arabic{table}}
+\setcounter{table}{0}
+
+\renewcommand{\thefigure}{A4}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figA2_rope_holes.png}
+\caption{\textbf{\textit{(a)}} \textit{Fine-grid ($\times 1.12$, $n=512$) greedy CoT accuracy at $L=8$ showing interior RoPE length holes on $S_4$ plain \texttt{cot} (\texttt{s1, s2}) versus hole-free $S_4$ RoPE \texttt{cot\_echo} and $A_5$ NoPE \texttt{cot}.} \textbf{\textit{(b)}} \textit{Teacher-forced step accuracy across chain quartiles (\texttt{Q1}--\texttt{Q4}) inside ($k=9, 17, 60$) versus between ($k=12$) RoPE holes on $S_4$ \texttt{s1}, demonstrating that early steps (\texttt{Q1}) remain near $1.00$ while late steps (\texttt{Q3}--\texttt{Q4}) degrade jointly with $(k, t)$ and compound over generation.}}
+\label{fig:A2}
+\end{figure}
+
+\renewcommand{\thefigure}{A5}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figA5_s7_transfer.png}
+\caption{\textit{Shared 7-tuple subgroup transfer in $S_7$ (trained on $\mathbb{Z}_{12}, S_4, \mathrm{AGL}(1,7)$; tested on $A_5, \mathrm{PSL}(2,7)$ across original \texttt{bc6c\_t6} and $25\%$-short-word \texttt{b3\_t6\_short} grids):} \textbf{\textit{(a)}} \textit{Single-step generator check ($k=1$ identity-copy accuracy versus $\ge 0.99$ gate) and} \textbf{\textit{(b)}} \textit{held-out subgroup $k^*$ versus $1\%$ $A_5$ positive controls.}}
+\label{fig:A5}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{RoPE Holes, Step Quartiles, \& Non-Contiguous $k_{\max \ge 0.90}$ (\texttt{probe\_e7*}):} Across $130$ fine-grid ($\times 1.12$) CoT evaluations ($88$ RoPE, $42$ NoPE; dips with $z < 4$ re-tested at $n=4{,}096$), $9/88$ RoPE models exhibited confirmed interior accuracy holes ($4$ $A_5$ \texttt{cot}, $3$ $A_5$ \texttt{cot\_echo} at cap $2048$, $2$ $S_4$ \texttt{cot}) versus \textbf{$0/42$ NoPE models}. Teacher-forced per-step accuracy split by chain quartile on \texttt{S4\_cot\_L8\_d128\_rope\_k128\_s1} (Figure~\ref{fig:A2}b) shows \texttt{Q1/Q2/Q3/Q4} accuracies of \texttt{1.00 / 0.62 / 0.03 / 0.05} at hole $k=9$, \texttt{1.00 / 1.00 / 1.00 / 1.00} between holes at $k=12$, \texttt{0.89 / 0.34 / 0.44 / 0.63} at hole $k=17$, and \texttt{0.99 / 0.97 / 0.92 / 0.93} (mean $p=0.955$, yielding $0.955^{60} \approx 0.06$ versus observed $0.11$) at hole $k=60$---confirming joint $(k, t)$ prefix-length degradation rather than a step-uniform $\Delta\mathrm{pos}=k+1$ lookup failure. On the standard grid $\mathcal{G}$, interior holes cause contiguous $k^*$ to diverge from $k_{\max \ge 0.90}$ in $6$ runs: \texttt{S4\_cot\_L8\_d128\_rope\_k128} \texttt{s1} ($6 \to 128$, $10$ fine-grid holes) and \texttt{s2} ($4 \to 128$, $10$ holes); \texttt{A5\_cot\_L2\_d128\_rope\_k2048\_s2} ($16 \to 384$, $1$ hole); and \texttt{A5\_cot\_echo\_L8\_d128\_rope\_k2048} \texttt{s1} ($512 \to 2048$, $9$ holes) plus continuation legs \texttt{s0} ($768 \to 1536$, $3$ holes) and \texttt{s2} ($32 \to 1024$, $4$ holes). By contrast, all $\mathbb{Z}_{60}$ RoPE \texttt{cot} $L=4$ failures have $0$ holes ($k^* = k_{\max \ge 0.90} \in \{16, 32, 32\}$, permanent edges at $k \in \{17, 34, 43\}$).
+    \item \textbf{Causal Interventions (\texttt{bc5\_interventions}):} Table~\ref{tab:H1} summarises the $131$-model breakdown plotted in Figure~\ref{fig:markov_ood}a.
+    \item \textbf{Compositional \& $S_7$ OOD Splits:} On parametric multi-hop relation composition (T3; $64$ entities, $8$ permutation relations, $25\%$ single-fact documents; $1\times$ patience), plain \texttt{cot} reached $k^*=32$ on unseen sequences (\texttt{N1}) and held-out adjacent relation pairs (\texttt{N3}) across $6/6$ seeds (\texttt{cot\_echo}: $32$ on \texttt{N1} in $6/6$, $32$ on RoPE \texttt{N3} and $32, 24, 16$ on NoPE \texttt{N3}), \texttt{direct} scored $8$ (\texttt{N1}) and $6$ (\texttt{N3}), and $0/18$ zero-shot runs scored $k^*>0$ on backward queries (\texttt{N4}; $5\%$ exposure control: $12$ \texttt{cot}, $24$ \texttt{cot\_echo}, $2$ \texttt{direct}). On in-context automaton execution (\texttt{FSM}, T4; $6$ states, $4$ symbols, fresh per-instance prompt transition rules), across $1\times$ and $4\times$ patience combined, all $18$ unseeded NoPE runs stalled at $k^*=0$; at $4\times$ patience under RoPE, plain \texttt{cot} reached $32$ on \texttt{N1} and \texttt{N3} ($3/3$), \texttt{cot\_echo} reached $32$ (\texttt{N1}) and $4, 3, 8$ (\texttt{N3}), \texttt{direct} stayed $\le 2$, and across both patience budgets $0/36$ zero-shot runs passed backward queries (\texttt{N4}; $5\%$ controls: $k^*=2$ at $1\times$ \texttt{cot}, $k^*=3$ at $4\times$ \texttt{cot}/\texttt{cot\_echo}). In $S_7$ 7-tuple transfer (Figure~\ref{fig:A5}), all $18$ unseeded runs in \texttt{bc6c\_t6} failed the $\mathrm{acc}(k=1) \ge 0.99$ gate on $A_5$ ($\approx 0.22$) and $\mathrm{PSL}(2,7)$ ($\approx 0.14$), matching element overlap with training subgroups ($12/60 = 0.200$; $21/168 = 0.125$), while $1\%$ $A_5$ exposure gave $k^*=24$ (\texttt{cot}), $0$ (\texttt{cot\_echo}), and $8$ (\texttt{direct}). In the \texttt{b3\_t6\_short} rerun ($+25\%$ short words $k \le 2$ from all of $S_7$, min $20\text{k}$ steps), all $21$ main runs passed $\mathrm{acc}(k=1) = 1.000$ on both $A_5$ and $\mathrm{PSL}(2,7)$ ($10\%$-short pilot \texttt{sh0.1k2\_s0}: $0.980$ on $\mathrm{PSL}(2,7)$), with $A_5$ reaching $k^*=32$ in $1/12$ unseeded CoT/echo runs (\texttt{cot} RoPE \texttt{s0}), $3\text{--}8$ in $5/12$, and $2$ in $6/12$ ($\mathrm{PSL}(2,7) \le 3$ in all $12$; \texttt{direct} $= 2$ in all $6$).
+\end{itemize}
+
+\begin{table}[tp]
+\centering
+\caption{Causal trace interventions across $131$ CoT models ($s_1$ positive-control probe $= 1.00$ in all $131$ models; $0/131$ models met the trace-independent criterion of corrupt-follow $\le 0.2$ and foreign retention $\ge 0.5$).}
+\label{tab:H1}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}P{3.5cm}C{1.0cm}C{2.1cm}C{1.5cm}C{1.5cm}C{1.6cm}L@{}}
+\toprule
+\textbf{Group / Subset} & \textbf{Models} & \textbf{Pre-CoT Probe at \texttt{SEP} (Chance)} & \textbf{Corrupt-Follow (Median)} & \textbf{Foreign Retention (Median)} & \textbf{$\vert \mathrm{acc}(k) - p^k \vert$ (Median)} & \textbf{Trace-Dependent (${\ge 0.8}$ follow, ${\le 0.1}$ retention)} \\
+\midrule
+\textbf{$A_5$ RoPE (\texttt{cot} \& \texttt{cot\_echo}, $L=2..32$)} & $47$ & $0.020$ ($0.0167$) & $1.00$ & $0.00$ & $0.001$ & $47 / 47$ \\
+\textbf{$A_5$ NoPE (\texttt{cot} \& \texttt{cot\_echo}, $L=2..8$)} & $24$ & $0.018$ ($0.0167$) & $0.97$ & $0.00$ & $0.003$ & $21 / 24$ ($3$ intermediate at $L=2, 4$) \\
+\textbf{$S_4$ RoPE (\texttt{cot} \& \texttt{cot\_echo}, $L=4, 8$)} & $12$ & $0.044$ ($0.0417$) & $1.00$ & $0.00$ & $0.001$ & $12 / 12$ \\
+\textbf{$\mathrm{PSL}(2,7)$ RoPE (\texttt{cot} \& \texttt{cot\_echo}, $L=4, 8$)} & $12$ & $0.008$ ($0.0060$) & $1.00$ & $0.00$ & $0.001$ & $12 / 12$ \\
+\textbf{$\mathbb{Z}_{60}$ (\texttt{cot} \& \texttt{cot\_echo}, RoPE \& NoPE)} & $36$ & $0.020$ ($0.0167$) & $0.99$ & $0.00$ & $0.001$ & $33 / 36$ ($3$ intermediate at $L=4, 8$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Complete Controlled Format Ablations and Dual-Mode Results}
+\label{app:I}
+\renewcommand{\thetable}{I.\arabic{table}}
+\setcounter{table}{0}
+
+All $54$ primary format-control and dual-mode \texttt{both} runs executed in \texttt{fp32} on a single RTX 5090 ($A_5, d=128, 2\times 64$ heads, cap $128$, seeds \texttt{0--2}; plus $6$ M4 Pro \texttt{L4 RoPE copy}/\texttt{direct} controls where \texttt{copy} scored $6, 6, 3$ versus \texttt{direct} $6, 8, 12$). Re-scoring all $72$ saved RTX 5090/M4 model-mode pairs ($63$ run directories) on $n=2{,}048$ fresh words matched the $n=512$ horizon $k^*$ in $71/72$ cases (Table~\ref{tab:I1}).
+
+\begin{sidewaystable}
+\centering
+\caption{Complete format-ablation and dual-mode \texttt{both} results on $A_5$ ($d=128$, RTX 5090), reporting both fixed-weight within-checkpoint multipliers and conservative ratios against standalone \texttt{direct} baselines.}
+\label{tab:I1}
+\small
+\begin{tabularx}{\textheight}{@{}P{3.6cm}C{3.0cm}C{2.6cm}C{1.8cm}C{2.4cm}YC{2.0cm}@{}}
+\toprule
+\textbf{Supervision / Mode} & \textbf{$k^*$ (\texttt{s0, s1, s2})} & \textbf{Median $k^*$ [$90\%$ CI]} & \textbf{Steps (k)} & \textbf{Tokens (M)} & \textbf{Fixed-Weight Gain (\texttt{trace / both:direct})} & \textbf{Versus Standalone \texttt{direct} Median} \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{$L=8$, RoPE, $1\times$ patience}} \\
+\texttt{direct} & $32, 6, 24$ & $24\ [6, 32]$ & $25 / 16 / 29$ & $409 / 262 / 475$ & $-$ & $1.0\times$ \\
+\texttt{fill\_states} & $4, 6, 8$ & $6\ [4, 8]$ & $15 / 16 / 17$ & $246 / 262 / 278$ & $-$ & $0.25\times$ \\
+\texttt{copy} & $6, 12, 8$ & $8\ [6, 12]$ & $16 / 34 / 20$ & $262 / 557 / 328$ & $-$ & $0.33\times$ \\
+\texttt{cot} & ${\ge 128}, {\ge 128}, {\ge 128}$ & ${\ge 128}\ [128, 128]$ & $16 / 11 / 11$ & $260 / 180 / 180$ & $-$ & ${\ge 5.3\times}$ \\
+\texttt{cot\_echo} & ${\ge 128}, {\ge 128}, {\ge 128}$ & ${\ge 128}\ [128, 128]$ & $19 / 16 / 22$ & $308 / 260 / 356$ & $-$ & ${\ge 5.3\times}$ \\
+\texttt{both:direct} & $8, 16, 12$ & $12\ [8, 16]$ & $22 / 37 / 32$ & $358 / 597 / 522$ & $-$ & $0.50\times$ \\
+\texttt{both:think\_echo} & $48, 64, 32$ & $48\ [32, 64]$ & $22 / 37 / 32$ & $358 / 597 / 522$ & $6.0\times,\ 4.0\times,\ 2.7\times$ ($4.0\times$) & $2.0\times$ \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{$L=8$, RoPE, $4\times$ patience}} \\
+\texttt{direct} ($16\text{k}$ tok/step) & $32, 16, 32$ & $32\ [16, 32]$ & $85 / 95 / 75$ & $1392 / 1555 / 1228$ & $-$ & $1.0\times$ \\
+\texttt{direct 8k/4x} ($8\text{k}$ tok/step) & $32, 12, 32$ & $32\ [12, 32]$ & $104 / 58 / 122$ & $851 / 475 / 998$ & $-$ & $1.0\times$ \\
+\texttt{fill\_states} & $6, 12, 12$ & $12\ [6, 12]$ & $52 / 81 / 56$ & $852 / 1326 / 916$ & $-$ & $0.38\times$ \\
+\texttt{copy} & $8, 8, 12$ & $8\ [8, 12]$ & $66 / 56 / 63$ & $1081 / 917 / 1031$ & $-$ & $0.25\times$ \\
+\texttt{both:direct} & $12, 24, 16$ & $16\ [12, 24]$ & $97 / 116 / 93$ & $1556 / 1863 / 1491$ & $-$ & $0.50\times$ \\
+\texttt{both:think\_echo} & $96, {\ge 128}, 64$ & $96\ [64, 128]$ & $97 / 116 / 93$ & $1556 / 1863 / 1491$ & $8.0\times,\ {\ge 5.3\times},\ 4.0\times$ ($6.0\times$) & $3.0\times$ \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{$L=4$, NoPE, $1\times$ patience}} \\
+\texttt{direct} & $8, 6, 8$ & $8\ [6, 8]$ & $23 / 16 / 17$ & $377 / 262 / 279$ & $-$ & $1.0\times$ \\
+\texttt{copy} & $6, 4, 4$ & $4\ [4, 6]$ & $17 / 19 / 19$ & $278 / 311 / 311$ & $-$ & $0.50\times$ \\
+\texttt{cot} & ${\ge 128}, {\ge 128}, {\ge 128}$ & ${\ge 128}\ [128, 128]$ & $46 / 45 / 40$ & $748 / 732 / 650$ & $-$ & ${\ge 16.0\times}$ \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{$L=4$, RoPE, $1\times$ patience}} \\
+\texttt{direct} & $12, 8, 12$ & $12\ [8, 12]$ & $28 / 16 / 33$ & $459 / 262 / 540$ & $-$ & $1.0\times$ \\
+\texttt{fill\_states} & $4, 4, 6$ & $4\ [4, 6]$ & $16 / 19 / 16$ & $262 / 311 / 262$ & $-$ & $0.33\times$ \\
+\texttt{cot\_echo} & ${\ge 128}, {\ge 128}, {\ge 128}$ & ${\ge 128}\ [128, 128]$ & $25 / 32 / 33$ & $404 / 518 / 535$ & $-$ & ${\ge 10.7\times}$ \\
+\texttt{both:direct} & $8, 6, 6$ & $6\ [6, 8]$ & $25 / 43 / 49$ & $408 / 694 / 788$ & $-$ & $0.50\times$ \\
+\texttt{both:think\_echo} & $32, {\ge 128}, {\ge 128}$ & ${\ge 128}\ [32, 128]$ & $25 / 43 / 49$ & $408 / 694 / 788$ & $4.0\times,\ {\ge 21.3\times},\ {\ge 21.3\times}$ (${\ge 21.3\times}$) & ${\ge 10.7\times}$ \\
+\bottomrule
+\end{tabularx}
+\end{sidewaystable}
+
+\end{document}

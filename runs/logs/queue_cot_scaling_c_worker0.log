@@ -1,0 +1,106 @@
+=== worker 0 pass 1 2026-11-27 04:17:01
+--- grid: configs/strand_b/remote/b1_cot_scaling_c.yaml
+3 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_cot_scaling
+[1/3] A5_cot_echo_L2_d128_rope_k2048_s2
+/workspace/venv/lib/python3.14/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+{"step": 1000, "loss": 4.256413740222342e-05, "k_cur": 2, "lr": 0.001, "elapsed_s": 22.4, "acc": {"1": 1.0, "2": 1.0, "4": 0.021484375}, "k_star": 2, "step_p": 0.0263671875}
+{"step": 2000, "loss": 0.00012374385551083833, "k_cur": 3, "lr": 0.001, "elapsed_s": 25.1, "acc": {"1": 1.0, "2": 1.0, "4": 0.0078125}, "k_star": 2, "step_p": 0.28564453125}
+{"step": 3000, "loss": 0.0013858579332008958, "k_cur": 5, "lr": 0.001, "elapsed_s": 28.7, "acc": {"1": 1.0, "2": 1.0, "4": 1.0, "8": 0.009765625}, "k_star": 4, "step_p": 0.566162109375}
+{"step": 4000, "loss": 0.0026425011456012726, "k_cur": 8, "lr": 0.001, "elapsed_s": 32.4, "acc": {"1": 1.0, "2": 0.998046875, "4": 0.998046875, "8": 0.994140625, "16": 0.013671875}, "k_star": 8, "step_p": 0.288818359375}
+{"step": 5000, "loss": 0.010764364153146744, "k_cur": 12, "lr": 0.001, "elapsed_s": 36.0, "acc": {"1": 1.0, "2": 1.0, "4": 0.98828125, "8": 0.984375, "16": 0.0234375}, "k_star": 8, "step_p": 0.79150390625}
+{"step": 6000, "loss": 0.010890810750424862, "k_cur": 18, "lr": 0.001, "elapsed_s": 40.2, "acc": {"1": 1.0, "2": 1.0, "4": 1.0, "8": 0.982421875, "16": 0.908203125, "32": 0.025390625}, "k_star": 16, "step_p": 0.999755859375, "step_p_kmax": {"k": 32, "p": 0.82379150390625}}
+{"step": 7000, "loss": 0.007935433648526669, "k_cur": 18, "lr": 0.001, "elapsed_s": 44.8, "acc": {"1": 1.0, "2": 1.0, "4": 0.998046875, "8": 0.970703125, "16": 0.921875, "32": 0.01171875}, "k_star": 16, "step_p": 0.99951171875, "step_p_kmax": {"k": 32, "p": 0.759521484375}}
+{"step": 8000, "loss": 0.008338780142366886, "k_cur": 18, "lr": 0.001, "elapsed_s": 50.8, "acc": {"1": 1.0, "2": 1.0, "4": 0.9921875, "8": 0.98046875, "16": 0.962890625, "32": 0.025390625}, "k_star": 16, "step_p": 0.9996337890625, "step_p_kmax": {"k": 32, "p": 0.7269287109375}}
+{"step": 9000, "loss": 0.0037782753352075815, "k_cur": 18, "lr": 0.001, "elapsed_s": 56.8, "acc": {"1": 1.0, "2": 1.0, "4": 1.0, "8": 0.982421875, "16": 0.982421875, "32": 0.01953125}, "k_star": 16, "step_p": 0.999267578125, "step_p_kmax": {"k": 32, "p": 0.6949462890625}}
+{"step": 10000, "loss": 0.003919132053852081, "k_cur": 18, "lr": 0.001, "elapsed_s": 62.6, "acc": {"1": 1.0, "2": 1.0, "4": 0.98046875, "8": 0.994140625, "16": 0.9765625, "32": 0.009765625}, "k_star": 16, "step_p": 1.0, "step_p_kmax": {"k": 32, "p": 0.69940185546875}}
+{"step": 11000, "loss": 0.023642215877771378, "k_cur": 27, "lr": 0.001, "elapsed_s": 68.6, "acc": {"1": 1.0, "2": 1.0, "4": 1.0, "8": 0.99609375, "16": 0.955078125, "32": 0.01953125}, "k_star": 16, "step_p": 0.999267578125, "step_p_kmax": {"k": 32, "p": 0.97027587890625}}
+{"step": 12000, "loss": 0.020609518513083458, "k_cur": 27, "lr": 0.001, "elapsed_s": 74.6, "acc": {"1": 1.0, "2": 1.0, "4": 0.998046875, "8": 0.998046875, "16": 0.9921875, "32": 0.01171875}, "k_star": 16, "step_p": 0.999755859375, "step_p_kmax": {"k": 32, "p": 0.96173095703125}}
+{"step": 13000, "loss": 0.01776830293238163, "k_cur": 27, "lr": 0.001, "elapsed_s": 80.8, "acc": {"1": 1.0, "2": 1.0, "4": 0.9921875, "8": 1.0, "16": 0.98828125, "32": 0.013671875}, "k_star": 16, "step_p": 0.9998779296875, "step_p_kmax": {"k": 32, "p": 0.984130859375}}
+{"step": 14000, "loss": 0.017597537487745285, "k_cur": 27, "lr": 0.001, "elapsed_s": 87.0, "acc": {"1": 1.0, "2": 1.0, "4": 1.0, "8": 1.0, "16": 0.982421875, "32": 0.01171875}, "k_star": 16, "step_p": 1.0, "step_p_kmax": {"k": 32, "p": 0.98980712890625}}
+{"step": 15000, "loss": 0.02565295808017254, "k_cur": 27, "lr": 0.001, "elapsed_s": 93.2, "acc": {"1": 1.0, "2": 1.0, "4": 1.0, "8": 1.0, "16": 0.9921875, "32": 0.01953125}, "k_star": 16, "step_p": 1.0, "step_p_kmax": {"k": 32, "p": 0.99365234375}}
+{"step": 16000, "loss": 0.020914003252983093, "k_cur": 27, "lr": 0.001, "elapsed_s": 99.2, "acc": {"1": 1.0, "2": 1.0, "4": 0.998046875, "8": 1.0, "16": 0.990234375, "32": 0.0078125}, "k_star": 16, "step_p": 1.0, "step_p_kmax": {"k": 32, "p": 0.97027587890625}}
+{"step": 17000, "loss": 0.015565916895866394, "k_cur": 27, "lr": 0.0002, "elapsed_s": 105.1, "acc": {"1": 1.0, "2": 1.0, "4": 1.0, "8": 1.0, "16": 1.0, "32": 0.013671875}, "k_star": 16, "step_p": 1.0, "step_p_kmax": {"k": 32, "p": 0.9874267578125}}
+{"step": 18000, "loss": 0.012862766161561012, "k_cur": 27, "lr": 0.0002, "elapsed_s": 111.1, "acc": {"1": 1.0, "2": 1.0, "4": 1.0, "8": 1.0, "16": 1.0, "32": 0.017578125}, "k_star": 16, "step_p": 1.0, "step_p_kmax": {"k": 32, "p": 0.97955322265625}}
+{"step": 19000, "loss": 0.018273597583174706, "k_cur": 27, "lr": 0.0002, "elapsed_s": 117.1, "acc": {"1": 1.0, "2": 1.0, "4": 1.0, "8": 1.0, "16": 1.0, "32": 0.015625}, "k_star": 16, "step_p": 1.0, "step_p_kmax": {"k": 32, "p": 0.987548828125}}
+{"step": 20000, "loss": 0.017967382445931435, "k_cur": 27, "lr": 4e-05, "elapsed_s": 123.0, "acc": {"1": 1.0, "2": 1.0, "4": 1.0, "8": 1.0, "16": 1.0, "32": 0.017578125}, "k_star": 16, "step_p": 1.0, "step_p_kmax": {"k": 32, "p": 0.98773193359375}}
+{"step": 21000, "loss": 0.01861788146197796, "k_cur": 27, "lr": 4e-05, "elapsed_s": 128.9, "acc": {"1": 1.0, "2": 1.0, "4": 1.0, "8": 1.0, "16": 1.0, "32": 0.013671875}, "k_star": 16, "step_p": 1.0, "step_p_kmax": {"k": 32, "p": 0.98541259765625}}
+{"step": 22000, "loss": 0.015175437554717064, "k_cur": 27, "lr": 4e-05, "elapsed_s": 134.9, "acc": {"1": 1.0, "2": 1.0, "4": 1.0, "8": 1.0, "16": 1.0, "32": 0.013671875}, "k_star": 16, "step_p": 1.0, "step_p_kmax": {"k": 32, "p": 0.99114990234375}}
+{"name": "A5_cot_echo_L2_d128_rope_k2048_s2", "k_star": 16, "acc": {"1": 1.0, "2": 1.0, "4": 1.0, "8": 1.0, "16": 1.0, "32": 0.021484375, "64": 0.021484375, "96": 0.02734375, "128": 0.0078125, "192": 0.017578125, "256": 0.015625, "384": 0.009765625, "512": 0.02734375, "768": 0.01953125, "1024": 0.01171875, "1536": 0.01171875, "2048": 0.013671875}}
+=== worker 0: 2 cells left, 2 running
+=== worker 0 pass 2 2026-11-27 04:24:24
+--- grid: configs/strand_b/remote/b1_cot_scaling_c.yaml
+2 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_cot_scaling
+=== worker 0: 2 cells left, 2 running
+=== worker 0 pass 3 2026-11-27 04:25:32
+--- grid: configs/strand_b/remote/b1_cot_scaling_c.yaml
+2 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_cot_scaling
+=== worker 0: 2 cells left, 2 running
+=== worker 0 pass 4 2026-11-27 04:26:39
+--- grid: configs/strand_b/remote/b1_cot_scaling_c.yaml
+2 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_cot_scaling
+=== worker 0: 2 cells left, 2 running
+=== worker 0 pass 5 2026-11-27 04:27:47
+--- grid: configs/strand_b/remote/b1_cot_scaling_c.yaml
+2 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_cot_scaling
+=== worker 0: 2 cells left, 2 running
+=== worker 0 pass 6 2026-11-27 04:28:55
+--- grid: configs/strand_b/remote/b1_cot_scaling_c.yaml
+2 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_cot_scaling
+=== worker 0: 2 cells left, 2 running
+=== worker 0 pass 7 2026-11-27 04:30:02
+--- grid: configs/strand_b/remote/b1_cot_scaling_c.yaml
+2 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_cot_scaling
+=== worker 0: 2 cells left, 2 running
+=== worker 0 pass 8 2026-11-27 04:31:09
+--- grid: configs/strand_b/remote/b1_cot_scaling_c.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_cot_scaling
+=== worker 0: 1 cells left, 1 running
+=== worker 0 pass 9 2026-11-27 04:31:17
+--- grid: configs/strand_b/remote/b1_cot_scaling_c.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_cot_scaling
+=== worker 0: 1 cells left, 1 running
+=== worker 0 pass 10 2026-11-27 04:32:25
+--- grid: configs/strand_b/remote/b1_cot_scaling_c.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_cot_scaling
+=== worker 0: 1 cells left, 1 running
+=== worker 0 pass 11 2026-11-27 04:33:33
+--- grid: configs/strand_b/remote/b1_cot_scaling_c.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_cot_scaling
+=== worker 0: 1 cells left, 1 running
+=== worker 0 pass 12 2026-11-27 04:34:40
+--- grid: configs/strand_b/remote/b1_cot_scaling_c.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_cot_scaling
+=== worker 0: 1 cells left, 1 running
+=== worker 0 pass 13 2026-11-27 04:35:49
+--- grid: configs/strand_b/remote/b1_cot_scaling_c.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_cot_scaling
+=== worker 0: 1 cells left, 1 running
+=== worker 0 pass 14 2026-11-27 04:37:00
+--- grid: configs/strand_b/remote/b1_cot_scaling_c.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_cot_scaling
+=== worker 0: 1 cells left, 1 running
+=== worker 0 pass 15 2026-11-27 04:38:11
+--- grid: configs/strand_b/remote/b1_cot_scaling_c.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_cot_scaling
+=== worker 0: 1 cells left, 1 running
+=== worker 0 pass 16 2026-11-27 04:39:19
+--- grid: configs/strand_b/remote/b1_cot_scaling_c.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_cot_scaling
+=== worker 0: 1 cells left, 1 running
+=== worker 0 pass 17 2026-11-27 04:40:28
+--- grid: configs/strand_b/remote/b1_cot_scaling_c.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_cot_scaling
+=== worker 0: 1 cells left, 1 running
+=== worker 0 pass 18 2026-11-27 04:41:36
+--- grid: configs/strand_b/remote/b1_cot_scaling_c.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_cot_scaling
+=== worker 0: 1 cells left, 1 running
+=== worker 0 pass 19 2026-11-27 04:42:45
+--- grid: configs/strand_b/remote/b1_cot_scaling_c.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_cot_scaling
+=== worker 0: 1 cells left, 1 running
+=== worker 0 pass 20 2026-11-27 04:43:53
+--- grid: configs/strand_b/remote/b1_cot_scaling_c.yaml
+1 cells to run under /workspace/ttc_reasoning/runs/strand_b/b1_cot_scaling
+=== worker 0: 1 cells left, 1 running

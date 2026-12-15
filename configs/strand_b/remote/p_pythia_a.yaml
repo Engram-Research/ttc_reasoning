@@ -1,0 +1,26 @@
+# Pod a split of p_pythia.yaml (27 Nov), same cells and experiment name. Ordered so a budget cut still leaves
+# the decision-rule cells: one lr over all revisions (endpoints step0 / step143000 first), then the rest.
+experiment: p_pythia
+base:
+  group: A5
+  fmt: direct
+  k_train_max: 128
+  steps: 200000
+  stage_patience: 3000
+  lr_drop_patience: 1500
+  tokens_per_batch: 16384
+  micro_batch_tokens: 8192
+  warmup: 500
+  weight_decay: 0.0
+  eval_every: 500
+  eval_n: 256
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+  amp: bf16
+  max_tokens: 3.0e+8
+  max_time_s: 21600
+  ckpt_every_s: 1800
+  save_dtype: bf16
+  lr_tag: true
+grids:
+  - {seed: [0], pretrained: [EleutherAI/pythia-410m], lr: [1.0e-4], revision: [step0, step143000, step8000, step1000, step36000]}
+  - {seed: [0], pretrained: [EleutherAI/pythia-410m], lr: [3.0e-5], revision: [step0, step143000]}

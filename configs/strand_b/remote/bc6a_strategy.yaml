@@ -1,0 +1,23 @@
+# Small pod, Tier X, fp32. B5 (a), strategy novelty (B-C6a; strand_b_proposal.md 7.5): trained at N1, tested at
+# N1-N4 on T3 (k-hop over facts learned from fact documents) and T4 (counterfactual state machine, rules in
+# context). N2 = 1.5x / 2x the longest trained length; N3 = held-out adjacent symbol / relation pairs; N4 =
+# backward queries (find the start), absent from every training trace. Arms D, CoT, CoT-echo; L8 d128; RoPE
+# and NoPE (the decision rule needs both); 3 seeds. Positive control: 5% backward queries in training (seed 0,
+# RoPE). Not run: D-int, the looped arm (test-time loop scaling) and W-TTC.
+# Rule (a): H_A is falsified if CoT retention minus D retention at N4 > 0, 95% CI excluding 0, under both PEs.
+experiment: bc6a_strategy
+trainer: extrap
+base:
+  n_layers: 8
+  d_model: 128
+  n_heads: 2
+  k_train_max: 32
+  steps: 80000
+  stage_patience: 6000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  max_time_s: 14400  # 4 h guard per cell
+grids:
+  - {seed: [0, 1, 2], task: [T4, T3], fmt: [direct, cot, cot_echo], pos: [rope, nope]}
+  - {seed: [0], task: [T4, T3], fmt: [direct, cot, cot_echo], pos: [rope], control_frac: [0.05]}

@@ -1,0 +1,19 @@
+# Remote (p-cont-s1, 28 Nov 07:00), Tier X, fp32: E1 trimmed to L8 (RoPE and NoPE), seeds 0 and 1, moved off the local
+# Mac (idle GPU budget at the end of the run). Seed 2 stays local (configs/strand_b/b1_shapes_l8.yaml). Same experiment name.
+experiment: b1_shapes
+base:
+  group: A5
+  fmt: direct
+  d_model: 128
+  k_train_max: 128
+  steps: 80000
+  stage_patience: 6000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+grids:
+  - {seed: [0, 1], n_layers: [8], pos: [rope, nope], n_heads: [1], head_dim: [128]}
+  - {seed: [0, 1], n_layers: [8], pos: [rope, nope], n_heads: [2], head_dim: [32, 64, 128]}
+  - {seed: [0, 1], n_layers: [8], pos: [rope, nope], n_heads: [4], head_dim: [32, 64]}
+  - {seed: [0, 1], n_layers: [8], pos: [rope, nope], n_heads: [8], head_dim: [16]}

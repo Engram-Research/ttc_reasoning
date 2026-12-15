@@ -1,0 +1,15 @@
+# Local (MPS), Tier X, fp32 (plan 28 Nov, experiments_plan.md E6). Two D-int controls.
+# (a) Schedule: our removal grows x1.5 per advance; Deng et al. remove a fixed number of steps per epoch.
+#     The b1_dint failures happen at jumps of 1-3 steps, so a linear schedule (+1 step per advance) tests
+#     whether the geometric schedule is the cause. A5, L4 / L8, RoPE, parents from b1_main.
+# (b) Z60 positive control: D-int was never run on the solvable group, where direct already reaches
+#     64 - >= 128. If D-int also fails there, the recipe, not the group, is what fails on A5.
+experiment: b1_dint_controls
+trainer: dint
+base:
+  k_train_max: 128
+  steps: 80000
+  parent_experiment: b1_main
+grids:
+  - {seed: [0, 1, 2], group: [A5], n_layers: [4, 8], pos: [rope], removal_step: [1]}
+  - {seed: [0, 1, 2], group: [Z60], n_layers: [4, 8], pos: [rope]}

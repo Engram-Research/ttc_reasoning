@@ -1,0 +1,999 @@
+family,name,finished,seed,hardware,hardware_path,torch,basis,evidence
+b1_aspect,A5_direct_L32_d64_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker1.log
+b1_aspect,A5_direct_L32_d64_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker2.log
+b1_aspect,A5_direct_L32_d64_rope_k128_s2,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker0.log
+b1_aspect,A5_direct_L4_d256_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker0.log
+b1_aspect,A5_direct_L4_d256_rope_k128_s2,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker3.log
+b1_aspect,A5_direct_L64_d64_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker3.log
+b1_aspect,A5_direct_L64_d64_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker1.log
+b1_aspect,A5_direct_L64_d64_rope_k128_s2,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker2.log
+b1_cap512_s4,S4_direct_L16_d128_rope_k512_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_b_e1_worker0.log
+b1_cap512_s4,S4_direct_L16_d128_rope_k512_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_b_e1_worker2.log
+b1_cap512_s4,S4_direct_L16_d128_rope_k512_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_b_e1_worker4.log
+b1_cap512_s4,S4_direct_L8_d128_rope_k512_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_b_e1_worker1.log
+b1_cap512_s4,S4_direct_L8_d128_rope_k512_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_b_e1_worker3.log
+b1_cap512_s4,S4_direct_L8_d128_rope_k512_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_b_e1_worker3.log
+b1_cot_scaling,A5_cot_L2_d128_rope_k2048_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_a_worker0.log
+b1_cot_scaling,A5_cot_L2_d128_rope_k2048_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_a_worker3.log
+b1_cot_scaling,A5_cot_L2_d128_rope_k2048_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_a_worker1.log
+b1_cot_scaling,A5_cot_L4_d128_rope_k2048_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_a_worker1.log
+b1_cot_scaling,A5_cot_L4_d128_rope_k2048_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_a_worker0.log
+b1_cot_scaling,A5_cot_L4_d128_rope_k2048_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_a_worker0.log
+b1_cot_scaling,A5_cot_L8_d128_rope_k2048_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_a_worker2.log
+b1_cot_scaling,A5_cot_L8_d128_rope_k2048_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_a_worker3.log
+b1_cot_scaling,A5_cot_L8_d128_rope_k2048_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_a_worker0.log
+b1_cot_scaling,A5_cot_echo_L2_d128_rope_k2048_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_b_worker0.log
+b1_cot_scaling,A5_cot_echo_L2_d128_rope_k2048_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_b_worker3.log
+b1_cot_scaling,A5_cot_echo_L2_d128_rope_k2048_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_c_worker0.log
+b1_cot_scaling,A5_cot_echo_L4_d128_rope_k2048_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_b_worker1.log
+b1_cot_scaling,A5_cot_echo_L4_d128_rope_k2048_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_b_worker3.log
+b1_cot_scaling,A5_cot_echo_L4_d128_rope_k2048_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_c_worker1.log
+b1_cot_scaling,A5_cot_echo_L8_d128_rope_k2048_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_b_worker2.log
+b1_cot_scaling,A5_cot_echo_L8_d128_rope_k2048_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_b_worker0.log
+b1_cot_scaling,A5_cot_echo_L8_d128_rope_k2048_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_c_worker2.log
+b1_cot_scaling_cont,A5_cot_echo_L8_d128_rope_k2048_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker0.log
+b1_cot_scaling_cont,A5_cot_echo_L8_d128_rope_k2048_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker1.log
+b1_cot_scaling_nope,A5_cot_L2_d128_nope_k2048_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_nope_worker0.log
+b1_cot_scaling_nope,A5_cot_L2_d128_nope_k2048_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_nope_worker0.log
+b1_cot_scaling_nope,A5_cot_L2_d128_nope_k2048_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,inferred,family ran only on the RTX PRO 6000 pods; worker log overwritten
+b1_cot_scaling_nope,A5_cot_L4_d128_nope_k2048_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_nope_worker1.log
+b1_cot_scaling_nope,A5_cot_L4_d128_nope_k2048_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_nope_worker0.log
+b1_cot_scaling_nope,A5_cot_L4_d128_nope_k2048_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,inferred,family ran only on the RTX PRO 6000 pods; worker log overwritten
+b1_cot_uncensored,A5_cot_L4_d128_rope_k512_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker0.log
+b1_cot_uncensored,A5_cot_L4_d128_rope_k512_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker3.log
+b1_cot_uncensored,A5_cot_L4_d128_rope_k512_s2,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker0.log
+b1_cot_uncensored,A5_cot_L8_d128_rope_k512_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker1.log
+b1_cot_uncensored,A5_cot_L8_d128_rope_k512_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker2.log
+b1_cot_uncensored,A5_cot_L8_d128_rope_k512_s2,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker3.log
+b1_dense,A5_dense_L16_d128_rope_k256_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_a_worker3.log
+b1_dense,A5_dense_L16_d128_rope_k256_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_a_worker0.log
+b1_dense,A5_dense_L16_d128_rope_k256_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_a_worker0.log
+b1_dense,A5_dense_L16_d512_rope_k256_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_a_worker3.log
+b1_dense,A5_dense_L16_d512_rope_k256_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker3.log
+b1_dense,A5_dense_L16_d512_rope_k256_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker0.log
+b1_dense,A5_dense_L2_d128_rope_k256_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_a_worker2.log
+b1_dense,A5_dense_L2_d128_rope_k256_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_a_worker3.log
+b1_dense,A5_dense_L2_d128_rope_k256_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_a_worker3.log
+b1_dense,A5_dense_L2_d512_rope_k256_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_a_worker2.log
+b1_dense,A5_dense_L2_d512_rope_k256_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker2.log
+b1_dense,A5_dense_L2_d512_rope_k256_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker3.log
+b1_dense,A5_dense_L4_d128_rope_k256_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_a_worker2.log
+b1_dense,A5_dense_L4_d128_rope_k256_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_a_worker3.log
+b1_dense,A5_dense_L4_d128_rope_k256_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_a_worker3.log
+b1_dense,A5_dense_L4_d512_nope_k256_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_a_worker0.log
+b1_dense,A5_dense_L4_d512_nope_k256_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker3.log
+b1_dense,A5_dense_L4_d512_nope_k256_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker1.log
+b1_dense,A5_dense_L4_d512_rope_k256_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_a_worker3.log
+b1_dense,A5_dense_L4_d512_rope_k256_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker3.log
+b1_dense,A5_dense_L4_d512_rope_k256_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker3.log
+b1_dense,A5_dense_L8_d128_rope_k256_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_a_worker2.log
+b1_dense,A5_dense_L8_d128_rope_k256_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_a_worker3.log
+b1_dense,A5_dense_L8_d128_rope_k256_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_a_worker3.log
+b1_dense,A5_dense_L8_d512_nope_k256_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_a_worker0.log
+b1_dense,A5_dense_L8_d512_nope_k256_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker2.log
+b1_dense,A5_dense_L8_d512_nope_k256_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker3.log
+b1_dense,A5_dense_L8_d512_rope_k256_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_a_worker2.log
+b1_dense,A5_dense_L8_d512_rope_k256_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker2.log
+b1_dense,A5_dense_L8_d512_rope_k256_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker1.log
+b1_dense,A5_direct_L2_d512_rope_k256_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_a_worker2.log
+b1_dense,A5_direct_L2_d512_rope_k256_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker2.log
+b1_dense,A5_direct_L2_d512_rope_k256_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker3.log
+b1_dense,A5_direct_L4_d512_nope_k256_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_a_worker2.log
+b1_dense,A5_direct_L4_d512_nope_k256_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker1.log
+b1_dense,A5_direct_L4_d512_nope_k256_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker1.log
+b1_dense,A5_direct_L4_d512_rope_k256_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_a_worker0.log
+b1_dense,A5_direct_L4_d512_rope_k256_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker2.log
+b1_dense,A5_direct_L4_d512_rope_k256_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker3.log
+b1_dense,A5_direct_L8_d512_nope_k256_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_a_worker2.log
+b1_dense,A5_direct_L8_d512_nope_k256_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker0.log
+b1_dense,A5_direct_L8_d512_nope_k256_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,inferred,"family ran only on the RTX PRO 6000 pods (queue_cot_scaling_a, queue_pcont1_tail)"
+b1_dense,A5_direct_L8_d512_rope_k256_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_a_worker2.log
+b1_dense,A5_direct_L8_d512_rope_k256_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker2.log
+b1_dense,A5_direct_L8_d512_rope_k256_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker2.log
+b1_depth,A5_direct_L20_d128_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker0.log
+b1_depth,A5_direct_L20_d128_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker3.log
+b1_depth,A5_direct_L20_d128_rope_k128_s2,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker0.log
+b1_depth,A5_direct_L24_d128_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker1.log
+b1_depth,A5_direct_L24_d128_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker2.log
+b1_depth,A5_direct_L24_d128_rope_k128_s2,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker2.log
+b1_depth_form,A5_direct_L16_d128_rope_k512_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_depth_form_w0.log
+b1_depth_form,A5_direct_L16_d128_rope_k512_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_b_x_worker0.log
+b1_depth_form,A5_direct_L24_d128_rope_k512_s0,True,0,RTX PRO 6000 (RunPod),M4 Pro (local) from step 0 → RTX PRO 6000 (RunPod) from step 90000,2.15.0 / 2.15.0+cu132,log,started: logs/local_fill_w0.log; resumed at step 87000: logs/local_depth_form_resume_L24.log; resumed at step 90000: logs/l24_s0_moved.log; resumed at step 90000: logs/move_s0_to_pe3.log
+b1_depth_form,A5_direct_L24_d128_rope_k512_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_b_x_worker1.log
+b1_depth_form,A5_direct_L24_d128_rope_k512_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b1_depth_form,A5_direct_L24_d128_rope_k512_s3,True,3,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b1_depth_form,A5_direct_L32_d128_rope_k512_s0,True,0,RTX PRO 6000 (RunPod),M4 Pro (local) from step 0 → RTX PRO 6000 (RunPod) from step 179000,2.15.0 / 2.15.0+cu132,log,started: logs/local_depth_form_w1.log; resumed at step 179000: logs/local_depth_form_resume_L32.log; resumed at step 179000: logs/l32_s0_moved.log; resumed at step 179000: logs/move_s0_to_pe3.log
+b1_depth_form,A5_direct_L32_d128_rope_k512_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_a_x_worker1.log; resumed at step 221000: logs/l32_s1_moved.log
+b1_depth_form,A5_direct_L32_d128_rope_k512_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b1_depth_form,A5_direct_L8_d128_rope_k512_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_fill_w0.log
+b1_depth_form,A5_direct_L8_d128_rope_k512_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_a_x_worker0.log
+b1_dint,A5_dint_L4_d128_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_dint.log
+b1_dint,A5_dint_L4_d128_nope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_dint.log
+b1_dint,A5_dint_L4_d128_nope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_dint.log
+b1_dint,A5_dint_L4_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_dint.log
+b1_dint,A5_dint_L4_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_dint.log
+b1_dint,A5_dint_L4_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_dint.log
+b1_dint,A5_dint_L6_d128_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_dint.log
+b1_dint,A5_dint_L6_d128_nope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_dint.log
+b1_dint,A5_dint_L6_d128_nope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_dint.log
+b1_dint,A5_dint_L6_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_dint.log
+b1_dint,A5_dint_L6_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_dint.log
+b1_dint,A5_dint_L6_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_dint.log
+b1_dint,A5_dint_L8_d128_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_dint.log
+b1_dint,A5_dint_L8_d128_nope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_dint.log
+b1_dint,A5_dint_L8_d128_nope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_dint.log
+b1_dint,A5_dint_L8_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_dint.log
+b1_dint,A5_dint_L8_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_dint.log
+b1_dint,A5_dint_L8_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_dint.log
+b1_dint_controls,A5_dint_L4_d128_rope_k128_s0_lin1,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_dint_controls_w0.log
+b1_dint_controls,A5_dint_L4_d128_rope_k128_s1_lin1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_dint_controls_w0.log
+b1_dint_controls,A5_dint_L4_d128_rope_k128_s2_lin1,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_dint_controls_w1.log
+b1_dint_controls,A5_dint_L8_d128_rope_k128_s0_lin1,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_dint_controls_w1.log
+b1_dint_controls,A5_dint_L8_d128_rope_k128_s1_lin1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_dint_controls_w0.log
+b1_dint_controls,A5_dint_L8_d128_rope_k128_s2_lin1,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_dint_controls_w1.log
+b1_dint_controls,Z60_dint_L4_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_dint_controls_w0.log
+b1_dint_controls,Z60_dint_L4_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_dint_controls_w1.log
+b1_dint_controls,Z60_dint_L4_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_dint_controls_w0.log
+b1_dint_controls,Z60_dint_L8_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_dint_controls_w1.log
+b1_dint_controls,Z60_dint_L8_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_dint_controls_w1.log
+b1_dint_controls,Z60_dint_L8_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_dint_controls_w0.log
+b1_groups,PSL27_cot_L4_d128_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker0.log
+b1_groups,PSL27_cot_L4_d128_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker1.log
+b1_groups,PSL27_cot_L4_d128_rope_k128_s2,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker0.log
+b1_groups,PSL27_cot_L8_d128_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker2.log
+b1_groups,PSL27_cot_L8_d128_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker1.log
+b1_groups,PSL27_cot_L8_d128_rope_k128_s2,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker0.log
+b1_groups,PSL27_cot_echo_L4_d128_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker0.log
+b1_groups,PSL27_cot_echo_L4_d128_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker3.log
+b1_groups,PSL27_cot_echo_L4_d128_rope_k128_s2,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker1.log
+b1_groups,PSL27_cot_echo_L8_d128_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker2.log
+b1_groups,PSL27_cot_echo_L8_d128_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker0.log
+b1_groups,PSL27_cot_echo_L8_d128_rope_k128_s2,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker2.log
+b1_groups,PSL27_direct_L16_d128_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker1.log
+b1_groups,PSL27_direct_L16_d128_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker2.log
+b1_groups,PSL27_direct_L16_d128_rope_k128_s2,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker3.log
+b1_groups,PSL27_direct_L16_d64_h2x32_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker0.log
+b1_groups,PSL27_direct_L16_d64_h2x32_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker1.log
+b1_groups,PSL27_direct_L16_d64_h2x32_rope_k128_s2,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker0.log
+b1_groups,PSL27_direct_L2_d128_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker0.log
+b1_groups,PSL27_direct_L2_d128_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker2.log
+b1_groups,PSL27_direct_L2_d128_rope_k128_s2,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker0.log
+b1_groups,PSL27_direct_L2_d64_h2x32_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker0.log
+b1_groups,PSL27_direct_L2_d64_h2x32_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker2.log
+b1_groups,PSL27_direct_L2_d64_h2x32_rope_k128_s2,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker0.log
+b1_groups,PSL27_direct_L4_d128_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker2.log
+b1_groups,PSL27_direct_L4_d128_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker1.log
+b1_groups,PSL27_direct_L4_d128_rope_k128_s2,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker0.log
+b1_groups,PSL27_direct_L4_d64_h2x32_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker0.log
+b1_groups,PSL27_direct_L4_d64_h2x32_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker2.log
+b1_groups,PSL27_direct_L4_d64_h2x32_rope_k128_s2,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker2.log
+b1_groups,PSL27_direct_L8_d128_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker2.log
+b1_groups,PSL27_direct_L8_d128_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker0.log
+b1_groups,PSL27_direct_L8_d128_rope_k128_s2,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker2.log
+b1_groups,PSL27_direct_L8_d64_h2x32_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker0.log
+b1_groups,PSL27_direct_L8_d64_h2x32_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker2.log
+b1_groups,PSL27_direct_L8_d64_h2x32_rope_k128_s2,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker3.log
+b1_groups,S4_cot_L4_d128_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker2.log
+b1_groups,S4_cot_L4_d128_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker3.log
+b1_groups,S4_cot_L4_d128_rope_k128_s2,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker0.log
+b1_groups,S4_cot_L8_d128_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker0.log
+b1_groups,S4_cot_L8_d128_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker1.log
+b1_groups,S4_cot_L8_d128_rope_k128_s2,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker2.log
+b1_groups,S4_cot_echo_L4_d128_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker2.log
+b1_groups,S4_cot_echo_L4_d128_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker3.log
+b1_groups,S4_cot_echo_L4_d128_rope_k128_s2,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker1.log
+b1_groups,S4_cot_echo_L8_d128_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker3.log
+b1_groups,S4_cot_echo_L8_d128_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker0.log
+b1_groups,S4_cot_echo_L8_d128_rope_k128_s2,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker2.log
+b1_groups,S4_direct_L16_d128_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker3.log
+b1_groups,S4_direct_L16_d128_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker3.log
+b1_groups,S4_direct_L16_d128_rope_k128_s2,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker1.log
+b1_groups,S4_direct_L16_d64_h2x32_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker1.log
+b1_groups,S4_direct_L16_d64_h2x32_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker1.log
+b1_groups,S4_direct_L16_d64_h2x32_rope_k128_s2,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker3.log
+b1_groups,S4_direct_L2_d128_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker2.log
+b1_groups,S4_direct_L2_d128_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker3.log
+b1_groups,S4_direct_L2_d128_rope_k128_s2,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker1.log
+b1_groups,S4_direct_L2_d64_h2x32_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker2.log
+b1_groups,S4_direct_L2_d64_h2x32_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker3.log
+b1_groups,S4_direct_L2_d64_h2x32_rope_k128_s2,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker1.log
+b1_groups,S4_direct_L4_d128_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker1.log
+b1_groups,S4_direct_L4_d128_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker3.log
+b1_groups,S4_direct_L4_d128_rope_k128_s2,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker0.log
+b1_groups,S4_direct_L4_d64_h2x32_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker2.log
+b1_groups,S4_direct_L4_d64_h2x32_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker0.log
+b1_groups,S4_direct_L4_d64_h2x32_rope_k128_s2,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker1.log
+b1_groups,S4_direct_L8_d128_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker2.log
+b1_groups,S4_direct_L8_d128_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker0.log
+b1_groups,S4_direct_L8_d128_rope_k128_s2,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker0.log
+b1_groups,S4_direct_L8_d64_h2x32_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker0.log
+b1_groups,S4_direct_L8_d64_h2x32_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker3.log
+b1_groups,S4_direct_L8_d64_h2x32_rope_k128_s2,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker1.log
+b1_groups_a5,A5_direct_L16_d128_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_b_worker0.log
+b1_groups_a5,A5_direct_L16_d128_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_b_worker0.log
+b1_groups_a5,A5_direct_L16_d128_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/groups_extra_w1.log
+b1_groups_a5,A5_direct_L16_d64_h2x32_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_b_worker0.log
+b1_groups_a5,A5_direct_L16_d64_h2x32_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/groups_extra_w0.log
+b1_groups_a5,A5_direct_L16_d64_h2x32_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_b_worker2.log
+b1_groups_a5,A5_direct_L2_d128_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_b_worker0.log
+b1_groups_a5,A5_direct_L2_d128_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/groups_extra_w1.log
+b1_groups_a5,A5_direct_L2_d128_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/groups_extra_w1.log
+b1_groups_a5,A5_direct_L2_d64_h2x32_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_b_worker0.log
+b1_groups_a5,A5_direct_L2_d64_h2x32_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_b_worker0.log
+b1_groups_a5,A5_direct_L2_d64_h2x32_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_b_worker2.log
+b1_groups_a5,A5_direct_L4_d128_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_b_worker0.log
+b1_groups_a5,A5_direct_L4_d128_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/groups_extra_w1.log
+b1_groups_a5,A5_direct_L4_d128_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/groups_extra_w1.log
+b1_groups_a5,A5_direct_L4_d64_h2x32_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_b_worker0.log
+b1_groups_a5,A5_direct_L4_d64_h2x32_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_b_worker0.log
+b1_groups_a5,A5_direct_L4_d64_h2x32_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_b_worker2.log
+b1_groups_a5,A5_direct_L8_d64_h2x32_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_b_worker0.log
+b1_groups_a5,A5_direct_L8_d64_h2x32_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_b_worker2.log
+b1_groups_a5,A5_direct_L8_d64_h2x32_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/groups_extra_w1.log
+b1_groups_dint,PSL27_dint_L8_d128_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker3.log
+b1_groups_dint,PSL27_dint_L8_d128_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker0.log
+b1_groups_dint,PSL27_dint_L8_d128_rope_k128_s2,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker3.log
+b1_groups_dint,S4_dint_L8_d128_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker0.log
+b1_groups_dint,S4_dint_L8_d128_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker3.log
+b1_groups_dint,S4_dint_L8_d128_rope_k128_s2,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker1.log
+b1_heads,A5_direct_L8_d128_h4x64_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_heads.log
+b1_heads,A5_direct_L8_d128_h4x64_nope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_heads.log
+b1_heads,A5_direct_L8_d128_h4x64_nope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_heads.log
+b1_heads,A5_direct_L8_d128_h4x64_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_heads.log
+b1_heads,A5_direct_L8_d128_h4x64_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_heads.log
+b1_heads,A5_direct_L8_d128_h4x64_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_heads.log
+b1_heads,A5_direct_L8_d128_h8x16_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_heads.log
+b1_heads,A5_direct_L8_d128_h8x16_nope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_heads.log
+b1_heads,A5_direct_L8_d128_h8x16_nope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_heads.log
+b1_heads,A5_direct_L8_d128_h8x16_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_heads.log
+b1_heads,A5_direct_L8_d128_h8x16_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_heads.log
+b1_heads,A5_direct_L8_d128_h8x16_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_heads.log
+b1_heads,A5_direct_L8_d128_h8x64_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_heads.log
+b1_heads,A5_direct_L8_d128_h8x64_nope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_heads.log
+b1_heads,A5_direct_L8_d128_h8x64_nope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_heads.log
+b1_heads,A5_direct_L8_d128_h8x64_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_heads.log
+b1_heads,A5_direct_L8_d128_h8x64_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_heads.log
+b1_heads,A5_direct_L8_d128_h8x64_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_heads.log
+b1_loop,A5_direct_L16_u1_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_loop.log
+b1_loop,A5_direct_L16_u1_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_loop.log
+b1_loop,A5_direct_L16_u1_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_loop.log
+b1_loop,A5_direct_L16_u1rr_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_loop.log
+b1_loop,A5_direct_L16_u1rr_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_loop.log
+b1_loop,A5_direct_L16_u1rr_d128_rope_k128_s2,True,2,RTX 5090 (RunPod),RTX 5090 (RunPod),"2.15.0+cu132 (recorded in env.jsonl for the b2_d64_heads and b3 runs; assumed for the earlier ones: same setup.sh, output not kept)",log,started: logs/queue_small_extra_worker2.log
+b1_loop,A5_direct_L32_u1_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_loop.log
+b1_loop,A5_direct_L32_u1_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_loop.log
+b1_loop,A5_direct_L32_u1_d128_rope_k128_s2,True,2,RTX 5090 (RunPod),RTX 5090 (RunPod),"2.15.0+cu132 (recorded in env.jsonl for the b2_d64_heads and b3 runs; assumed for the earlier ones: same setup.sh, output not kept)",log,"started: logs/queue_small_extra_worker0.log; abandoned from-scratch attempt(s), metrics.jsonl does not match: M4 Pro (local) (started: strand_b/b1_loop.log)"
+b1_loop,A5_direct_L8_u1_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_loop.log
+b1_loop,A5_direct_L8_u1_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_loop.log
+b1_loop,A5_direct_L8_u1_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_loop.log
+b1_loop,A5_direct_L8_u2_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_loop.log
+b1_loop,A5_direct_L8_u2_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_loop.log
+b1_loop,A5_direct_L8_u2_d128_rope_k128_s2,True,2,RTX 5090 (RunPod),RTX 5090 (RunPod),"2.15.0+cu132 (recorded in env.jsonl for the b2_d64_heads and b3 runs; assumed for the earlier ones: same setup.sh, output not kept)",log,started: logs/queue_small_extra_worker1.log
+b1_main,A5_cot_L4_d128_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_cot_L4_d128_nope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_cot_L4_d128_nope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_cot_L4_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_cot_L4_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log; started: strand_b/b1_main.log
+b1_main,A5_cot_L4_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_cot_L6_d128_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_cot_L6_d128_nope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_cot_L6_d128_nope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_cot_L6_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_cot_L6_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_cot_L6_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_cot_L8_d128_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_cot_L8_d128_nope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_cot_L8_d128_nope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_cot_L8_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_cot_L8_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_cot_L8_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_cot_echo_L4_d128_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_cot_echo_L4_d128_nope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_cot_echo_L4_d128_nope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_cot_echo_L4_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_cot_echo_L4_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_cot_echo_L4_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_cot_echo_L6_d128_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_cot_echo_L6_d128_nope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_cot_echo_L6_d128_nope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_cot_echo_L6_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_cot_echo_L6_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_cot_echo_L6_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_cot_echo_L8_d128_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_cot_echo_L8_d128_nope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_cot_echo_L8_d128_nope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_cot_echo_L8_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_cot_echo_L8_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_cot_echo_L8_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_direct_L2_d128_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_direct_L2_d128_nope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_direct_L2_d128_nope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_direct_L2_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_direct_L2_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_direct_L2_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_direct_L4_d128_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_direct_L4_d128_nope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_direct_L4_d128_nope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_direct_L4_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_direct_L4_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_direct_L4_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_direct_L6_d128_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_direct_L6_d128_nope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_direct_L6_d128_nope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_direct_L6_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_direct_L6_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_direct_L6_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_direct_L8_d128_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_direct_L8_d128_nope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_direct_L8_d128_nope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_direct_L8_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_direct_L8_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_direct_L8_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_filler_L2_d128_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_filler_L2_d128_nope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_filler_L2_d128_nope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_filler_L2_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_filler_L2_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_filler_L2_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_filler_L4_d128_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_filler_L4_d128_nope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_filler_L4_d128_nope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_filler_L4_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_filler_L4_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_filler_L4_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_filler_L6_d128_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_filler_L6_d128_nope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_filler_L6_d128_nope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_filler_L6_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_filler_L6_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_filler_L6_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_filler_L8_d128_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_filler_L8_d128_nope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_filler_L8_d128_nope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_filler_L8_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_filler_L8_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,A5_filler_L8_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_L4_d128_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_L4_d128_nope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_L4_d128_nope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_L4_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_L4_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_L4_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_L6_d128_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_L6_d128_nope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_L6_d128_nope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_L6_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_L6_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_L6_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_L8_d128_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_L8_d128_nope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_L8_d128_nope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_L8_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_L8_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_L8_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_echo_L4_d128_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_echo_L4_d128_nope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_echo_L4_d128_nope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_echo_L4_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_echo_L4_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_echo_L4_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_echo_L6_d128_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_echo_L6_d128_nope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_echo_L6_d128_nope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_echo_L6_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_echo_L6_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_echo_L6_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_echo_L8_d128_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_echo_L8_d128_nope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_echo_L8_d128_nope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_echo_L8_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_echo_L8_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_cot_echo_L8_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_direct_L2_d128_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_direct_L2_d128_nope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_direct_L2_d128_nope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_direct_L2_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_direct_L2_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_direct_L2_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_direct_L4_d128_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_direct_L4_d128_nope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_direct_L4_d128_nope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_direct_L4_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_direct_L4_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_direct_L4_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_direct_L6_d128_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_direct_L6_d128_nope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_direct_L6_d128_nope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_direct_L6_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_direct_L6_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_direct_L6_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_direct_L8_d128_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_direct_L8_d128_nope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_direct_L8_d128_nope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_direct_L8_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_direct_L8_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_direct_L8_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_filler_L2_d128_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_filler_L2_d128_nope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_filler_L2_d128_nope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_filler_L2_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_filler_L2_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_filler_L2_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_filler_L4_d128_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_filler_L4_d128_nope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_filler_L4_d128_nope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_filler_L4_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_filler_L4_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_filler_L4_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_filler_L6_d128_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_filler_L6_d128_nope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_filler_L6_d128_nope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_filler_L6_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_filler_L6_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_filler_L6_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_filler_L8_d128_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_filler_L8_d128_nope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_filler_L8_d128_nope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_filler_L8_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_filler_L8_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_main,Z60_filler_L8_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_main.log
+b1_opsize,A5_direct_L8_d64_h2x32_ff16_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker1.log
+b1_opsize,A5_direct_L8_d64_h2x32_ff16_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker1.log
+b1_opsize,A5_direct_L8_d64_h2x32_ff16_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker1.log
+b1_opsize,A5_direct_L8_d64_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker1.log
+b1_opsize,A5_direct_L8_d64_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker1.log
+b1_opsize,A5_direct_L8_d64_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker0.log
+b1_opsize,PSL27_direct_L8_d64_h2x32_ff16_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker0.log
+b1_opsize,PSL27_direct_L8_d64_h2x32_ff16_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker1.log
+b1_opsize,PSL27_direct_L8_d64_h2x32_ff16_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker0.log
+b1_opsize,PSL27_direct_L8_d64_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker0.log
+b1_opsize,PSL27_direct_L8_d64_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker1.log
+b1_opsize,PSL27_direct_L8_d64_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker0.log
+b1_opsize,S4_direct_L8_d64_h2x32_ff16_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker0.log
+b1_opsize,S4_direct_L8_d64_h2x32_ff16_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker0.log
+b1_opsize,S4_direct_L8_d64_h2x32_ff16_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker0.log
+b1_opsize,S4_direct_L8_d64_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker0.log
+b1_opsize,S4_direct_L8_d64_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker1.log
+b1_opsize,S4_direct_L8_d64_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker0.log
+b1_opsize,S5_direct_L16_d128_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker0.log
+b1_opsize,S5_direct_L16_d128_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker1.log
+b1_opsize,S5_direct_L16_d128_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker1.log
+b1_opsize,S5_direct_L2_d128_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker1.log
+b1_opsize,S5_direct_L2_d128_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker1.log
+b1_opsize,S5_direct_L2_d128_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker1.log
+b1_opsize,S5_direct_L4_d128_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker0.log
+b1_opsize,S5_direct_L4_d128_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker0.log
+b1_opsize,S5_direct_L4_d128_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker1.log
+b1_opsize,S5_direct_L8_d128_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker1.log
+b1_opsize,S5_direct_L8_d128_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker0.log
+b1_opsize,S5_direct_L8_d128_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker0.log
+b1_opsize,S5_direct_L8_d64_h2x32_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker1.log
+b1_opsize,S5_direct_L8_d64_h2x32_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker0.log
+b1_opsize,S5_direct_L8_d64_h2x32_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker0.log
+b1_patience4,A5_direct_L16_d128_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e5_worker0.log
+b1_patience4,A5_direct_L16_d128_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker0.log
+b1_patience4,A5_direct_L16_d128_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e5_worker1.log
+b1_patience4,A5_direct_L24_d128_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e5_worker2.log
+b1_patience4,A5_direct_L24_d128_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/e5_l24_w0.log
+b1_patience4,A5_direct_L24_d128_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/e5_l24_w1.log
+b1_patience4,A5_direct_L8_d128_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e5_worker0.log
+b1_patience4,A5_direct_L8_d128_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e5_worker0.log
+b1_patience4,A5_direct_L8_d128_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e2_worker1.log
+b1_patience4,PSL27_direct_L16_d128_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e5_worker1.log
+b1_patience4,PSL27_direct_L16_d128_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_freed_e4b_worker2.log
+b1_patience4,PSL27_direct_L16_d128_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_freed_e4b_worker1.log
+b1_patience4,PSL27_direct_L8_d128_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e5_worker0.log
+b1_patience4,PSL27_direct_L8_d128_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_freed_e4b_worker3.log
+b1_patience4,PSL27_direct_L8_d128_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_freed_e4b_worker0.log
+b1_patience4,PSL27_direct_L8_d64_h2x32_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_freed_e4b_worker1.log
+b1_patience4,PSL27_direct_L8_d64_h2x32_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_freed_e4b_worker2.log
+b1_patience4,PSL27_direct_L8_d64_h2x32_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_freed_e4b_worker0.log
+b1_patience4,S4_direct_L16_d128_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_freed_e4b_worker0.log
+b1_patience4,S4_direct_L16_d128_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_freed_e4b_worker3.log
+b1_patience4,S4_direct_L16_d128_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_freed_e4b_worker0.log
+b1_patience4,S4_direct_L8_d128_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e5_worker1.log
+b1_patience4,S4_direct_L8_d128_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_freed_e4b_worker1.log
+b1_patience4,S4_direct_L8_d128_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_freed_e4b_worker3.log
+b1_pilot,A5_cot_L2_d128_rope_k32_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_pilot.log
+b1_pilot,A5_cot_L4_d128_rope_k32_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_pilot.log
+b1_pilot,A5_direct_L2_d128_rope_k32_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_pilot.log
+b1_pilot,A5_direct_L4_d128_rope_k32_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_pilot.log
+b1_pilot,A5_filler_L2_d128_rope_k32_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_pilot.log
+b1_pilot,A5_filler_L4_d128_rope_k32_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_pilot.log
+b1_pilot,Z60_cot_L2_d128_rope_k32_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_pilot.log
+b1_pilot,Z60_cot_L4_d128_rope_k32_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_pilot.log
+b1_pilot,Z60_direct_L2_d128_rope_k32_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_pilot.log
+b1_pilot,Z60_direct_L4_d128_rope_k32_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_pilot.log
+b1_pilot,Z60_filler_L2_d128_rope_k32_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_pilot.log
+b1_pilot,Z60_filler_L4_d128_rope_k32_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_pilot.log
+b1_pilot_echo,A5_cot_echo_L2_d128_rope_k64_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_pilot_echo.log
+b1_pilot_echo,A5_cot_echo_L4_d128_rope_k64_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_pilot_echo.log
+b1_pilot_echo,Z60_cot_echo_L2_d128_rope_k64_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_pilot_echo.log
+b1_pilot_echo,Z60_cot_echo_L4_d128_rope_k64_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_pilot_echo.log
+b1_pilot_v2,A5_cot_L2_d128_rope_k64_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_pilot_v2.log
+b1_pilot_v2,A5_cot_L4_d128_rope_k64_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_pilot_v2.log
+b1_pilot_v2,A5_direct_L2_d128_rope_k64_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_pilot_v2.log
+b1_pilot_v2,A5_direct_L4_d128_rope_k64_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_pilot_v2.log
+b1_pilot_v2,Z60_cot_L2_d128_rope_k64_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_pilot_v2.log
+b1_pilot_v2,Z60_cot_L4_d128_rope_k64_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_pilot_v2.log
+b1_pilot_v2,Z60_direct_L2_d128_rope_k64_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_pilot_v2.log
+b1_pilot_v2,Z60_direct_L4_d128_rope_k64_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_pilot_v2.log
+b1_pilot_v3,A5_cot_L2_d128_rope_k64_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_pilot_v3.log
+b1_pilot_v3,A5_cot_L4_d128_rope_k64_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_pilot_v3.log
+b1_pilot_v3,A5_direct_L2_d128_rope_k64_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_pilot_v3.log
+b1_pilot_v3,A5_direct_L4_d128_rope_k64_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_pilot_v3.log
+b1_pilot_v3,Z60_cot_L2_d128_rope_k64_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_pilot_v3.log
+b1_pilot_v3,Z60_cot_L4_d128_rope_k64_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_pilot_v3.log
+b1_pilot_v3,Z60_direct_L2_d128_rope_k64_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_pilot_v3.log
+b1_pilot_v3,Z60_direct_L4_d128_rope_k64_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_pilot_v3.log
+b1_precision,A5_direct_L8_d128_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker0.log
+b1_precision,A5_direct_L8_d128_rope_k128_s0_bf16,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker1.log
+b1_precision,A5_direct_L8_d128_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker2.log
+b1_precision,A5_direct_L8_d128_rope_k128_s1_bf16,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker3.log
+b1_precision,A5_direct_L8_d128_rope_k128_s2,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker3.log
+b1_precision,A5_direct_L8_d128_rope_k128_s2_bf16,True,2,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,log,started: logs/queue_small_worker1.log
+b1_shapes,A5_direct_L8_d128_h1x128_nope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,inferred,"b1_shapes ran only on RTX PRO 6000 pods (queue_cot_scaling_b, then queue_pcont1_tail); these worker logs were overwritten by later pulls"
+b1_shapes,A5_direct_L8_d128_h1x128_nope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,inferred,"b1_shapes ran only on RTX PRO 6000 pods (queue_cot_scaling_b, then queue_pcont1_tail); these worker logs were overwritten by later pulls"
+b1_shapes,A5_direct_L8_d128_h1x128_nope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker1.log
+b1_shapes,A5_direct_L8_d128_h1x128_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_cot_scaling_b_worker3.log
+b1_shapes,A5_direct_L8_d128_h1x128_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker2.log
+b1_shapes,A5_direct_L8_d128_h1x128_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker0.log
+b1_shapes,A5_direct_L8_d128_h2x128_nope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,inferred,"b1_shapes ran only on RTX PRO 6000 pods (queue_cot_scaling_b, then queue_pcont1_tail); these worker logs were overwritten by later pulls"
+b1_shapes,A5_direct_L8_d128_h2x128_nope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker2.log
+b1_shapes,A5_direct_L8_d128_h2x128_nope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker1.log
+b1_shapes,A5_direct_L8_d128_h2x128_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,inferred,"b1_shapes ran only on RTX PRO 6000 pods (queue_cot_scaling_b, then queue_pcont1_tail); these worker logs were overwritten by later pulls"
+b1_shapes,A5_direct_L8_d128_h2x128_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker3.log
+b1_shapes,A5_direct_L8_d128_h2x128_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker2.log
+b1_shapes,A5_direct_L8_d128_h2x32_nope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,inferred,"b1_shapes ran only on RTX PRO 6000 pods (queue_cot_scaling_b, then queue_pcont1_tail); these worker logs were overwritten by later pulls"
+b1_shapes,A5_direct_L8_d128_h2x32_nope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,inferred,"b1_shapes ran only on RTX PRO 6000 pods (queue_cot_scaling_b, then queue_pcont1_tail); these worker logs were overwritten by later pulls"
+b1_shapes,A5_direct_L8_d128_h2x32_nope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker3.log
+b1_shapes,A5_direct_L8_d128_h2x32_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,inferred,"b1_shapes ran only on RTX PRO 6000 pods (queue_cot_scaling_b, then queue_pcont1_tail); these worker logs were overwritten by later pulls"
+b1_shapes,A5_direct_L8_d128_h2x32_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,inferred,"b1_shapes ran only on RTX PRO 6000 pods (queue_cot_scaling_b, then queue_pcont1_tail); these worker logs were overwritten by later pulls"
+b1_shapes,A5_direct_L8_d128_h2x32_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker3.log
+b1_shapes,A5_direct_L8_d128_h4x32_nope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker2.log
+b1_shapes,A5_direct_L8_d128_h4x32_nope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker0.log
+b1_shapes,A5_direct_L8_d128_h4x32_nope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker1.log
+b1_shapes,A5_direct_L8_d128_h4x32_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker1.log
+b1_shapes,A5_direct_L8_d128_h4x32_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,inferred,"b1_shapes ran only on RTX PRO 6000 pods (queue_cot_scaling_b, then queue_pcont1_tail); these worker logs were overwritten by later pulls"
+b1_shapes,A5_direct_L8_d128_h4x32_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker2.log
+b1_shapes,A5_direct_L8_d128_h4x64_nope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,inferred,"b1_shapes ran only on RTX PRO 6000 pods (queue_cot_scaling_b, then queue_pcont1_tail); these worker logs were overwritten by later pulls"
+b1_shapes,A5_direct_L8_d128_h4x64_nope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,inferred,"b1_shapes ran only on RTX PRO 6000 pods (queue_cot_scaling_b, then queue_pcont1_tail); these worker logs were overwritten by later pulls"
+b1_shapes,A5_direct_L8_d128_h4x64_nope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker0.log
+b1_shapes,A5_direct_L8_d128_h4x64_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,inferred,"b1_shapes ran only on RTX PRO 6000 pods (queue_cot_scaling_b, then queue_pcont1_tail); these worker logs were overwritten by later pulls"
+b1_shapes,A5_direct_L8_d128_h4x64_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker1.log
+b1_shapes,A5_direct_L8_d128_h4x64_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker3.log
+b1_shapes,A5_direct_L8_d128_h8x16_nope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker3.log
+b1_shapes,A5_direct_L8_d128_h8x16_nope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker2.log
+b1_shapes,A5_direct_L8_d128_h8x16_nope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker0.log
+b1_shapes,A5_direct_L8_d128_h8x16_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker1.log
+b1_shapes,A5_direct_L8_d128_h8x16_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker3.log
+b1_shapes,A5_direct_L8_d128_h8x16_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker2.log
+b1_shapes,A5_direct_L8_d128_nope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,inferred,"b1_shapes ran only on RTX PRO 6000 pods (queue_cot_scaling_b, then queue_pcont1_tail); these worker logs were overwritten by later pulls"
+b1_shapes,A5_direct_L8_d128_nope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker1.log
+b1_shapes,A5_direct_L8_d128_nope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker0.log
+b1_shapes,A5_direct_L8_d128_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,inferred,"b1_shapes ran only on RTX PRO 6000 pods (queue_cot_scaling_b, then queue_pcont1_tail); these worker logs were overwritten by later pulls"
+b1_shapes,A5_direct_L8_d128_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker2.log
+b1_shapes,A5_direct_L8_d128_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_pcont1_tail_worker0.log
+b1_shapes_p4,A5_direct_L8_d128_h1x128_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_a_e1_worker0.log
+b1_shapes_p4,A5_direct_L8_d128_h1x128_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_a_e1_worker0.log
+b1_shapes_p4,A5_direct_L8_d128_h1x128_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_b_e1_worker4.log
+b1_shapes_p4,A5_direct_L8_d128_h4x32_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_a_e1_worker2.log
+b1_shapes_p4,A5_direct_L8_d128_h4x32_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_a_e1_worker1.log
+b1_shapes_p4,A5_direct_L8_d128_h4x32_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_b_e1_worker3.log
+b1_shapes_p4,A5_direct_L8_d128_h8x16_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_a_e1_worker3.log
+b1_shapes_p4,A5_direct_L8_d128_h8x16_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_a_e1_worker3.log
+b1_shapes_p4,A5_direct_L8_d128_h8x16_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_b_e1_worker4.log
+b1_shapes_p4,A5_direct_L8_d128_rope_k128_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_a_e1_worker1.log
+b1_shapes_p4,A5_direct_L8_d128_rope_k128_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_a_e1_worker2.log
+b1_shapes_p4,A5_direct_L8_d128_rope_k128_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_b_e1_worker1.log
+b1_size,A5_direct_L10_d128_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_size.log
+b1_size,A5_direct_L10_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_size.log
+b1_size,A5_direct_L12_d128_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_size.log
+b1_size,A5_direct_L12_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_size.log
+b1_size,A5_direct_L12_d128_rope_k128_s1,True,1,RTX 5090 (RunPod),RTX 5090 (RunPod),"2.15.0+cu132 (recorded in env.jsonl for the b2_d64_heads and b3 runs; assumed for the earlier ones: same setup.sh, output not kept)",log,started: logs/queue_small_extra_worker3.log
+b1_size,A5_direct_L12_d128_rope_k128_s2,True,2,RTX 5090 (RunPod),RTX 5090 (RunPod),"2.15.0+cu132 (recorded in env.jsonl for the b2_d64_heads and b3 runs; assumed for the earlier ones: same setup.sh, output not kept)",log,started: logs/queue_small_extra_worker3.log
+b1_size,A5_direct_L16_d128_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_size.log
+b1_size,A5_direct_L16_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_size.log
+b1_size,A5_direct_L16_d128_rope_k128_s1,True,1,RTX 5090 (RunPod),RTX 5090 (RunPod),"2.15.0+cu132 (recorded in env.jsonl for the b2_d64_heads and b3 runs; assumed for the earlier ones: same setup.sh, output not kept)",log,started: logs/queue_small_extra_worker1.log
+b1_size,A5_direct_L16_d128_rope_k128_s2,True,2,RTX 5090 (RunPod),RTX 5090 (RunPod),"2.15.0+cu132 (recorded in env.jsonl for the b2_d64_heads and b3 runs; assumed for the earlier ones: same setup.sh, output not kept)",log,started: logs/queue_small_extra_worker1.log
+b1_size,A5_direct_L4_d256_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_size.log
+b1_size,A5_direct_L4_d256_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_size.log
+b1_size,A5_direct_L4_d64_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_size.log
+b1_size,A5_direct_L4_d64_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_size.log
+b1_size,A5_direct_L8_d256_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_size.log
+b1_size,A5_direct_L8_d64_nope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_size.log
+b1_size,A5_direct_L8_d64_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: strand_b/b1_size.log
+b2_d64_heads,PSL27_direct_L8_d64_h4x16_rope_k128_s0,True,0,RTX 5090 (RunPod),M1 Pro (local) from step 0 → M4 Pro (local) from step 1 → RTX 5090 (RunPod) from step 2,2.15.0 / 2.15.0+cu132,recorded,env.jsonl written by the trainer
+b2_d64_heads,PSL27_direct_L8_d64_h4x16_rope_k128_s1,True,1,RTX 5090 (RunPod),M1 Pro (local) from step 0 → RTX 5090 (RunPod) from step 1,2.15.0 / 2.15.0+cu132,recorded,env.jsonl written by the trainer
+b2_d64_heads,PSL27_direct_L8_d64_h4x16_rope_k128_s2,True,2,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b2_d64_heads,PSL27_direct_L8_d64_h8x8_rope_k128_s0,True,0,RTX 5090 (RunPod),M1 Pro (local) from step 0 → RTX 5090 (RunPod) from step 1,2.15.0 / 2.15.0+cu132,recorded,env.jsonl written by the trainer
+b2_d64_heads,PSL27_direct_L8_d64_h8x8_rope_k128_s1,True,1,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b2_d64_heads,PSL27_direct_L8_d64_h8x8_rope_k128_s2,True,2,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b2_d64_heads,S4_direct_L8_d64_h4x16_rope_k128_s0,True,0,RTX 5090 (RunPod),M1 Pro (local) from step 0 → RTX 5090 (RunPod) from step 1,2.15.0 / 2.15.0+cu132,recorded,env.jsonl written by the trainer
+b2_d64_heads,S4_direct_L8_d64_h4x16_rope_k128_s1,True,1,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b2_d64_heads,S4_direct_L8_d64_h4x16_rope_k128_s2,True,2,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b2_dense_p4,A5_dense_L8_d128_rope_k128_s3,True,3,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b2_dense_p4,A5_dense_L8_d128_rope_k128_s4,True,4,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b2_dense_p4,A5_dense_L8_d128_rope_k128_s5,True,5,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b2_seeds_p1,A5_direct_L8_d128_rope_k128_s3,True,3,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b2_seeds_p1,A5_direct_L8_d128_rope_k128_s4,True,4,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b2_seeds_p1,A5_direct_L8_d128_rope_k128_s5,True,5,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b2_seeds_p1,A5_direct_L8_d128_rope_k128_s6,True,6,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b2_seeds_p1,S4_direct_L8_d128_rope_k128_s3,True,3,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b2_seeds_p1,S4_direct_L8_d128_rope_k128_s4,True,4,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b2_seeds_p1,S4_direct_L8_d128_rope_k128_s5,True,5,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b2_seeds_p1,S4_direct_L8_d128_rope_k128_s6,True,6,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b2_seeds_p4,A5_direct_L8_d128_rope_k128_s3,True,3,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b2_seeds_p4,A5_direct_L8_d128_rope_k128_s4,True,4,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b2_seeds_p4,A5_direct_L8_d128_rope_k128_s5,True,5,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b2_seeds_p4,A5_direct_L8_d128_rope_k128_s6,True,6,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b2_seeds_p4,S4_direct_L8_d128_rope_k128_s3,True,3,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b2_seeds_p4,S4_direct_L8_d128_rope_k128_s4,True,4,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b2_seeds_p4,S4_direct_L8_d128_rope_k128_s5,True,5,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b2_seeds_p4,S4_direct_L8_d128_rope_k128_s6,True,6,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_both,A5_both_L4_d128_rope_k128_s0,True,0,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_both,A5_both_L4_d128_rope_k128_s1,True,1,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_both,A5_both_L4_d128_rope_k128_s2,True,2,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_both,A5_both_L8_d128_rope_k128_s0,True,0,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_both,A5_both_L8_d128_rope_k128_s1,True,1,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_both,A5_both_L8_d128_rope_k128_s2,True,2,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_both_p4,A5_both_L8_d128_rope_k128_s0,True,0,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_both_p4,A5_both_L8_d128_rope_k128_s1,True,1,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_both_p4,A5_both_L8_d128_rope_k128_s2,True,2,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_d64_heads,A5_direct_L8_d64_h2x32_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_d64_heads,A5_direct_L8_d64_h2x32_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_d64_heads,A5_direct_L8_d64_h2x32_rope_k128_s2,True,2,M1 Pro (local),RTX 4090 (RunPod) from step 0 → M1 Pro (local) from step 1,2.15.0 / 2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_d64_heads,A5_direct_L8_d64_h4x16_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_d64_heads,A5_direct_L8_d64_h4x16_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_d64_heads,A5_direct_L8_d64_h4x16_rope_k128_s2,True,2,M1 Pro (local),RTX 4090 (RunPod) from step 0 → M1 Pro (local) from step 1,2.15.0 / 2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_d64_heads,A5_direct_L8_d64_h8x8_rope_k128_s0,True,0,M1 Pro (local),RTX 4090 (RunPod) from step 0 → M1 Pro (local) from step 1,2.15.0 / 2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_d64_heads,A5_direct_L8_d64_h8x8_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_d64_heads,A5_direct_L8_d64_h8x8_rope_k128_s2,True,2,M1 Pro (local),RTX 4090 (RunPod) from step 0 → M1 Pro (local) from step 1,2.15.0 / 2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_d64_heads,S5_direct_L8_d64_h2x32_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_d64_heads,S5_direct_L8_d64_h2x32_rope_k128_s1,True,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_d64_heads,S5_direct_L8_d64_h2x32_rope_k128_s2,True,2,M1 Pro (local),RTX 4090 (RunPod) from step 0 → M1 Pro (local) from step 1,2.15.0 / 2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_d64_heads,S5_direct_L8_d64_h4x16_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_d64_heads,S5_direct_L8_d64_h4x16_rope_k128_s1,True,1,M1 Pro (local),RTX 4090 (RunPod) from step 0 → M1 Pro (local) from step 1,2.15.0 / 2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_d64_heads,S5_direct_L8_d64_h4x16_rope_k128_s2,True,2,M1 Pro (local),RTX 4090 (RunPod) from step 0 → M1 Pro (local) from step 1,2.15.0 / 2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_d64_heads,S5_direct_L8_d64_h8x8_rope_k128_s0,True,0,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_d64_heads,S5_direct_L8_d64_h8x8_rope_k128_s1,True,1,M1 Pro (local),RTX 4090 (RunPod) from step 0 → M1 Pro (local) from step 1,2.15.0 / 2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_d64_heads,S5_direct_L8_d64_h8x8_rope_k128_s2,True,2,M1 Pro (local),RTX 4090 (RunPod) from step 0 → M1 Pro (local) from step 1,2.15.0 / 2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_direct8k,A5_direct_L8_d128_rope_k128_s0,True,0,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_direct8k,A5_direct_L8_d128_rope_k128_s1,True,1,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_direct8k,A5_direct_L8_d128_rope_k128_s2,True,2,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_dsweep,A5_direct_L8_d112_h2x56_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,A5_direct_L8_d112_h2x56_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,A5_direct_L8_d112_h2x56_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,A5_direct_L8_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,A5_direct_L8_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,A5_direct_L8_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,A5_direct_L8_d32_h2x16_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,A5_direct_L8_d32_h2x16_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,A5_direct_L8_d32_h2x16_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,A5_direct_L8_d48_h2x24_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,A5_direct_L8_d48_h2x24_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,A5_direct_L8_d48_h2x24_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,A5_direct_L8_d64_h2x32_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,A5_direct_L8_d64_h2x32_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,A5_direct_L8_d64_h2x32_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,A5_direct_L8_d80_h2x40_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,A5_direct_L8_d80_h2x40_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,A5_direct_L8_d80_h2x40_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,A5_direct_L8_d96_h2x48_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,A5_direct_L8_d96_h2x48_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,A5_direct_L8_d96_h2x48_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,PSL27_direct_L8_d112_h2x56_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,PSL27_direct_L8_d112_h2x56_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,PSL27_direct_L8_d112_h2x56_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,PSL27_direct_L8_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,PSL27_direct_L8_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,PSL27_direct_L8_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,PSL27_direct_L8_d32_h2x16_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,PSL27_direct_L8_d32_h2x16_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,PSL27_direct_L8_d32_h2x16_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,PSL27_direct_L8_d48_h2x24_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,PSL27_direct_L8_d48_h2x24_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,PSL27_direct_L8_d48_h2x24_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,PSL27_direct_L8_d64_h2x32_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,PSL27_direct_L8_d64_h2x32_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,PSL27_direct_L8_d64_h2x32_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,PSL27_direct_L8_d80_h2x40_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,PSL27_direct_L8_d80_h2x40_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,PSL27_direct_L8_d80_h2x40_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,PSL27_direct_L8_d96_h2x48_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,PSL27_direct_L8_d96_h2x48_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,PSL27_direct_L8_d96_h2x48_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S4_direct_L8_d16_h2x8_ff64_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S4_direct_L8_d16_h2x8_ff64_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S4_direct_L8_d16_h2x8_ff64_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S4_direct_L8_d16_h2x8_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S4_direct_L8_d16_h2x8_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S4_direct_L8_d16_h2x8_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S4_direct_L8_d24_h2x12_ff64_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S4_direct_L8_d24_h2x12_ff64_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S4_direct_L8_d24_h2x12_ff64_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S4_direct_L8_d24_h2x12_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S4_direct_L8_d24_h2x12_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S4_direct_L8_d24_h2x12_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S4_direct_L8_d32_h2x16_ff64_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S4_direct_L8_d32_h2x16_ff64_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S4_direct_L8_d32_h2x16_ff64_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S4_direct_L8_d32_h2x16_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S4_direct_L8_d32_h2x16_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S4_direct_L8_d32_h2x16_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S4_direct_L8_d64_h2x32_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S4_direct_L8_d64_h2x32_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S4_direct_L8_d64_h2x32_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S5_direct_L8_d112_h2x56_rope_k128_s0,True,0,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S5_direct_L8_d112_h2x56_rope_k128_s1,True,1,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S5_direct_L8_d112_h2x56_rope_k128_s2,True,2,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S5_direct_L8_d128_rope_k128_s0,True,0,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S5_direct_L8_d128_rope_k128_s1,True,1,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S5_direct_L8_d128_rope_k128_s2,True,2,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S5_direct_L8_d32_h2x16_rope_k128_s0,True,0,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S5_direct_L8_d32_h2x16_rope_k128_s1,True,1,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S5_direct_L8_d32_h2x16_rope_k128_s2,True,2,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S5_direct_L8_d48_h2x24_rope_k128_s0,True,0,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S5_direct_L8_d48_h2x24_rope_k128_s1,True,1,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S5_direct_L8_d48_h2x24_rope_k128_s2,True,2,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S5_direct_L8_d64_h2x32_rope_k128_s0,True,0,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S5_direct_L8_d64_h2x32_rope_k128_s1,True,1,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S5_direct_L8_d64_h2x32_rope_k128_s2,True,2,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S5_direct_L8_d80_h2x40_rope_k128_s0,True,0,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S5_direct_L8_d80_h2x40_rope_k128_s1,True,1,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S5_direct_L8_d80_h2x40_rope_k128_s2,True,2,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S5_direct_L8_d96_h2x48_rope_k128_s0,True,0,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S5_direct_L8_d96_h2x48_rope_k128_s1,True,1,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_dsweep,S5_direct_L8_d96_h2x48_rope_k128_s2,True,2,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_formats,A5_copy_L4_d128_nope_k128_s0,True,0,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats,A5_copy_L4_d128_nope_k128_s1,True,1,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats,A5_copy_L4_d128_nope_k128_s2,True,2,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats,A5_copy_L8_d128_rope_k128_s0,True,0,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats,A5_copy_L8_d128_rope_k128_s1,True,1,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats,A5_copy_L8_d128_rope_k128_s2,True,2,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats,A5_cot_L4_d128_nope_k128_s0,True,0,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats,A5_cot_L4_d128_nope_k128_s1,True,1,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats,A5_cot_L4_d128_nope_k128_s2,True,2,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats,A5_cot_L8_d128_rope_k128_s0,True,0,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats,A5_cot_L8_d128_rope_k128_s1,True,1,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats,A5_cot_L8_d128_rope_k128_s2,True,2,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats,A5_cot_echo_L4_d128_rope_k128_s0,True,0,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats,A5_cot_echo_L4_d128_rope_k128_s1,True,1,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats,A5_cot_echo_L4_d128_rope_k128_s2,True,2,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats,A5_cot_echo_L8_d128_rope_k128_s0,True,0,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats,A5_cot_echo_L8_d128_rope_k128_s1,True,1,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats,A5_cot_echo_L8_d128_rope_k128_s2,True,2,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats,A5_direct_L4_d128_nope_k128_s0,True,0,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats,A5_direct_L4_d128_nope_k128_s1,True,1,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats,A5_direct_L4_d128_nope_k128_s2,True,2,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats,A5_direct_L4_d128_rope_k128_s0,True,0,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats,A5_direct_L4_d128_rope_k128_s1,True,1,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats,A5_direct_L4_d128_rope_k128_s2,True,2,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats,A5_direct_L8_d128_rope_k128_s0,True,0,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats,A5_direct_L8_d128_rope_k128_s1,True,1,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats,A5_direct_L8_d128_rope_k128_s2,True,2,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats,A5_fill_states_L4_d128_rope_k128_s0,True,0,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats,A5_fill_states_L4_d128_rope_k128_s1,True,1,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats,A5_fill_states_L4_d128_rope_k128_s2,True,2,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats,A5_fill_states_L8_d128_rope_k128_s0,True,0,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats,A5_fill_states_L8_d128_rope_k128_s1,True,1,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats,A5_fill_states_L8_d128_rope_k128_s2,True,2,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats_m4,A5_copy_L4_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_formats_m4,A5_copy_L4_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_formats_m4,A5_copy_L4_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_formats_m4,A5_direct_L4_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_formats_m4,A5_direct_L4_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_formats_m4,A5_direct_L4_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_formats_p4,A5_copy_L8_d128_rope_k128_s0,True,0,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats_p4,A5_copy_L8_d128_rope_k128_s1,True,1,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats_p4,A5_copy_L8_d128_rope_k128_s2,True,2,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats_p4,A5_direct_L8_d128_rope_k128_s0,True,0,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats_p4,A5_direct_L8_d128_rope_k128_s1,True,1,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats_p4,A5_direct_L8_d128_rope_k128_s2,True,2,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats_p4,A5_fill_states_L8_d128_rope_k128_s0,True,0,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats_p4,A5_fill_states_L8_d128_rope_k128_s1,True,1,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_formats_p4,A5_fill_states_L8_d128_rope_k128_s2,True,2,RTX 5090 (RunPod),RTX 5090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+b3_loop,A5_direct_L16_u1_le_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_loop,A5_direct_L16_u1_le_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_loop,A5_direct_L16_u1_le_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_loop,A5_direct_L16_u1_le_rs0.25_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_loop,A5_direct_L16_u1_le_rs0.25_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_loop,A5_direct_L16_u1_le_rs0.25_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_loop,A5_direct_L16_u1_rs0.25_d128_rope_k128_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_loop,A5_direct_L16_u1_rs0.25_d128_rope_k128_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_loop,A5_direct_L16_u1_rs0.25_d128_rope_k128_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_opsize_s5,S5_direct_L8_d64_h2x32_ff16_rope_k128_s0,True,0,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_opsize_s5,S5_direct_L8_d64_h2x32_ff16_rope_k128_s1,True,1,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_opsize_s5,S5_direct_L8_d64_h2x32_ff16_rope_k128_s2,True,2,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_opsize_s5,S5_direct_L8_d64_rope_k128_s0,True,0,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_opsize_s5,S5_direct_L8_d64_rope_k128_s1,True,1,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_opsize_s5,S5_direct_L8_d64_rope_k128_s2,True,2,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_t6_short,T6_cot_L8_d128_nope_k32_sh0.25k2_min20000_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_t6_short,T6_cot_L8_d128_nope_k32_sh0.25k2_min20000_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_t6_short,T6_cot_L8_d128_nope_k32_sh0.25k2_min20000_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_t6_short,T6_cot_L8_d128_rope_k32_ctl0.01_sh0.25k2_min20000_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_t6_short,T6_cot_L8_d128_rope_k32_sh0.1k2_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_t6_short,T6_cot_L8_d128_rope_k32_sh0.25k2_min20000_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_t6_short,T6_cot_L8_d128_rope_k32_sh0.25k2_min20000_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_t6_short,T6_cot_L8_d128_rope_k32_sh0.25k2_min20000_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_t6_short,T6_cot_echo_L8_d128_nope_k32_sh0.25k2_min20000_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_t6_short,T6_cot_echo_L8_d128_nope_k32_sh0.25k2_min20000_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_t6_short,T6_cot_echo_L8_d128_nope_k32_sh0.25k2_min20000_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_t6_short,T6_cot_echo_L8_d128_rope_k32_ctl0.01_sh0.25k2_min20000_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_t6_short,T6_cot_echo_L8_d128_rope_k32_sh0.25k2_min20000_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_t6_short,T6_cot_echo_L8_d128_rope_k32_sh0.25k2_min20000_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_t6_short,T6_cot_echo_L8_d128_rope_k32_sh0.25k2_min20000_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_t6_short,T6_direct_L8_d128_nope_k32_sh0.25k2_min20000_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_t6_short,T6_direct_L8_d128_nope_k32_sh0.25k2_min20000_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_t6_short,T6_direct_L8_d128_nope_k32_sh0.25k2_min20000_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_t6_short,T6_direct_L8_d128_rope_k32_ctl0.01_sh0.25k2_min20000_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_t6_short,T6_direct_L8_d128_rope_k32_sh0.25k2_min20000_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_t6_short,T6_direct_L8_d128_rope_k32_sh0.25k2_min20000_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+b3_t6_short,T6_direct_L8_d128_rope_k32_sh0.25k2_min20000_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+bc6_pilot,T3_cot_echo_L8_d128_rope_k32_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6_pilot_w1.log
+bc6_pilot,T3_direct_L8_d128_rope_k32_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6_pilot_w0.log
+bc6_pilot,T4_cot_echo_L8_d128_rope_k32_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6_pilot_w1.log
+bc6_pilot,T4_direct_L8_d128_rope_k32_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6_pilot_w0.log
+bc6_pilot,T6_cot_echo_L8_d128_rope_k32_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6_pilot_w0.log
+bc6_pilot,T6_direct_L8_d128_rope_k32_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6_pilot_w1.log
+bc6a_strategy,T3_cot_L8_d128_nope_k32_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w0.log
+bc6a_strategy,T3_cot_L8_d128_nope_k32_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w1.log
+bc6a_strategy,T3_cot_L8_d128_nope_k32_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w1.log
+bc6a_strategy,T3_cot_L8_d128_rope_k32_ctl0.05_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w0.log
+bc6a_strategy,T3_cot_L8_d128_rope_k32_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w1.log
+bc6a_strategy,T3_cot_L8_d128_rope_k32_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w0.log
+bc6a_strategy,T3_cot_L8_d128_rope_k32_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w0.log
+bc6a_strategy,T3_cot_echo_L8_d128_nope_k32_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w0.log
+bc6a_strategy,T3_cot_echo_L8_d128_nope_k32_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w1.log
+bc6a_strategy,T3_cot_echo_L8_d128_nope_k32_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w1.log
+bc6a_strategy,T3_cot_echo_L8_d128_rope_k32_ctl0.05_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w0.log
+bc6a_strategy,T3_cot_echo_L8_d128_rope_k32_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w1.log
+bc6a_strategy,T3_cot_echo_L8_d128_rope_k32_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w0.log
+bc6a_strategy,T3_cot_echo_L8_d128_rope_k32_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w0.log
+bc6a_strategy,T3_direct_L8_d128_nope_k32_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w0.log
+bc6a_strategy,T3_direct_L8_d128_nope_k32_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w0.log
+bc6a_strategy,T3_direct_L8_d128_nope_k32_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w0.log
+bc6a_strategy,T3_direct_L8_d128_rope_k32_ctl0.05_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w1.log
+bc6a_strategy,T3_direct_L8_d128_rope_k32_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w1.log
+bc6a_strategy,T3_direct_L8_d128_rope_k32_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w1.log
+bc6a_strategy,T3_direct_L8_d128_rope_k32_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w1.log
+bc6a_strategy,T4_cot_L8_d128_nope_k32_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w0.log
+bc6a_strategy,T4_cot_L8_d128_nope_k32_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w1.log
+bc6a_strategy,T4_cot_L8_d128_nope_k32_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w0.log
+bc6a_strategy,T4_cot_L8_d128_rope_k32_ctl0.05_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w0.log
+bc6a_strategy,T4_cot_L8_d128_rope_k32_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w1.log
+bc6a_strategy,T4_cot_L8_d128_rope_k32_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w0.log
+bc6a_strategy,T4_cot_L8_d128_rope_k32_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w1.log
+bc6a_strategy,T4_cot_echo_L8_d128_nope_k32_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w1.log
+bc6a_strategy,T4_cot_echo_L8_d128_nope_k32_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w0.log
+bc6a_strategy,T4_cot_echo_L8_d128_nope_k32_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w1.log
+bc6a_strategy,T4_cot_echo_L8_d128_rope_k32_ctl0.05_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w1.log
+bc6a_strategy,T4_cot_echo_L8_d128_rope_k32_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w0.log
+bc6a_strategy,T4_cot_echo_L8_d128_rope_k32_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w1.log
+bc6a_strategy,T4_cot_echo_L8_d128_rope_k32_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w0.log
+bc6a_strategy,T4_direct_L8_d128_nope_k32_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w1.log
+bc6a_strategy,T4_direct_L8_d128_nope_k32_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w0.log
+bc6a_strategy,T4_direct_L8_d128_nope_k32_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w1.log
+bc6a_strategy,T4_direct_L8_d128_rope_k32_ctl0.05_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w1.log
+bc6a_strategy,T4_direct_L8_d128_rope_k32_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w0.log
+bc6a_strategy,T4_direct_L8_d128_rope_k32_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w1.log
+bc6a_strategy,T4_direct_L8_d128_rope_k32_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,log,started: logs/local_bc6a_w0.log
+bc6a_t4_patience4,T4_cot_L8_d128_nope_k32_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_a_x_worker3.log
+bc6a_t4_patience4,T4_cot_L8_d128_nope_k32_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_b_x_worker2.log
+bc6a_t4_patience4,T4_cot_L8_d128_nope_k32_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_b_x_worker2.log
+bc6a_t4_patience4,T4_cot_L8_d128_rope_k32_ctl0.05_s0,True,0,M1 Pro (local),M1 Pro (local),2.15.0,inferred,"scripts/m1/run.sh queue (bc6a_t4_patience4_rope); the cells handed to the pods (scripts/m1/hand_off_to_pods.sh) are the s2 / NoPE ones, which are in the pod logs; arrived as the M1 results tarball without its logs"
+bc6a_t4_patience4,T4_cot_L8_d128_rope_k32_s0,True,0,M1 Pro (local),M1 Pro (local),2.15.0,inferred,"scripts/m1/run.sh queue (bc6a_t4_patience4_rope); the cells handed to the pods (scripts/m1/hand_off_to_pods.sh) are the s2 / NoPE ones, which are in the pod logs; arrived as the M1 results tarball without its logs"
+bc6a_t4_patience4,T4_cot_L8_d128_rope_k32_s1,True,1,M1 Pro (local),M1 Pro (local),2.15.0,inferred,"scripts/m1/run.sh queue (bc6a_t4_patience4_rope); the cells handed to the pods (scripts/m1/hand_off_to_pods.sh) are the s2 / NoPE ones, which are in the pod logs; arrived as the M1 results tarball without its logs"
+bc6a_t4_patience4,T4_cot_L8_d128_rope_k32_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_a_x_worker4.log
+bc6a_t4_patience4,T4_cot_echo_L8_d128_nope_k32_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_a_x_worker4.log
+bc6a_t4_patience4,T4_cot_echo_L8_d128_nope_k32_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_b_x_worker3.log
+bc6a_t4_patience4,T4_cot_echo_L8_d128_nope_k32_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_b_x_worker3.log
+bc6a_t4_patience4,T4_cot_echo_L8_d128_rope_k32_ctl0.05_s0,True,0,M1 Pro (local),M1 Pro (local),2.15.0,inferred,"scripts/m1/run.sh queue (bc6a_t4_patience4_rope); the cells handed to the pods (scripts/m1/hand_off_to_pods.sh) are the s2 / NoPE ones, which are in the pod logs; arrived as the M1 results tarball without its logs"
+bc6a_t4_patience4,T4_cot_echo_L8_d128_rope_k32_s0,True,0,M1 Pro (local),M1 Pro (local),2.15.0,inferred,"scripts/m1/run.sh queue (bc6a_t4_patience4_rope); the cells handed to the pods (scripts/m1/hand_off_to_pods.sh) are the s2 / NoPE ones, which are in the pod logs; arrived as the M1 results tarball without its logs"
+bc6a_t4_patience4,T4_cot_echo_L8_d128_rope_k32_s1,True,1,M1 Pro (local),M1 Pro (local),2.15.0,inferred,"scripts/m1/run.sh queue (bc6a_t4_patience4_rope); the cells handed to the pods (scripts/m1/hand_off_to_pods.sh) are the s2 / NoPE ones, which are in the pod logs; arrived as the M1 results tarball without its logs"
+bc6a_t4_patience4,T4_cot_echo_L8_d128_rope_k32_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_a_x_worker3.log
+bc6a_t4_patience4,T4_direct_L8_d128_nope_k32_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_a_x_worker2.log
+bc6a_t4_patience4,T4_direct_L8_d128_nope_k32_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_a_x_worker2.log
+bc6a_t4_patience4,T4_direct_L8_d128_nope_k32_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_b_x_worker4.log
+bc6a_t4_patience4,T4_direct_L8_d128_rope_k32_ctl0.05_s0,True,0,M1 Pro (local),M1 Pro (local),2.15.0,inferred,"scripts/m1/run.sh queue (bc6a_t4_patience4_rope); the cells handed to the pods (scripts/m1/hand_off_to_pods.sh) are the s2 / NoPE ones, which are in the pod logs; arrived as the M1 results tarball without its logs"
+bc6a_t4_patience4,T4_direct_L8_d128_rope_k32_s0,True,0,M1 Pro (local),M1 Pro (local),2.15.0,inferred,"scripts/m1/run.sh queue (bc6a_t4_patience4_rope); the cells handed to the pods (scripts/m1/hand_off_to_pods.sh) are the s2 / NoPE ones, which are in the pod logs; arrived as the M1 results tarball without its logs"
+bc6a_t4_patience4,T4_direct_L8_d128_rope_k32_s1,True,1,M1 Pro (local),M1 Pro (local),2.15.0,inferred,"scripts/m1/run.sh queue (bc6a_t4_patience4_rope); the cells handed to the pods (scripts/m1/hand_off_to_pods.sh) are the s2 / NoPE ones, which are in the pod logs; arrived as the M1 results tarball without its logs"
+bc6a_t4_patience4,T4_direct_L8_d128_rope_k32_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_b_x_worker4.log
+bc6c_t6,T6_cot_L8_d128_nope_k32_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/bc6_extra_w1.log
+bc6c_t6,T6_cot_L8_d128_nope_k32_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/bc6_extra_w0.log
+bc6c_t6,T6_cot_L8_d128_nope_k32_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/bc6_extra_w1.log
+bc6c_t6,T6_cot_L8_d128_rope_k32_ctl0.01_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/bc6_extra_w1.log
+bc6c_t6,T6_cot_L8_d128_rope_k32_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/bc6_extra_w0.log
+bc6c_t6,T6_cot_L8_d128_rope_k32_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/bc6_extra_w1.log
+bc6c_t6,T6_cot_L8_d128_rope_k32_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_freed_e4b_worker0.log
+bc6c_t6,T6_cot_echo_L8_d128_nope_k32_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/bc6_extra_w0.log
+bc6c_t6,T6_cot_echo_L8_d128_nope_k32_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/bc6_extra_w0.log
+bc6c_t6,T6_cot_echo_L8_d128_nope_k32_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/bc6_extra_w0.log
+bc6c_t6,T6_cot_echo_L8_d128_rope_k32_ctl0.01_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/bc6_extra_w1.log
+bc6c_t6,T6_cot_echo_L8_d128_rope_k32_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/bc6_extra_w0.log
+bc6c_t6,T6_cot_echo_L8_d128_rope_k32_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/bc6_extra_w1.log
+bc6c_t6,T6_cot_echo_L8_d128_rope_k32_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_freed_e4b_worker0.log
+bc6c_t6,T6_direct_L8_d128_nope_k32_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/bc6_extra_w1.log
+bc6c_t6,T6_direct_L8_d128_nope_k32_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/bc6_extra_w0.log
+bc6c_t6,T6_direct_L8_d128_nope_k32_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/bc6_extra_w1.log
+bc6c_t6,T6_direct_L8_d128_rope_k32_ctl0.01_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/bc6_extra_w1.log
+bc6c_t6,T6_direct_L8_d128_rope_k32_s0,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/bc6_extra_w0.log
+bc6c_t6,T6_direct_L8_d128_rope_k32_s1,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/bc6_extra_w1.log
+bc6c_t6,T6_direct_L8_d128_rope_k32_s2,True,2,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/bc6_extra_w1.log
+blend,s1_half_A5_L8d128_h2x64_k192_s0,True,0,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+blend,s1_mix_S4_A5_L8d128_h2x64_k192_s0,True,0,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+blend,s1_mix_Z60_A5_L8d128_h2x64_k192_s0,True,0,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+blend,s1_single_A5_L8d128_h2x64_k192_s0,True,0,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+blend,s2_A5_after_A5_L8d128_h2x64_k192_s0,True,0,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+blend,s2_A5_after_S4_A5_L8d128_h2x64_k192_s0,True,0,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+blend,s2_A5_after_Z60_A5_L8d128_h2x64_k192_s0,True,0,M1 Pro (local),M1 Pro (local),2.15.0,recorded,env.jsonl written by the trainer
+m_dint,A5_dint_L32_d384_rope_k128_s0_bf16,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_large_b_worker0.log
+m_dint,A5_dint_L32_d384_rope_k128_s1_bf16,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_large_b_worker0.log
+m_shapes,A5_cot_L32_d384_rope_k128_s0_bf16,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_large_b_worker0.log
+m_shapes,A5_cot_L32_d384_rope_k128_s1_bf16,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_large_b_worker0.log
+m_shapes,A5_direct_L12_d640_rope_k128_s0_bf16,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_large_b_worker0.log
+m_shapes,A5_direct_L12_d640_rope_k128_s1_bf16,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_large_b_worker0.log
+m_shapes,A5_direct_L32_d384_rope_k128_s0_bf16,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_large_b_worker0.log
+m_shapes,A5_direct_L32_d384_rope_k128_s1_bf16,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_large_b_worker0.log
+p_cont,A5_direct_Qwen3-0.6B-Base_pretrained_k128_s0_bf16,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_p_cont_worker0.log
+p_cont,A5_direct_Qwen3-0.6B-Base_pretrained_k128_s1_bf16,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_p_cont_s1_worker0.log
+p_cont2,A5_direct_Qwen3-0.6B-Base_pretrained_k128_s0_bf16,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_p_cont2_s0_worker0.log
+p_cont2,A5_direct_Qwen3-0.6B-Base_pretrained_k128_s1_bf16,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_p_cont2_s1_worker0.log
+p_cont3,A5_direct_Qwen3-0.6B-Base_pretrained_k128_s0_bf16,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_p_cont3_s0_worker0.log
+p_cont3,A5_direct_Qwen3-0.6B-Base_pretrained_k128_s1_bf16,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_p_cont3_s1_worker0.log
+p_cont4,A5_direct_Qwen3-0.6B-Base_pretrained_k128_s0_bf16,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_p_cont4_s0_worker0.log
+p_cont4,A5_direct_Qwen3-0.6B-Base_pretrained_k128_s1_bf16,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_p_cont4_s1_worker0.log
+p_cont5,A5_direct_Qwen3-0.6B-Base_pretrained_k128_s0_bf16,False,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_a_q_worker0.log
+p_cont5,A5_direct_Qwen3-0.6B-Base_pretrained_k128_s1_bf16,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_p_cont5_s1_worker0.log
+p_dint,A5_dint_Qwen3-0.6B-Base_pretrained_k128_s0_bf16,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_large_a_worker0.log
+p_lowlr,A5_direct_Qwen3-0.6B-Base_pretrained_k128_s0_bf16_lr1e-05,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e4_a_worker1.log
+p_lowlr,A5_direct_Qwen3-0.6B-Base_pretrained_k128_s0_bf16_lr3e-05,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e4_a_worker0.log
+p_lr_pilot,A5_direct_Llama-3.2-1B_pretrained_k128_s0_bf16_lr0.0001,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,inferred,Tier P ran only on RTX PRO 6000 pods (queue_large_*); worker log overwritten
+p_lr_pilot,A5_direct_Llama-3.2-1B_pretrained_k128_s0_bf16_lr0.0003,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,inferred,Tier P ran only on RTX PRO 6000 pods (queue_large_*); worker log overwritten
+p_lr_pilot,A5_direct_Llama-3.2-1B_pretrained_k128_s0_bf16_lr3e-05,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,inferred,Tier P ran only on RTX PRO 6000 pods (queue_large_*); worker log overwritten
+p_lr_pilot,A5_direct_Qwen3-0.6B-Base_pretrained_k128_s0_bf16_lr0.0001,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_large_a_worker0.log
+p_lr_pilot,A5_direct_Qwen3-0.6B-Base_pretrained_k128_s0_bf16_lr0.0003,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_large_a_worker0.log
+p_lr_pilot,A5_direct_Qwen3-0.6B-Base_pretrained_k128_s0_bf16_lr3e-05,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_large_a_worker0.log
+p_lr_pilot,A5_direct_Qwen3-1.7B-Base_pretrained_k128_s0_bf16_lr0.0001,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,inferred,Tier P ran only on RTX PRO 6000 pods (queue_large_*); worker log overwritten
+p_lr_pilot,A5_direct_Qwen3-1.7B-Base_pretrained_k128_s0_bf16_lr0.0003,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,inferred,Tier P ran only on RTX PRO 6000 pods (queue_large_*); worker log overwritten
+p_lr_pilot,A5_direct_Qwen3-1.7B-Base_pretrained_k128_s0_bf16_lr3e-05,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,inferred,Tier P ran only on RTX PRO 6000 pods (queue_large_*); worker log overwritten
+p_lr_pilot,A5_direct_SmolLM2-360M_pretrained_k128_s0_bf16_lr0.0001,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_large_a_worker0.log
+p_lr_pilot,A5_direct_SmolLM2-360M_pretrained_k128_s0_bf16_lr0.0003,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_large_a_worker0.log
+p_lr_pilot,A5_direct_SmolLM2-360M_pretrained_k128_s0_bf16_lr3e-05,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_large_a_worker0.log
+p_main,A5_cot_Qwen3-0.6B-Base_pretrained_k128_s0_bf16,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_large_a_worker0.log
+p_main,A5_direct_Llama-3.2-1B_pretrained_k128_s0_bf16,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,inferred,Tier P ran only on RTX PRO 6000 pods (queue_large_*); worker log overwritten
+p_main,A5_direct_Qwen3-0.6B-Base_pretrained_k128_s0_bf16,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_large_a_worker0.log
+p_main,A5_direct_Qwen3-0.6B-Base_pretrained_k128_s1_bf16,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_p_main_s1_worker0.log
+p_main,A5_direct_Qwen3-1.7B-Base_pretrained_k128_s0_bf16,False,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,resumed at step 3000: logs/queue_large_b_worker0.log
+p_main,A5_direct_Qwen3-1.7B-Base_pretrained_k128_s0_bf16_lr0.0001,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_large_b_worker0.log; resumed at step 3000: logs/queue_large_b2_worker0.log
+p_main,A5_direct_SmolLM2-360M_pretrained_k128_s0_bf16,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_large_a_worker0.log
+p_main,Z60_direct_Qwen3-0.6B-Base_pretrained_k128_s0_bf16,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_large_a_worker0.log
+p_pythia,A5_direct_pythia-410m@step0_pretrained_k128_s0_bf16_lr0.0001,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e4_a_worker0.log
+p_pythia,A5_direct_pythia-410m@step0_pretrained_k128_s0_bf16_lr0.0003,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e4_b_worker0.log
+p_pythia,A5_direct_pythia-410m@step0_pretrained_k128_s0_bf16_lr3e-05,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e4_a_worker1.log
+p_pythia,A5_direct_pythia-410m@step0_pretrained_k128_s1_bf16_lr3e-05,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_a_p_worker0.log
+p_pythia,A5_direct_pythia-410m@step1000_pretrained_k128_s0_bf16_lr0.0001,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e4_a_worker0.log
+p_pythia,A5_direct_pythia-410m@step1000_pretrained_k128_s0_bf16_lr0.0003,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e4_b_worker0.log
+p_pythia,A5_direct_pythia-410m@step1000_pretrained_k128_s0_bf16_lr3e-05,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e4_b_worker0.log
+p_pythia,A5_direct_pythia-410m@step1000_pretrained_k128_s1_bf16_lr0.0001,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_a_p_worker0.log
+p_pythia,A5_direct_pythia-410m@step143000_pretrained_k128_s0_bf16_lr0.0001,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e4_a_worker0.log
+p_pythia,A5_direct_pythia-410m@step143000_pretrained_k128_s0_bf16_lr0.0003,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e4_b_worker0.log
+p_pythia,A5_direct_pythia-410m@step143000_pretrained_k128_s0_bf16_lr3e-05,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e4_b_worker1.log
+p_pythia,A5_direct_pythia-410m@step143000_pretrained_k128_s1_bf16_lr3e-05,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_b_p_worker0.log
+p_pythia,A5_direct_pythia-410m@step36000_pretrained_k128_s0_bf16_lr0.0001,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e4_a_worker0.log
+p_pythia,A5_direct_pythia-410m@step36000_pretrained_k128_s0_bf16_lr0.0003,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e4_b_worker0.log
+p_pythia,A5_direct_pythia-410m@step36000_pretrained_k128_s0_bf16_lr3e-05,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_2x_b_p_worker0.log
+p_pythia,A5_direct_pythia-410m@step36000_pretrained_k128_s1_bf16_lr0.0001,False,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+p_pythia,A5_direct_pythia-410m@step8000_pretrained_k128_s0_bf16_lr0.0001,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e4_a_worker0.log
+p_pythia,A5_direct_pythia-410m@step8000_pretrained_k128_s0_bf16_lr0.0003,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e4_b_worker0.log
+p_pythia,A5_direct_pythia-410m@step8000_pretrained_k128_s0_bf16_lr3e-05,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_e4_b_worker0.log
+p_pythia,A5_direct_pythia-410m@step8000_pretrained_k128_s1_bf16_lr0.0001,False,1,RTX 4090 (RunPod),RTX 4090 (RunPod),2.15.0+cu132,recorded,env.jsonl written by the trainer
+p_rand,A5_direct_Qwen3-0.6B-Base_random_k128_s0_bf16,True,0,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_large_a_worker0.log
+p_rand,A5_direct_Qwen3-0.6B-Base_random_k128_s1_bf16,True,1,RTX PRO 6000 (RunPod),RTX PRO 6000 (RunPod),2.15.0+cu132,log,started: logs/queue_p_rand_s1_worker0.log
+smoke_small_locks,S4_direct_L2_d64_h2x32_rope_k8_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,inferred,"local smoke test of the queue locks / resume (26 Nov), before the pods"
+smoke_small_locks,S4_direct_L2_d64_h2x32_rope_k8_s1,True,1,M4 Pro (local),M4 Pro (local),2.15.0,inferred,"local smoke test of the queue locks / resume (26 Nov), before the pods"
+smoke_small_locks,S4_direct_L2_d64_h2x32_rope_k8_s2,True,2,M4 Pro (local),M4 Pro (local),2.15.0,inferred,"local smoke test of the queue locks / resume (26 Nov), before the pods"
+smoke_small_locks,S4_direct_L2_d64_h2x32_rope_k8_s3,True,3,M4 Pro (local),M4 Pro (local),2.15.0,inferred,"local smoke test of the queue locks / resume (26 Nov), before the pods"
+smoke_small_locks,S4_direct_L2_d64_h2x32_rope_k8_s4,True,4,M4 Pro (local),M4 Pro (local),2.15.0,inferred,"local smoke test of the queue locks / resume (26 Nov), before the pods"
+smoke_small_locks,S4_direct_L2_d64_h2x32_rope_k8_s5,True,5,M4 Pro (local),M4 Pro (local),2.15.0,inferred,"local smoke test of the queue locks / resume (26 Nov), before the pods"
+smoke_small_resume,PSL27_direct_L2_d64_h2x32_rope_k64_s0,True,0,M4 Pro (local),M4 Pro (local),2.15.0,inferred,"local smoke test of the queue locks / resume (26 Nov), before the pods"

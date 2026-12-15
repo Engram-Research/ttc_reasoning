@@ -1,0 +1,24 @@
+# Size threshold for direct answering on T1 (A5). Stage 1 median direct k* = 4, 6-8, 16, 24 at L = 2-8
+# (d = 128), i.e. log2 k* ~ 2 + 0.43 (L - 2). If direct k* keeps growing with depth, a finite depth
+# solves k <= 128 without CoT: extrapolated k* ~ 42 at L10, ~80 at L12, >= 128 at L16. Width is varied
+# at fixed depth (head dim 64 throughout) to separate depth from parameter count.
+experiment: b1_size
+base:
+  group: A5
+  fmt: direct
+  k_train_max: 128
+  steps: 80000
+  stage_patience: 6000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+grids:
+  # sparsified 2026-11-25 after seed 0: width was flat at L4 (d64/d128/d256 all k* 6-8), and the head
+  # ablation (b1_heads) and B-loop now carry the width/parameter questions. Seeds 1-2 replicate only the
+  # depth frontier (L12, L16, RoPE; L16 is also the B-loop untied baseline).
+  - {seed: [0], n_layers: [10, 12, 16], d_model: [128], n_heads: [2], pos: [rope, nope]}  # depth: 6
+  - {seed: [0], n_layers: [4, 8], d_model: [64], n_heads: [1], pos: [rope, nope]}         # width: 4
+  - {seed: [0], n_layers: [4], d_model: [256], n_heads: [4], pos: [rope, nope]}           # width: 2
+  - {seed: [0], n_layers: [8], d_model: [256], n_heads: [4], pos: [rope]}                 # width: 1
+  - {seed: [1, 2], n_layers: [12, 16], d_model: [128], n_heads: [2], pos: [rope]}         # depth replicates: 4

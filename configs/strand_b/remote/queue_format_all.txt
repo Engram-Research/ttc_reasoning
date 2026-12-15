@@ -1,0 +1,7 @@
+# 42 cells: L8 (21), then L4 (21)
+configs/strand_b/format_controls/core_both.yaml
+configs/strand_b/format_controls/core_direct8k.yaml
+configs/strand_b/format_controls/core_formats.yaml
+configs/strand_b/format_controls/l4_both.yaml
+configs/strand_b/format_controls/l4_rope_formats.yaml
+configs/strand_b/format_controls/l4_nope_formats.yaml

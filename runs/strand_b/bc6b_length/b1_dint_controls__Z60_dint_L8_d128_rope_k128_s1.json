@@ -1,0 +1,22 @@
+{
+ "run": "runs/strand_b/b1_dint_controls/Z60_dint_L8_d128_rope_k128_s1",
+ "group": "Z60",
+ "fmt": "direct",
+ "pos": "rope",
+ "n_layers": 8,
+ "k_star": 8,
+ "K_train": 12,
+ "acc": {
+  "12": 0.8457,
+  "15": 0.0059,
+  "18": 0.0156,
+  "24": 0.0137
+ },
+ "retention": {
+  "12": 1.0,
+  "15": 0.007,
+  "18": 0.0184,
+  "24": 0.0162
+ },
+ "skipped_ks": []
+}

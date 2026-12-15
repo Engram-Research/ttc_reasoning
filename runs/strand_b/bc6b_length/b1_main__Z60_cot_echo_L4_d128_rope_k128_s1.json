@@ -1,0 +1,22 @@
+{
+ "run": "runs/strand_b/b1_main/Z60_cot_echo_L4_d128_rope_k128_s1",
+ "group": "Z60",
+ "fmt": "cot_echo",
+ "pos": "rope",
+ "n_layers": 4,
+ "k_star": 16,
+ "K_train": 18,
+ "acc": {
+  "18": 0.0156,
+  "22": 0.0039,
+  "27": 0.0176,
+  "36": 0.0137
+ },
+ "retention": {
+  "18": 1.0,
+  "22": 0.25,
+  "27": 1.1282,
+  "36": 0.8782
+ },
+ "skipped_ks": []
+}

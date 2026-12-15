@@ -1,0 +1,22 @@
+# Stage 1: interference at the three existing d=128 shapes (L4/L8/L16, 2x64 heads, RoPE).
+# 15 cells = 9 blend + 3 single_A5 + 3 single_Z60.
+# blend: 3.2B tokens (=800M per group, equal weights), with full evals at 0.4B and 1.6B.
+# single_A5: 800M tokens, vocab=192, to check the shared-vocab model against the v65 baseline.
+# single_Z60: 800M tokens, vocab=192 (evals at 0.4B/0.8B).  The only 192-wide Z60 model:
+#   the old Z60 runs are vocab=65 and cannot load into the 192 head, so Stage-3 z60_init
+#   needs this cell as its parent.
+# No d=256 shapes: A->C would change width and head count together, the F2 collinearity.
+experiment: blend
+trainer: blend
+base:
+  stage: 1
+  amp: none
+  batch_tokens: 16384
+  eval_n: 512
+  ckpt_every_s: 900
+grids:
+  - {seed: [0, 1, 2], n_layers: [4],  d_model: [128], n_heads: [2], head_dim: [64], arm: [blend]}
+  - {seed: [0, 1, 2], n_layers: [8],  d_model: [128], n_heads: [2], head_dim: [64], arm: [blend]}
+  - {seed: [0, 1, 2], n_layers: [16], d_model: [128], n_heads: [2], head_dim: [64], arm: [blend]}
+  - {seed: [0, 1, 2], n_layers: [8],  d_model: [128], n_heads: [2], head_dim: [64], arm: [single_A5]}
+  - {seed: [0, 1, 2], n_layers: [8],  d_model: [128], n_heads: [2], head_dim: [64], arm: [single_Z60]}

@@ -1,0 +1,24 @@
+# Large pod (after Tier P). Tier M from scratch at ~58M parameters: deep-narrow L32 d384 vs shallow-wide
+# L12 d640 on A5 direct, 2 seeds; CoT on the deep shape as the D-int parent. bf16 (precision bounded by
+# b1_precision).
+experiment: m_shapes
+base:
+  group: A5
+  pos: rope
+  k_train_max: 128
+  steps: 120000
+  stage_patience: 6000
+  tokens_per_batch: 32768
+  lr: 3.0e-4
+  warmup: 1000
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+  amp: bf16
+  max_tokens: 1.0e+9
+  max_time_s: 10800
+  ckpt_every_s: 1800
+grids:
+  - {seed: [0, 1], fmt: [direct], n_layers: [32], d_model: [384], n_heads: [6]}
+  - {seed: [0, 1], fmt: [direct], n_layers: [12], d_model: [640], n_heads: [10]}
+  - {seed: [0, 1], fmt: [cot], n_layers: [32], d_model: [384], n_heads: [6]}

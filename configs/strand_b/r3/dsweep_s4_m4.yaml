@@ -1,0 +1,24 @@
+# Round 3 (6 Dec), M4 Pro (MPS, fp32). Out-of-sample check of the width threshold seen in b3_dsweep (A5 / S5 / PSL(2,7)
+# pass k* > 2 only from d ~ 0.75 |G|): S4 (|G| = 24) at d 16 / 24 / 32, predicted to sit at k* 2 at d16 and pass from
+# d24. Grid 1 is the b3_dsweep recipe exactly (2 heads, MLP 4d, 1x patience, lr 1e-3), so S4 sits on the same axes
+# as the other three groups; d64 is the same-machine anchor. Grid 2 widens the MLP to 64 d (d_ff 1024 at d16) so the MLP
+# is not the bottleneck at small d. 21 cells, all seeds reported.
+experiment: b3_dsweep
+base:
+  group: S4
+  fmt: direct
+  n_layers: 8
+  n_heads: 2
+  pos: rope
+  k_train_max: 128
+  steps: 80000
+  stage_patience: 6000
+  lr_drop_patience: 3000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+  ckpt_every_s: 1800
+grids:
+  - {seed: [0, 1, 2], d_model: [16, 24, 32, 64]}
+  - {seed: [0, 1, 2], d_model: [16, 24, 32], d_ff_mult: [64]}

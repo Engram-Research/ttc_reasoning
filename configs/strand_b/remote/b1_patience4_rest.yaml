@@ -1,0 +1,18 @@
+# E5 re-plan (27 Nov evening): the S4 / PSL(2,7) rows of b1_patience4_trim deferred on cot-c (placeholder locks
+# there), run on the freed E4 pod instead. Same experiment name. The A5 rows run on cot-c / cot-a.
+experiment: b1_patience4
+base:
+  pos: rope
+  fmt: direct
+  k_train_max: 128
+  steps: 400000
+  stage_patience: 24000
+  lr_drop_patience: 12000
+  tokens_per_batch: 16384
+  eval_every: 1000
+  eval_n: 512
+  eval_ks: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+grids:
+  - {seed: [0], group: [S4], n_layers: [16], d_model: [128], n_heads: [2]}
+  - {seed: [0, 1, 2], group: [PSL27], n_layers: [8], d_model: [64], n_heads: [2]}
+  - {seed: [1, 2], group: [PSL27, S4], n_layers: [8, 16], d_model: [128], n_heads: [2]}

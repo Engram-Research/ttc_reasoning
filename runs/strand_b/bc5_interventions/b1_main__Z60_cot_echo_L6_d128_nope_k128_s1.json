@@ -1,0 +1,376 @@
+{
+ "run": "runs/strand_b/b1_main/Z60_cot_echo_L6_d128_nope_k128_s1",
+ "group": "Z60",
+ "fmt": "cot_echo",
+ "pos": "nope",
+ "n_layers": 6,
+ "k_star": 128,
+ "k_star_direct": 96,
+ "chance": 0.0167,
+ "rows": [
+  {
+   "k": 4,
+   "k_le_kstar_direct": true,
+   "acc": 1.0,
+   "p": 1.0,
+   "p_pow_k": 1.0,
+   "clean_j1": {
+    "acc": 1.0,
+    "follow": 1.0
+   },
+   "corrupt_j1": {
+    "acc": 0.0,
+    "follow": 0.9961
+   },
+   "foreign_j1": {
+    "acc": 0.0137,
+    "follow": 1.0
+   },
+   "foreign_retention_j1": -0.003,
+   "clean_j2": {
+    "acc": 1.0,
+    "follow": 1.0
+   },
+   "corrupt_j2": {
+    "acc": 0.0,
+    "follow": 0.9922
+   },
+   "foreign_j2": {
+    "acc": 0.0137,
+    "follow": 0.7949
+   },
+   "shuffle_j2": {
+    "acc": 0.5195,
+    "follow": 0.6426
+   },
+   "foreign_retention_j2": -0.003,
+   "clean_j3": {
+    "acc": 1.0,
+    "follow": 1.0
+   },
+   "corrupt_j3": {
+    "acc": 0.0,
+    "follow": 0.9883
+   },
+   "foreign_j3": {
+    "acc": 0.0176,
+    "follow": 0.5566
+   },
+   "shuffle_j3": {
+    "acc": 0.3535,
+    "follow": 0.4277
+   },
+   "foreign_retention_j3": 0.0009
+  },
+  {
+   "k": 8,
+   "k_le_kstar_direct": true,
+   "acc": 1.0,
+   "p": 1.0,
+   "p_pow_k": 1.0,
+   "clean_j2": {
+    "acc": 1.0,
+    "follow": 1.0
+   },
+   "corrupt_j2": {
+    "acc": 0.0,
+    "follow": 0.9883
+   },
+   "foreign_j2": {
+    "acc": 0.0234,
+    "follow": 0.791
+   },
+   "shuffle_j2": {
+    "acc": 0.502,
+    "follow": 0.5781
+   },
+   "foreign_retention_j2": 0.0068,
+   "clean_j4": {
+    "acc": 1.0,
+    "follow": 1.0
+   },
+   "corrupt_j4": {
+    "acc": 0.002,
+    "follow": 0.9863
+   },
+   "foreign_j4": {
+    "acc": 0.0156,
+    "follow": 0.3711
+   },
+   "shuffle_j4": {
+    "acc": 0.2539,
+    "follow": 0.3359
+   },
+   "foreign_retention_j4": -0.0011,
+   "clean_j6": {
+    "acc": 1.0,
+    "follow": 1.0
+   },
+   "corrupt_j6": {
+    "acc": 0.0,
+    "follow": 0.9707
+   },
+   "foreign_j6": {
+    "acc": 0.0332,
+    "follow": 0.168
+   },
+   "shuffle_j6": {
+    "acc": 0.1543,
+    "follow": 0.2168
+   },
+   "foreign_retention_j6": 0.0168
+  },
+  {
+   "k": 16,
+   "k_le_kstar_direct": true,
+   "acc": 1.0,
+   "p": 1.0,
+   "p_pow_k": 1.0,
+   "clean_j4": {
+    "acc": 1.0,
+    "follow": 1.0
+   },
+   "corrupt_j4": {
+    "acc": 0.002,
+    "follow": 0.9668
+   },
+   "foreign_j4": {
+    "acc": 0.0156,
+    "follow": 0.3262
+   },
+   "shuffle_j4": {
+    "acc": 0.2676,
+    "follow": 0.3125
+   },
+   "foreign_retention_j4": -0.0011,
+   "clean_j8": {
+    "acc": 1.0,
+    "follow": 1.0
+   },
+   "corrupt_j8": {
+    "acc": 0.0,
+    "follow": 0.9805
+   },
+   "foreign_j8": {
+    "acc": 0.0215,
+    "follow": 0.1367
+   },
+   "shuffle_j8": {
+    "acc": 0.1289,
+    "follow": 0.1836
+   },
+   "foreign_retention_j8": 0.0049,
+   "clean_j12": {
+    "acc": 1.0,
+    "follow": 1.0
+   },
+   "corrupt_j12": {
+    "acc": 0.0,
+    "follow": 0.9785
+   },
+   "foreign_j12": {
+    "acc": 0.0195,
+    "follow": 0.0801
+   },
+   "shuffle_j12": {
+    "acc": 0.084,
+    "follow": 0.1211
+   },
+   "foreign_retention_j12": 0.0029
+  },
+  {
+   "k": 32,
+   "k_le_kstar_direct": true,
+   "acc": 0.998,
+   "p": 1.0,
+   "p_pow_k": 1.0,
+   "clean_j8": {
+    "acc": 0.998,
+    "follow": 0.998
+   },
+   "corrupt_j8": {
+    "acc": 0.0,
+    "follow": 0.9844
+   },
+   "foreign_j8": {
+    "acc": 0.0215,
+    "follow": 0.1504
+   },
+   "shuffle_j8": {
+    "acc": 0.1562,
+    "follow": 0.2109
+   },
+   "foreign_retention_j8": 0.0049,
+   "clean_j16": {
+    "acc": 0.998,
+    "follow": 0.998
+   },
+   "corrupt_j16": {
+    "acc": 0.0,
+    "follow": 0.9746
+   },
+   "foreign_j16": {
+    "acc": 0.0156,
+    "follow": 0.0879
+   },
+   "shuffle_j16": {
+    "acc": 0.0664,
+    "follow": 0.0977
+   },
+   "foreign_retention_j16": -0.0011,
+   "clean_j24": {
+    "acc": 1.0,
+    "follow": 1.0
+   },
+   "corrupt_j24": {
+    "acc": 0.002,
+    "follow": 0.9668
+   },
+   "foreign_j24": {
+    "acc": 0.0117,
+    "follow": 0.0645
+   },
+   "shuffle_j24": {
+    "acc": 0.0449,
+    "follow": 0.0879
+   },
+   "foreign_retention_j24": -0.0051
+  },
+  {
+   "k": 64,
+   "k_le_kstar_direct": true,
+   "acc": 1.0,
+   "p": 1.0,
+   "p_pow_k": 1.0,
+   "clean_j16": {
+    "acc": 0.998,
+    "follow": 0.998
+   },
+   "corrupt_j16": {
+    "acc": 0.0,
+    "follow": 0.9824
+   },
+   "foreign_j16": {
+    "acc": 0.0156,
+    "follow": 0.0918
+   },
+   "shuffle_j16": {
+    "acc": 0.0684,
+    "follow": 0.0918
+   },
+   "foreign_retention_j16": -0.0011,
+   "clean_j32": {
+    "acc": 0.998,
+    "follow": 0.998
+   },
+   "corrupt_j32": {
+    "acc": 0.002,
+    "follow": 0.9727
+   },
+   "foreign_j32": {
+    "acc": 0.0098,
+    "follow": 0.0801
+   },
+   "shuffle_j32": {
+    "acc": 0.0352,
+    "follow": 0.0781
+   },
+   "foreign_retention_j32": -0.007,
+   "clean_j48": {
+    "acc": 0.998,
+    "follow": 0.998
+   },
+   "corrupt_j48": {
+    "acc": 0.0,
+    "follow": 0.9746
+   },
+   "foreign_j48": {
+    "acc": 0.0215,
+    "follow": 0.0605
+   },
+   "shuffle_j48": {
+    "acc": 0.041,
+    "follow": 0.0527
+   },
+   "foreign_retention_j48": 0.0049
+  },
+  {
+   "k": 128,
+   "k_le_kstar_direct": false,
+   "acc": 0.9941,
+   "p": 1.0,
+   "p_pow_k": 1.0,
+   "clean_j32": {
+    "acc": 0.9824,
+    "follow": 0.9824
+   },
+   "corrupt_j32": {
+    "acc": 0.0,
+    "follow": 0.957
+   },
+   "foreign_j32": {
+    "acc": 0.0156,
+    "follow": 0.0879
+   },
+   "shuffle_j32": {
+    "acc": 0.0332,
+    "follow": 0.0781
+   },
+   "foreign_retention_j32": -0.0011,
+   "clean_j64": {
+    "acc": 0.9824,
+    "follow": 0.9824
+   },
+   "corrupt_j64": {
+    "acc": 0.0,
+    "follow": 0.959
+   },
+   "foreign_j64": {
+    "acc": 0.0098,
+    "follow": 0.0586
+   },
+   "shuffle_j64": {
+    "acc": 0.0176,
+    "follow": 0.0469
+   },
+   "foreign_retention_j64": -0.0071,
+   "clean_j96": {
+    "acc": 0.9883,
+    "follow": 0.9883
+   },
+   "corrupt_j96": {
+    "acc": 0.0,
+    "follow": 0.9551
+   },
+   "foreign_j96": {
+    "acc": 0.0137,
+    "follow": 0.0527
+   },
+   "shuffle_j96": {
+    "acc": 0.0273,
+    "follow": 0.0449
+   },
+   "foreign_retention_j96": -0.0031
+  }
+ ],
+ "probe": {
+  "k": 16,
+  "chance": 0.0167,
+  "answer": [
+   0.0181,
+   0.0205,
+   0.0176,
+   0.0132,
+   0.0166,
+   0.0186
+  ],
+  "s1": [
+   0.1235,
+   0.2178,
+   0.3154,
+   0.9067,
+   1.0,
+   1.0
+  ]
+ }
+}
